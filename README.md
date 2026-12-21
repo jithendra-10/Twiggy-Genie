@@ -51,7 +51,7 @@ Requires Node 22+ and a Postgres database (we use [Neon](https://neon.tech)).
 
 ```bash
 git clone https://github.com/jithendra-10/Twiggy-Genie.git && cd Twiggy-Genie
-cp .env.example .env        # fill DATABASE_URL (Neon), AUTH_SECRET, LLM key
+cp .env.example .env        # fill DATABASE_URL (Neon), AUTH_SECRET, GOOGLE_GENERATIVE_AI_API_KEY
 npm install
 npm run db:push             # create tables
 npm run db:seed             # load 120 restaurants + 3,000 dishes from data/
@@ -62,7 +62,24 @@ npm run eval                # writes evals/results/latest.md (Day 5)
 ```
 
 ## Test logins
-_TBD (seeded demo users with different diets/allergens)._
+No password needed: on the [home page](https://twiggy-genie-flax.vercel.app) pick a demo profile and you are signed in as a fresh user:
+
+| Demo profile | Diet | Avoids | City | Budget |
+|---|---|---|---|---|
+| Veg, peanut allergy | veg | peanut | Bengaluru | ₹500 |
+| Jain, no dairy | jain | dairy | Mumbai | ₹400 |
+| Non-veg, shellfish allergy | nonveg | shellfish | Chennai | ₹800 |
+
+Or sign up with any email at `/signup` and set your own profile. For MCP clients, create a token under **Profile & MCP**, or use `POST /api/eval/token`.
+
+## Genie (web agent)
+Genie at `/genie` is an MCP client of our own `/mcp`: it gets the same 8 tools and the same server-side guardrails as Claude Desktop or Cursor. On top of that, `place_order` and `cancel_order` go through **code gates** (`src/agent/gates.ts`):
+- an order is placed only if the user's latest message is an explicit yes to a preview they have already seen (never in the same turn the preview was made);
+- the confirmation id comes from that preview, not from the model's arguments;
+- above ₹2,000 the user's message must contain the exact total, which is then sent as `confirm_high_value_total`;
+- an order is cancelled only when the user asks to cancel.
+
+The chat streams; every tool call shows as a chip you can expand (input, result or error code), with tool count, latency and tokens per turn. The cart and order status update live in the side panel. Model: Gemini 3.5 Flash-Lite, falling back to Gemini 3.1 Flash-Lite on 429/5xx (`LLM_MODEL`, `LLM_FALLBACK_MODEL`).
 
 ## Feature status
 | Id | Feature | Status |
@@ -70,13 +87,13 @@ _TBD (seeded demo users with different diets/allergens)._
 | M1 | Auth & profile | ✅ sign up / log in / log out, profile (address, city, diet, allergens, budget), hashed tokens |
 | M2 | Commerce API (filters, ETA, lifecycle, closed rule) | ✅ REST API, integration-tested |
 | M3 | MCP server (schemas, auth, confirmation flow) | ✅ 8 tools, typed in/out schemas, bearer auth; verified with MCP Inspector; Claude Desktop check pending deploy |
-| M4 | Genie agent (multi-turn, clarifying question, confirm before order) | ⬜ |
-| M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm); 🟡 Genie gates pending |
+| M4 | Genie agent (multi-turn, clarifying question, confirm before order) | ✅ streaming chat at `/genie`, multi-turn edits, one clarifying question when vague, preview card + explicit yes |
+| M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm) + Genie yes-gates, all unit/integration tested |
 | M6 | Evals | ⬜ |
-| G1 | Streaming + tool-call trace | ⬜ |
+| G1 | Streaming + tool-call trace | ✅ expandable tool chips, per-turn tool count / latency / tokens |
 | G2 | Preference memory | ⬜ |
 | G3 | Live order tracking (SSE) | ⬜ |
-| Bonus | Hinglish · voice · time-of-day | ⬜ |
+| Bonus | Hinglish · voice · time-of-day | 🟡 Hinglish replies and "haan" as yes; voice and time-of-day ⬜ |
 
 ## REST API
 All routes except sign-up, log-in and the eval token need a session cookie or `Authorization: Bearer <token>`. Errors are `{"error": {"code", "message", "details"}}`.
@@ -114,3 +131,4 @@ _TBD — `npm run eval` output (task success, constraint violations, avg tool ca
 | 2026-12-21 | Claude Code | Scaffolded Next.js 16 app; wrote the Drizzle schema, seed script, and domain logic (diet, allergens, ETA, sanitizer, lifecycle, guardrails) with 37 unit tests. I reviewed the guardrail rules against the dataset. |
 | 2026-12-21 | Claude Code | Day 2: auth and token services, catalog/cart/checkout/order services, REST routes, integration tests. Found and fixed a clock-skew bug (time checks now use the database clock) and added a retry for Neon cold-start network errors. |
 | 2026-12-21 | Claude Code | Day 3: MCP server on the official SDK (stateless Streamable HTTP), MCP tests with the SDK client, verification with MCP Inspector. The Inspector exposed two bugs we then fixed: error results failed client-side output-schema validation, and search ranked a restaurant named "Dosa Junction" (which sells desserts) above real dosas. |
+| 2026-12-21 | Claude Code | Day 4: Genie agent (AI SDK v7 + MCP client to our own /mcp), code gates for place/cancel with unit tests, chat UI with tool trace, preview card and live cart, demo logins. Debugged with Claude: Gemini Flash returning 503 "high demand" (switched to Flash-Lite with a fallback chain) and local Node fetches hanging on IPv6 (IPv4-first at startup). |

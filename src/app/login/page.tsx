@@ -1,0 +1,44 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { api, type ApiError } from "@/lib/client";
+
+export default function LoginPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  return (
+    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 px-6 py-12">
+      <h1 className="text-2xl font-bold">Log in</h1>
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setBusy(true);
+          setError(null);
+          try {
+            await api("/api/auth/login", { method: "POST", json: { email, password } });
+            router.push("/genie");
+          } catch (err) {
+            setError((err as ApiError).message);
+            setBusy(false);
+          }
+        }}
+      >
+        <input className="input" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input className="input" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        {error && <p className="text-sm text-red-600">{error}</p>}
+        <button disabled={busy} className="rounded-lg bg-orange-600 py-2 font-medium text-white hover:bg-orange-700 disabled:opacity-60">
+          {busy ? "Logging in…" : "Log in"}
+        </button>
+      </form>
+      <p className="text-sm text-zinc-600">
+        New here? <Link href="/signup" className="text-orange-700 underline">Create an account</Link> or{" "}
+        <Link href="/" className="text-orange-700 underline">try a demo profile</Link>.
+      </p>
+    </main>
+  );
+}

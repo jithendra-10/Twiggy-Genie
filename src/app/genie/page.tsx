@@ -1,0 +1,150 @@
+"use client";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport, type UIMessage } from "ai";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Nav } from "@/components/Nav";
+import { OrderCard, PreviewCard, ToolChip, toolNameOf, type ToolPartData } from "@/components/genie/ToolPart";
+import { SidePanel } from "@/components/genie/SidePanel";
+import { Markdown } from "@/components/genie/Markdown";
+import { useProfile } from "@/lib/useProfile";
+import type { GenieMetadata } from "@/app/api/chat/route";
+
+const SUGGESTIONS = [
+  "Something spicy and veg under ₹300, delivered fast",
+  "Paneer biryani for 4 people",
+  "A dessert under ₹150",
+  "Where is my order?",
+];
+
+const CART_TOOLS = new Set(["add_to_cart", "preview_order", "place_order", "cancel_order"]);
+
+export default function GeniePage() {
+  const { profile } = useProfile();
+  const [input, setInput] = useState("");
+  const { messages, sendMessage, status, error, stop } = useChat<UIMessage<GenieMetadata>>({
+    transport: new DefaultChatTransport({ api: "/api/chat" }),
+  });
+  const busy = status === "submitted" || status === "streaming";
+  const bottom = useRef<HTMLDivElement>(null);
+
+  // Refresh the side panel whenever a cart-changing tool finishes.
+  const refreshKey = useMemo(
+    () =>
+      messages.flatMap((m) => m.parts as ToolPartData[]).filter((p) => CART_TOOLS.has(toolNameOf(p) ?? "") && p.state === "output-available").length,
+    [messages],
+  );
+
+  useEffect(() => {
+    // Braces matter: newer browsers return a Promise from scrollIntoView, and React treats a returned value as cleanup.
+    bottom.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  const send = (text: string) => {
+    if (!text.trim() || busy) return;
+    void sendMessage({ text });
+    setInput("");
+  };
+
+  if (!profile) return <main className="p-8 text-zinc-500">Loading…</main>;
+  const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
+
+  return (
+    <>
+      <Nav email={profile.email} />
+      <main className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 py-6 lg:grid-cols-[1fr_320px]">
+        <section className="flex h-[calc(100vh-6.5rem)] min-h-[480px] flex-col rounded-2xl border border-zinc-200 bg-zinc-50/50">
+          <div className="flex-1 space-y-4 overflow-y-auto p-4">
+            {messages.length === 0 && (
+              <div className="flex flex-col items-center gap-4 py-16 text-center">
+                <div className="text-3xl">🧞</div>
+                <p className="max-w-md text-zinc-600">
+                  Hi! Tell me what you feel like eating. I only show food that fits your diet and allergies, and I never
+                  order without your yes.
+                </p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {SUGGESTIONS.map((s) => (
+                    <button key={s} onClick={() => send(s)} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:border-orange-400">
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {messages.map((m) => (
+              <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex flex-col gap-2"}>
+                {m.role === "user" ? (
+                  <div className="max-w-[80%] rounded-2xl rounded-br-sm bg-orange-600 px-4 py-2 text-white">
+                    {m.parts.map((p, i) => (p.type === "text" ? <span key={i}>{p.text}</span> : null))}
+                  </div>
+                ) : (
+                  <>
+                    {(m.parts as ToolPartData[]).map((p, i) => {
+                      if (p.type === "text") {
+                        const text = (p as { text?: string }).text?.trim();
+                        return text ? (
+                          <div key={i} className="max-w-[85%] rounded-2xl rounded-bl-sm bg-white px-4 py-2 shadow-sm">
+                            <Markdown text={text} />
+                          </div>
+                        ) : null;
+                      }
+                      const name = toolNameOf(p);
+                      if (!name) return null;
+                      const data = p.state === "output-available" && !p.output?.isError ? p.output?.structuredContent : undefined;
+                      return (
+                        <div key={p.toolCallId ?? i} className="flex flex-col gap-2">
+                          <ToolChip part={p} />
+                          {name === "preview_order" && data && (
+                            <PreviewCard
+                              data={data}
+                              canConfirm={m.id === lastAssistant?.id && !busy}
+                              onConfirm={send}
+                              onChange={() => setInput("Change: ")}
+                            />
+                          )}
+                          {name === "place_order" && data && <OrderCard data={data} />}
+                        </div>
+                      );
+                    })}
+                    {m.metadata?.latencyMs !== undefined && (
+                      <div className="text-[11px] text-zinc-400">
+                        {m.metadata.toolCalls} tool call{m.metadata.toolCalls === 1 ? "" : "s"} · {(m.metadata.latencyMs / 1000).toFixed(1)} s ·{" "}
+                        {((m.metadata.inputTokens ?? 0) + (m.metadata.outputTokens ?? 0)).toLocaleString()} tokens
+                        {m.metadata.gateBlocks?.length ? ` · blocked by code: ${m.metadata.gateBlocks.join(", ")}` : ""}
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            ))}
+            {status === "submitted" && <div className="text-sm text-zinc-500">Genie is thinking…</div>}
+            {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Something went wrong: {error.message}. Try again.</div>}
+            <div ref={bottom} />
+          </div>
+
+          <form
+            className="flex gap-2 border-t border-zinc-200 bg-white p-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              send(input);
+            }}
+          >
+            <input
+              className="input flex-1"
+              placeholder="e.g. veg biryani under ₹300, or 'haan, order kar do'"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              autoFocus
+            />
+            {busy ? (
+              <button type="button" onClick={() => stop()} className="rounded-lg border border-zinc-300 px-4">Stop</button>
+            ) : (
+              <button className="rounded-lg bg-orange-600 px-4 font-medium text-white hover:bg-orange-700">Send</button>
+            )}
+          </form>
+        </section>
+        <SidePanel profile={profile} refreshKey={refreshKey} />
+      </main>
+    </>
+  );
+}
