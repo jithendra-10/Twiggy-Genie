@@ -137,6 +137,8 @@ export type OrderLine = {
   lineTotal: number;
 };
 
+export type DeliveryAddress = { text: string; city: string; lat: number; lng: number };
+
 export const orderPreviews = pgTable(
   "order_previews",
   {
@@ -151,6 +153,9 @@ export const orderPreviews = pgTable(
     items: jsonb("items").$type<OrderLine[]>().notNull(),
     total: integer("total").notNull(),
     etaMinutes: integer("eta_minutes").notNull(),
+    prepMinutes: integer("prep_minutes").notNull(),
+    // What the user saw is exactly what gets ordered: address is snapshotted here.
+    deliveryAddress: jsonb("delivery_address").$type<DeliveryAddress>().notNull(),
     highValue: boolean("high_value").notNull(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     usedAt: timestamp("used_at", { withTimezone: true }),
@@ -158,8 +163,6 @@ export const orderPreviews = pgTable(
   },
   (t) => [index("order_previews_user_idx").on(t.userId)],
 );
-
-export type DeliveryAddress = { text: string; city: string; lat: number; lng: number };
 
 export const orders = pgTable(
   "orders",
