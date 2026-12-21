@@ -276,3 +276,18 @@ describe("track_order / cancel_order", () => {
     await expectCode(cancelOrder(other, orderId), "NOT_FOUND");
   });
 });
+
+describe("search ranking", () => {
+  it("'dosa' finds dosa dishes, not desserts from a restaurant named 'Dosa Junction'", async () => {
+    const { ctx } = await makeUser({ diet: "veg", city: "Bengaluru" });
+    const out = await searchRestaurants(ctx, search({ query: "dosa", limit: 5 }));
+    expect(out.results.length).toBeGreaterThan(0);
+    expect(out.results[0].matching_dishes[0].name).toMatch(/dosa/i);
+  });
+
+  it("a full restaurant name still finds that restaurant", async () => {
+    const { ctx } = await makeUser({ diet: "nonveg", city: "Bengaluru" });
+    const out = await searchRestaurants(ctx, search({ query: "Dosa Junction 7", limit: 5 }));
+    expect(out.results[0].restaurant_id).toBe("R007");
+  });
+});

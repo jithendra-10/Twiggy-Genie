@@ -20,11 +20,24 @@ function queryTokens(q: string | undefined): string[] {
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w))
-    .filter((w) => w.length >= 3 && !STOPWORDS.has(w));
+    .filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOPWORDS.has(w)); // keep numbers: "Spice House 7"
 }
 
-function textScore(tokens: string[], haystack: string): number {
-  return tokens.filter((t) => haystack.includes(t)).length;
+const hits = (tokens: string[], text: string) => tokens.filter((t) => text.includes(t)).length;
+
+/**
+ * How well a dish matches the query. Dish names count most, then cuisine.
+ * Restaurant names only count when they contain every query word ("spice house"),
+ * because in this dataset names don't describe the food ("Dosa Junction 7" sells desserts).
+ */
+function queryScore(tokens: string[], dishName: string, cuisine: string, restaurantName: string): number {
+  const words = tokens.filter((t) => !/^\d+$/.test(t));
+  const dishScore = 2 * hits(words, dishName.toLowerCase()) + hits(words, cuisine.toLowerCase());
+  // whole words, so "7" doesn't match "97"
+  const nameWords = new Set(restaurantName.toLowerCase().split(/[^a-z0-9]+/));
+  const fullNameMatch = tokens.every((t) => nameWords.has(t));
+  const nameScore = fullNameMatch ? (tokens.length >= 2 ? 2 * tokens.length + 1 : 1) : 0;
+  return dishScore + nameScore;
 }
 
 /** Profile allergens + any extra ones for this request (can only add, never remove). */
@@ -55,9 +68,7 @@ export async function searchRestaurants(user: UserCtx, input: SearchInput) {
   const tokens = queryTokens(input.query);
   let matched = rows.map((row) => ({
     ...row,
-    score: tokens.length
-      ? textScore(tokens, `${row.d.name} ${row.r.cuisine} ${row.r.name}`.toLowerCase())
-      : 0,
+    score: tokens.length ? queryScore(tokens, row.d.name, row.r.cuisine, row.r.name) : 0,
   }));
   if (tokens.length) matched = matched.filter((m) => m.score > 0);
 
