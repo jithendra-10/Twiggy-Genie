@@ -16,7 +16,8 @@
     "db:studio": "drizzle-kit studio",
     "db:check": "tsx scripts/db-check.ts",
     "test:int": "vitest run --project integration",
-    "test:all": "vitest run"
+    "test:all": "vitest run",
+    "eval": "tsx scripts/eval.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.147",

@@ -6,6 +6,7 @@
 import { createMCPClient } from "@ai-sdk/mcp";
 import { convertToModelMessages, stepCountIs, streamText, type ToolSet, type UIMessage } from "ai";
 import type { UserCtx } from "@/services/context";
+import { compactForModel } from "./compact";
 import { gateCancelOrder, gatePlaceOrder, type ChatMessage } from "./gates";
 import { genieModel } from "./model";
 import { genieInstructions } from "./prompt";
@@ -13,7 +14,7 @@ import { genieInstructions } from "./prompt";
 export const MAX_STEPS = 10;
 const MAX_HISTORY = 40;
 
-export type TurnStats = { toolCalls: number; gateBlocks: string[] };
+export type TurnStats = { toolCalls: number; gateBlocks: string[]; models: string[] };
 
 type ToolLike = { execute?: (input: unknown, options: unknown) => Promise<unknown> };
 
@@ -21,10 +22,18 @@ function refusal(code: string, message: string) {
   return { isError: true, content: [{ type: "text", text: JSON.stringify({ error: { code, message } }) }] };
 }
 
+/** Compact every tool result for the model (see compact.ts). */
+function withCompactOutput(tools: ToolSet): ToolSet {
+  return Object.fromEntries(
+    Object.entries(tools).map(([name, t]) => [name, { ...t, toModelOutput: ({ output }: { output: unknown }) => compactForModel(name, output) }]),
+  ) as ToolSet;
+}
+
 /** Replace the model's place_order / cancel_order with gated versions. */
-export function gateTools(tools: ToolSet, messages: ChatMessage[], stats: TurnStats): ToolSet {
-  const place = tools.place_order as ToolLike;
-  const cancel = tools.cancel_order as ToolLike;
+export function gateTools(raw: ToolSet, messages: ChatMessage[], stats: TurnStats): ToolSet {
+  const tools = withCompactOutput(raw);
+  const place = raw.place_order as ToolLike;
+  const cancel = raw.cancel_order as ToolLike;
   return {
     ...tools,
     place_order: {
@@ -60,7 +69,7 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
     clientName: "genie",
     protocolVersionDiscovery: false, // our server speaks the initialize handshake; skip a wasted round trip
   });
-  const stats: TurnStats = { toolCalls: 0, gateBlocks: [] };
+  const stats: TurnStats = { toolCalls: 0, gateBlocks: [], models: [] };
   try {
     const tools = gateTools(await mcp.tools(), messages as unknown as ChatMessage[], stats);
     const result = streamText({
@@ -74,6 +83,8 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
       providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } } },
       onStepFinish: (step) => {
         stats.toolCalls += step.toolCalls.length;
+        const model = step.response?.modelId;
+        if (model && !stats.models.includes(model)) stats.models.push(model);
       },
       onFinish: () => void mcp.close(),
       onError: () => void mcp.close(),

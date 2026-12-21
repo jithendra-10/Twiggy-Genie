@@ -66,6 +66,7 @@ export async function POST(req: Request): Promise<Response> {
           if (part.type !== "finish") return undefined;
           const usage = part.totalUsage;
           return {
+            model: stats.models.join(",") || undefined,
             latencyMs: Date.now() - started,
             toolCalls: stats.toolCalls,
             inputTokens: usage.inputTokens ?? 0,

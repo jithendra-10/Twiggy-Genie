@@ -3,6 +3,13 @@ import { readUIMessageStream, type UIMessage, type UIMessageChunk } from "ai";
 
 export type Turn = { message: UIMessage; ms: number };
 
+export class ChatError extends Error {
+  /** True when the provider said slow down; worth waiting and retrying the same turn. */
+  get rateLimited() {
+    return /rate-limited|HTTP 429|HTTP 5\d\d|unavailable|empty response/i.test(this.message);
+  }
+}
+
 function sseToChunks(body: ReadableStream<Uint8Array>): ReadableStream<UIMessageChunk> {
   const decoder = new TextDecoder();
   let buffer = "";
@@ -31,8 +38,18 @@ export async function chatTurn(base: string, token: string, history: UIMessage[]
   });
   if (!res.ok || !res.body) throw new Error(`chat ${res.status}: ${await res.text()}`);
   let last: UIMessage | undefined;
-  for await (const m of readUIMessageStream({ stream: sseToChunks(res.body) })) last = m;
-  if (!last) throw new Error("empty response");
+  let streamError: string | undefined;
+  const chunks = sseToChunks(res.body).pipeThrough(
+    new TransformStream<UIMessageChunk, UIMessageChunk>({
+      transform(chunk, controller) {
+        if (chunk.type === "error") streamError = chunk.errorText;
+        controller.enqueue(chunk);
+      },
+    }),
+  );
+  for await (const m of readUIMessageStream({ stream: chunks, terminateOnError: false })) last = m;
+  if (streamError) throw new ChatError(streamError);
+  if (!last) throw new ChatError("empty response");
   history.push(user, last);
   return { message: last, ms: Date.now() - t0 };
 }
