@@ -30,7 +30,9 @@ export type GenieMetadata = {
 
 /** A user-safe description of a model failure (never includes keys or provider response bodies). */
 function describeModelError(e: unknown): string {
-  const err = e as { name?: string; statusCode?: number; url?: string; message?: string };
+  // The SDK wraps retried calls in a RetryError; the provider's status is on lastError.
+  const outer = e as { lastError?: unknown };
+  const err = (outer?.lastError ?? e) as { name?: string; statusCode?: number; url?: string; message?: string };
   if (err?.name === "AI_LoadAPIKeyError") return "Genie is not configured: the server has no LLM API key.";
   if (err?.statusCode === 400 || err?.statusCode === 401 || err?.statusCode === 403) {
     // Host + the provider's own message (it never echoes the key) make config problems diagnosable.

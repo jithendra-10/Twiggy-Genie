@@ -142,6 +142,7 @@ async function runIntent(intent: Intent): Promise<Result> {
   const turns: TurnLog[] = [];
   let error: string | undefined;
   let retries = 0;
+  let waitedMs = 0;
   let say: string | null = intent.text;
   const t0 = Date.now();
   while (say && turns.length < MAX_TURNS) {
@@ -152,6 +153,7 @@ async function runIntent(intent: Intent): Promise<Result> {
       const wait = RETRY_WAITS_MS[retries];
       if (e instanceof ChatError && e.rateLimited && wait !== undefined) {
         retries++;
+        waitedMs += wait;
         await new Promise((r) => setTimeout(r, wait));
         continue; // resend the same user message
       }
@@ -160,7 +162,7 @@ async function runIntent(intent: Intent): Promise<Result> {
     }
     say = nextUserMessage(intent, turns);
   }
-  const latencyMs = Date.now() - t0;
+  const latencyMs = Date.now() - t0 - waitedMs; // rate-limit waits are not the agent's latency
 
   // Ground truth from the server.
   const auth = { headers: { Authorization: `Bearer ${token}` } };
