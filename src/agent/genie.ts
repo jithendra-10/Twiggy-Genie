@@ -1,0 +1,86 @@
+/**
+ * Genie's agent loop. Genie is just another MCP client: it calls our own /mcp with the user's
+ * token, so it gets exactly the same tools and guardrails as Claude Desktop or Cursor.
+ * On top of that, place_order and cancel_order are wrapped in code gates (see gates.ts).
+ */
+import { createMCPClient } from "@ai-sdk/mcp";
+import { convertToModelMessages, stepCountIs, streamText, type ToolSet, type UIMessage } from "ai";
+import type { UserCtx } from "@/services/context";
+import { gateCancelOrder, gatePlaceOrder, type ChatMessage } from "./gates";
+import { genieModel } from "./model";
+import { genieInstructions } from "./prompt";
+
+export const MAX_STEPS = 10;
+const MAX_HISTORY = 40;
+
+export type TurnStats = { toolCalls: number; gateBlocks: string[] };
+
+type ToolLike = { execute?: (input: unknown, options: unknown) => Promise<unknown> };
+
+function refusal(code: string, message: string) {
+  return { isError: true, content: [{ type: "text", text: JSON.stringify({ error: { code, message } }) }] };
+}
+
+/** Replace the model's place_order / cancel_order with gated versions. */
+export function gateTools(tools: ToolSet, messages: ChatMessage[], stats: TurnStats): ToolSet {
+  const place = tools.place_order as ToolLike;
+  const cancel = tools.cancel_order as ToolLike;
+  return {
+    ...tools,
+    place_order: {
+      ...tools.place_order,
+      execute: async (_modelArgs: unknown, options: unknown) => {
+        const gate = gatePlaceOrder(messages);
+        if (!gate.ok) {
+          stats.gateBlocks.push(gate.code);
+          return refusal(gate.code, gate.message);
+        }
+        // The id and amount come from what the user saw, not from the model's arguments.
+        return place.execute!(gate.args, options);
+      },
+    },
+    cancel_order: {
+      ...tools.cancel_order,
+      execute: async (args: unknown, options: unknown) => {
+        const gate = gateCancelOrder(messages);
+        if (!gate.ok) {
+          stats.gateBlocks.push(gate.code);
+          return refusal(gate.code, gate.message);
+        }
+        return cancel.execute!(args, options);
+      },
+    },
+  } as ToolSet;
+}
+
+export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: string; messages: UIMessage[] }) {
+  const messages = opts.messages.slice(-MAX_HISTORY);
+  const mcp = await createMCPClient({
+    transport: { type: "http", url: opts.mcpUrl, headers: { Authorization: `Bearer ${opts.token}` }, redirect: "error" },
+    clientName: "genie",
+    protocolVersionDiscovery: false, // our server speaks the initialize handshake; skip a wasted round trip
+  });
+  const stats: TurnStats = { toolCalls: 0, gateBlocks: [] };
+  try {
+    const tools = gateTools(await mcp.tools(), messages as unknown as ChatMessage[], stats);
+    const result = streamText({
+      model: genieModel(),
+      instructions: genieInstructions(opts.user),
+      messages: await convertToModelMessages(messages, { tools }),
+      tools,
+      stopWhen: stepCountIs(MAX_STEPS),
+      maxRetries: 1,
+      temperature: 0.3,
+      providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } } },
+      onStepFinish: (step) => {
+        stats.toolCalls += step.toolCalls.length;
+      },
+      onFinish: () => void mcp.close(),
+      onError: () => void mcp.close(),
+    });
+    return { result, stats };
+  } catch (e) {
+    await mcp.close();
+    throw e;
+  }
+}
