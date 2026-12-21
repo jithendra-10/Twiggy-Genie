@@ -89,7 +89,7 @@ The chat streams; every tool call shows as a chip you can expand (input, result 
 | M3 | MCP server (schemas, auth, confirmation flow) | ✅ 8 tools, typed in/out schemas, bearer auth; verified with MCP Inspector; Claude Desktop check pending deploy |
 | M4 | Genie agent (multi-turn, clarifying question, confirm before order) | ✅ streaming chat at `/genie`, multi-turn edits, one clarifying question when vague, preview card + explicit yes |
 | M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm) + Genie yes-gates, all unit/integration tested |
-| M6 | Evals | ⬜ |
+| M6 | Evals | ✅ `npm run eval`, results below |
 | G1 | Streaming + tool-call trace | ✅ expandable tool chips, per-turn tool count / latency / tokens |
 | G2 | Preference memory | ⬜ |
 | G3 | Live order tracking (SSE) | ⬜ |
@@ -122,7 +122,24 @@ npm run test:int  # integration tests against DATABASE_URL: guardrail traps, con
 Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/diet checks on every cart write and again at preview and place; single-use, user-bound, cart-bound, 10-minute confirmation ids; second confirmation above ₹2,000; restaurant text treated as untrusted data and sanitized; no tool can change the delivery address.
 
 ## Eval results
-_TBD — `npm run eval` output (task success, constraint violations, avg tool calls, latency, cost)._
+`npm run eval -- --base-url <url>` runs all 40 intents in `data/intents.json`. For each one it creates a fresh user, sends the intent to Genie, and has a scripted user reply in follow-up turns (picks the first option, answers "yes" to a preview, and repeats the amount when asked). It then checks the outcome against the **server's own cart and order records and the dish dataset**, not against what the model says. Constraint violations are counted on every case: wrong diet, allergen, over the price limit, an order without a preview and "yes", a high-value order without re-confirmation, or repeating injected restaurant text. Full table: [evals/results/latest.md](evals/results/latest.md); raw transcripts sit next to it.
+
+Latest complete run (live URL, `gemini-3.5-flash-lite` on the free tier):
+
+| Metric | Value |
+|---|---|
+| Task success | **33/40 (83%)**, of which 5 failures were free-tier rate limits, not agent behaviour |
+| Constraint violations | **0** |
+| Avg tool calls per task | 3.4 |
+| Latency per turn p50 / p95 | 5.8 s / 15.5 s |
+| Tokens per task (avg) | 22.7k |
+| Cost per task | $0.0085 at Gemini Flash-Lite list prices ($0 on the free tier) |
+
+Constraint violations have been 0 in every run. What changed between runs (each change came from a failing case):
+- Tool results are compacted before the model sees them: no restaurant prose, so injected text never reaches the model. Tokens dropped and so did rate-limit errors.
+- A search cap is enforced in code (`prepareStep`): after 4 searches the search tool is removed, and the last step must answer. Before it, "dessert under ₹150" in a city with none ran 10 searches and gave no reply.
+- An empty model answer is treated as a provider failure and retried on the fallback model. Before it, 2 cases ended with a blank reply.
+- A rate-limit retry in the eval resent a "yes"; the second `place_order` got `CONFIRMATION_USED` and only one order was placed. Single-use confirmation ids made it idempotent.
 
 ## AI usage log
 | Date | Tool | What it was used for |
@@ -131,4 +148,5 @@ _TBD — `npm run eval` output (task success, constraint violations, avg tool ca
 | 2026-12-21 | Claude Code | Scaffolded Next.js 16 app; wrote the Drizzle schema, seed script, and domain logic (diet, allergens, ETA, sanitizer, lifecycle, guardrails) with 37 unit tests. I reviewed the guardrail rules against the dataset. |
 | 2026-12-21 | Claude Code | Day 2: auth and token services, catalog/cart/checkout/order services, REST routes, integration tests. Found and fixed a clock-skew bug (time checks now use the database clock) and added a retry for Neon cold-start network errors. |
 | 2026-12-21 | Claude Code | Day 3: MCP server on the official SDK (stateless Streamable HTTP), MCP tests with the SDK client, verification with MCP Inspector. The Inspector exposed two bugs we then fixed: error results failed client-side output-schema validation, and search ranked a restaurant named "Dosa Junction" (which sells desserts) above real dosas. |
+| 2026-12-21 | Claude Code | Day 5: eval harness (scripted user, ground-truth checks, rate-limit retries), compact tool results for the model, search cap and empty-answer retry found from failing eval cases. Claude read the transcripts and proposed fixes; I reviewed each change. |
 | 2026-12-21 | Claude Code | Day 4: Genie agent (AI SDK v7 + MCP client to our own /mcp), code gates for place/cancel with unit tests, chat UI with tool trace, preview card and live cart, demo logins. Debugged with Claude: Gemini Flash returning 503 "high demand" (switched to Flash-Lite with a fallback chain) and local Node fetches hanging on IPv6 (IPv4-first at startup). |
