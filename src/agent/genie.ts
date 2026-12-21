@@ -9,9 +9,9 @@ import type { UserCtx } from "@/services/context";
 import { compactForModel } from "./compact";
 import { gateCancelOrder, gatePlaceOrder, type ChatMessage } from "./gates";
 import { genieModel } from "./model";
+import { MAX_STEPS, stepPolicy } from "./policy";
 import { genieInstructions } from "./prompt";
 
-export const MAX_STEPS = 10;
 const MAX_HISTORY = 40;
 
 export type TurnStats = { toolCalls: number; gateBlocks: string[]; models: string[] };
@@ -78,6 +78,8 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
       messages: await convertToModelMessages(messages, { tools }),
       tools,
       stopWhen: stepCountIs(MAX_STEPS),
+      prepareStep: ({ stepNumber, steps }) =>
+        stepPolicy(stepNumber, steps.flatMap((s) => s.toolCalls.map((c) => c.toolName)), Object.keys(tools)) as never,
       maxRetries: 1,
       temperature: 0.3,
       providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } } },
