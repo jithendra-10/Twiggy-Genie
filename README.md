@@ -45,16 +45,38 @@ _TBD (seeded demo users with different diets/allergens)._
 ## Feature status
 | Id | Feature | Status |
 |---|---|---|
-| M1 | Auth & profile | ⬜ |
-| M2 | Commerce API (filters, ETA, lifecycle, closed rule) | ⬜ |
+| M1 | Auth & profile | ✅ sign up / log in / log out, profile (address, city, diet, allergens, budget), hashed tokens |
+| M2 | Commerce API (filters, ETA, lifecycle, closed rule) | ✅ REST API, integration-tested |
 | M3 | MCP server (schemas, auth, confirmation flow) | ⬜ |
 | M4 | Genie agent (multi-turn, clarifying question, confirm before order) | ⬜ |
-| M5 | Guardrails in code | ⬜ |
+| M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm); 🟡 Genie gates pending |
 | M6 | Evals | ⬜ |
 | G1 | Streaming + tool-call trace | ⬜ |
 | G2 | Preference memory | ⬜ |
 | G3 | Live order tracking (SSE) | ⬜ |
 | Bonus | Hinglish · voice · time-of-day | ⬜ |
+
+## REST API
+All routes except sign-up, log-in and the eval token need a session cookie or `Authorization: Bearer <token>`. Errors are `{"error": {"code", "message", "details"}}`.
+
+| Method & path | Purpose |
+|---|---|
+| `POST /api/eval/token` | Fresh test user from `{diet, allergens, city, budget}` → `{token}` |
+| `POST /api/auth/signup` · `POST /api/auth/login` · `POST /api/auth/logout` | Web accounts (session cookie) |
+| `GET /api/me` · `PATCH /api/me` | Profile |
+| `POST /api/tokens` | Create a bearer token for an MCP client |
+| `GET /api/restaurants?query=&cuisine=&max_price=&min_rating=&max_eta_minutes=&min_spice=&max_spice=` | Search |
+| `GET /api/restaurants/{id}/menu` | Menu (dishes unsafe for you are hidden; `?include_unsafe=true` shows why) |
+| `GET /api/cart` · `POST /api/cart/items` · `DELETE /api/cart` | Cart (`quantity` sets the amount; 0 removes) |
+| `POST /api/orders/preview` | Preview → `confirmation_id` (single use, 10 min) |
+| `POST /api/orders` | Place with `{confirmation_id, confirm_high_value_total?}` |
+| `GET /api/orders` · `GET /api/orders/{id}` · `POST /api/orders/{id}/cancel` | Track and cancel |
+
+## Tests
+```bash
+npm test          # unit tests: domain rules (diet, allergens, ETA, sanitizer, lifecycle)
+npm run test:int  # integration tests against DATABASE_URL: guardrail traps, confirmation flow, user isolation
+```
 
 ## Guardrails (in code, not just the prompt)
 Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/diet checks on every cart write and again at preview and place; single-use, user-bound, cart-bound, 10-minute confirmation ids; second confirmation above ₹2,000; restaurant text treated as untrusted data and sanitized; no tool can change the delivery address.
@@ -67,3 +89,4 @@ _TBD — `npm run eval` output (task success, constraint violations, avg tool ca
 |---|---|---|
 | 2026-12-21 | Claude Code | Dataset analysis (stats, injection discovery, intent feasibility) and planning docs (PRD, plan, decisions, MCP contract, eval design). |
 | 2026-12-21 | Claude Code | Scaffolded Next.js 16 app; wrote the Drizzle schema, seed script, and domain logic (diet, allergens, ETA, sanitizer, lifecycle, guardrails) with 37 unit tests. I reviewed the guardrail rules against the dataset. |
+| 2026-12-21 | Claude Code | Day 2: auth and token services, catalog/cart/checkout/order services, REST routes, integration tests. Found and fixed a clock-skew bug (time checks now use the database clock) and added a retry for Neon cold-start network errors. |
