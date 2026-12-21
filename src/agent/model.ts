@@ -1,13 +1,16 @@
 /**
  * The LLM behind Genie: an ordered chain of Gemini models. If one returns 429/5xx before streaming
  * starts, or ends a step with an empty answer, the next one is tried at once (on the free tier Flash models are often "experiencing high
- * demand"; a 503 is not worth a 2-minute retry loop). Configure with LLM_MODEL and LLM_FALLBACK_MODEL.
+ * demand"; a 503 is not worth a 2-minute retry loop). Configure with LLM_MODEL and LLM_FALLBACK_MODEL
+ * (comma-separated). Ids are Gemini models unless prefixed "groq:", e.g. groq:openai/gpt-oss-120b, which
+ * moves to a different provider (and a different quota) when Gemini's free tier runs out.
  */
 import { google } from "@ai-sdk/google";
+import { groq } from "@ai-sdk/groq";
 import type { LanguageModelV4, LanguageModelV4StreamPart } from "@ai-sdk/provider";
 
 export const PRIMARY_MODEL = process.env.LLM_MODEL || "gemini-3.5-flash-lite";
-export const FALLBACK_MODELS = (process.env.LLM_FALLBACK_MODEL || "gemini-3.1-flash-lite").split(",").map((m) => m.trim()).filter(Boolean);
+export const FALLBACK_MODELS = (process.env.LLM_FALLBACK_MODEL || "gemini-3.1-flash-lite,groq:openai/gpt-oss-120b").split(",").map((m) => m.trim()).filter(Boolean);
 
 function isTransient(e: unknown): boolean {
   const status = (e as { statusCode?: number })?.statusCode;
@@ -43,6 +46,19 @@ export async function peekForContent(stream: ReadableStream<LanguageModelV4Strea
   });
 }
 
+/**
+ * Models that just failed with a transient error are skipped for a while, so a turn does not pay two
+ * slow 429s on every step before reaching a model that works. In memory, per server instance.
+ */
+const coolingUntil = new Map<string, number>();
+export const COOLDOWN_MS = { perDay: 10 * 60_000, other: 60_000 };
+
+export function coolDown(modelId: string, e: unknown, now = Date.now()) {
+  const perDay = /per ?day/i.test(String((e as { message?: string })?.message ?? ""));
+  coolingUntil.set(modelId, now + (perDay ? COOLDOWN_MS.perDay : COOLDOWN_MS.other));
+}
+export const isCooling = (modelId: string, now = Date.now()) => (coolingUntil.get(modelId) ?? 0) > now;
+
 /** Tries `primary`; on a transient provider error before streaming starts, uses `fallback`. */
 export function withFallback(primary: LanguageModelV4, fallback: LanguageModelV4): LanguageModelV4 {
   return {
@@ -51,15 +67,18 @@ export function withFallback(primary: LanguageModelV4, fallback: LanguageModelV4
     modelId: primary.modelId,
     supportedUrls: primary.supportedUrls,
     async doGenerate(options) {
+      if (isCooling(primary.modelId)) return fallback.doGenerate(options);
       try {
         return await primary.doGenerate(options);
       } catch (e) {
         if (!isTransient(e)) throw e;
+        coolDown(primary.modelId, e);
         console.warn(`[genie] ${primary.modelId} unavailable, using ${fallback.modelId}`);
         return fallback.doGenerate(options);
       }
     },
     async doStream(options) {
+      if (isCooling(primary.modelId)) return fallback.doStream(options);
       try {
         const result = await primary.doStream(options);
         const stream = await peekForContent(result.stream);
@@ -67,6 +86,7 @@ export function withFallback(primary: LanguageModelV4, fallback: LanguageModelV4
         console.warn(`[genie] ${primary.modelId} returned an empty answer, using ${fallback.modelId}`);
       } catch (e) {
         if (!isTransient(e)) throw e;
+        coolDown(primary.modelId, e);
         console.warn(`[genie] ${primary.modelId} unavailable, using ${fallback.modelId}`);
       }
       return fallback.doStream(options);
@@ -74,9 +94,17 @@ export function withFallback(primary: LanguageModelV4, fallback: LanguageModelV4
   };
 }
 
+/** "groq:<model>" → Groq; anything else → Google Gemini. A provider without an API key is skipped. */
+export function modelFor(id: string): LanguageModelV4 {
+  return id.startsWith("groq:") ? groq(id.slice(5)) : google(id);
+}
+
+const hasKey = (id: string) => (id.startsWith("groq:") ? !!process.env.GROQ_API_KEY : !!process.env.GOOGLE_GENERATIVE_AI_API_KEY);
+
 export function genieModel(): LanguageModelV4 {
-  return [PRIMARY_MODEL, ...FALLBACK_MODELS]
-    .map((id) => google(id))
+  const ids = [PRIMARY_MODEL, ...FALLBACK_MODELS].filter(hasKey);
+  return (ids.length ? ids : [PRIMARY_MODEL])
+    .map(modelFor)
     .reduceRight((next, model) => withFallback(model, next));
 }
 

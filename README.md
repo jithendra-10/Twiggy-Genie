@@ -79,7 +79,7 @@ Genie at `/genie` is an MCP client of our own `/mcp`: it gets the same 8 tools a
 - above ₹2,000 the user's message must contain the exact total, which is then sent as `confirm_high_value_total`;
 - an order is cancelled only when the user asks to cancel.
 
-The chat streams; every tool call shows as a chip you can expand (input, result or error code), with tool count, latency and tokens per turn. The cart and order status update live in the side panel. Model: Gemini 3.5 Flash-Lite, falling back to Gemini 3.1 Flash-Lite on 429/5xx (`LLM_MODEL`, `LLM_FALLBACK_MODEL`).
+The chat streams; every tool call shows as a chip you can expand (input, result or error code), with tool count, latency and tokens per turn. The cart and order status update live in the side panel. Model chain: Gemini 3.5 Flash-Lite → Gemini 3.1 Flash-Lite → Groq `openai/gpt-oss-120b` (`LLM_MODEL`, `LLM_FALLBACK_MODEL`, comma-separated; `groq:` prefix picks Groq). The next model takes over on a 429/5xx or an empty answer, and a model that just hit its quota is skipped for a while, so turns don't pay for repeated failures.
 
 ## Feature status
 | Id | Feature | Status |

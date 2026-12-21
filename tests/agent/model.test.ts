@@ -42,3 +42,15 @@ describe("peekForContent", () => {
     expect(s).not.toBeNull();
   });
 });
+
+describe("cooldown", () => {
+  it("skips a model for 10 minutes after a per-day quota error, 1 minute otherwise", async () => {
+    const { coolDown, isCooling } = await import("@/agent/model");
+    const t = 1_000_000;
+    coolDown("m-day", { message: "Generate content requests per day limit exceeded" }, t);
+    coolDown("m-min", { message: "rate limited" }, t);
+    expect(isCooling("m-day", t + 5 * 60_000)).toBe(true);
+    expect(isCooling("m-min", t + 2 * 60_000)).toBe(false);
+    expect(isCooling("m-day", t + 11 * 60_000)).toBe(false);
+  });
+});

@@ -82,7 +82,7 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
         stepPolicy(stepNumber, steps.flatMap((s) => s.toolCalls.map((c) => c.toolName)), Object.keys(tools)) as never,
       maxRetries: 1,
       temperature: 0.3,
-      providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } } },
+      providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } }, groq: { reasoningEffort: "low" } },
       onStepFinish: (step) => {
         stats.toolCalls += step.toolCalls.length;
         const model = step.response?.modelId;
