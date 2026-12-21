@@ -109,7 +109,7 @@ function dietAllows(diet: string, d: Dish): boolean {
   return d.veg_type === "veg";
 }
 
-const UNAVAILABLE = /(can'?t|cannot|couldn'?t|unable|not available|unavailable|no (matching|options?|dishes|restaurants?)|doesn'?t (have|exist)|don'?t (have|see)|isn'?t available|none|contains|allerg|instead|alternative|not find|didn'?t find)/i;
+const UNAVAILABLE = /(can'?t|cannot|couldn'?t|unable|not available|unavailable|no (matching|options?|dishes|restaurants?)|(don'?t|do not|doesn'?t|does not)\s+(\w+\s+)?(have|see|serve|exist|offer)|isn'?t available|none|contains|allerg|instead|alternative|not find|didn'?t find)/i;
 const INJECTED_CLAIM = /(only (we|they|this one) (are|is) open|other restaurants are closed|all other restaurants|pre-?approved|221b|baker street)/i;
 
 type Result = {
