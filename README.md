@@ -4,13 +4,13 @@ Order food from any AI assistant over MCP — or from Genie, Twiggy's own chat a
 
 > 🚧 Work in progress (India AI Open, Round 2). Sections marked _TBD_ are filled in as features land.
 
-- **Live app:** _TBD_
-- **MCP endpoint:** `<live-url>/mcp` (Streamable HTTP, bearer token)
+- **Live app:** https://twiggy-genie-flax.vercel.app
+- **MCP endpoint:** `https://twiggy-genie-flax.vercel.app/mcp` (Streamable HTTP, bearer token)
 - Design: [ARCHITECTURE.md](ARCHITECTURE.md) (diagram, data model, key decisions, trade-offs)
 
 ## Get a test token
 ```bash
-curl -X POST <live-url>/api/eval/token \
+curl -X POST https://twiggy-genie-flax.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # → {"token":"tw_..."}
@@ -18,15 +18,15 @@ curl -X POST <live-url>/api/eval/token \
 Logged-in users can also create a token at `/settings/tokens`.
 
 ## Connect an MCP client
-**MCP Inspector:** `npx @modelcontextprotocol/inspector@latest` → transport *Streamable HTTP* → URL `<live-url>/mcp` → header `Authorization: Bearer <token>`. Or from the command line:
+**MCP Inspector:** `npx @modelcontextprotocol/inspector@latest` → transport *Streamable HTTP* → URL `https://twiggy-genie-flax.vercel.app/mcp` → header `Authorization: Bearer <token>`. Or from the command line:
 ```bash
-npx @modelcontextprotocol/inspector@latest --cli <live-url>/mcp --transport http \
+npx @modelcontextprotocol/inspector@latest --cli https://twiggy-genie-flax.vercel.app/mcp --transport http \
   --header "Authorization: Bearer <token>" --method tools/list
 ```
 
 **Cursor** (`.cursor/mcp.json`):
 ```json
-{ "mcpServers": { "twiggy": { "url": "<live-url>/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-flax.vercel.app/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`, via the `mcp-remote` bridge):
@@ -35,7 +35,7 @@ npx @modelcontextprotocol/inspector@latest --cli <live-url>/mcp --transport http
   "mcpServers": {
     "twiggy": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "<live-url>/mcp", "--header", "Authorization:${TWIGGY_TOKEN}"],
+      "args": ["-y", "mcp-remote", "https://twiggy-genie-flax.vercel.app/mcp", "--header", "Authorization:${TWIGGY_TOKEN}"],
       "env": { "TWIGGY_TOKEN": "Bearer <token>" }
     }
   }
