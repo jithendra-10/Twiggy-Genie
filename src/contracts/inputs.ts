@@ -63,7 +63,14 @@ export const loginInput = z.object({
   password: z.string().min(1).max(200),
 });
 
-export const profileUpdateInput = profileInput.partial();
+/**
+ * Only the fields sent are changed. allergens and budget are redefined without their sign-up defaults:
+ * zod applies a default even inside partial(), so updating just the budget used to clear the allergens.
+ */
+export const profileUpdateInput = profileInput.partial().extend({
+  allergens: allergenList.optional(),
+  budget: z.number().int().min(50).max(100_000).optional(),
+});
 
 // ---------- commerce (the 8 MCP tools) ----------
 
