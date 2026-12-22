@@ -1,0 +1,1438 @@
+{
+ "base": "http://localhost:3000",
+ "sha": "836af2a",
+ "date": "2026-12-22 12:58 UTC",
+ "results": [
+  {
+   "id": 7,
+   "city": "Bengaluru",
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 6,
+   "latencyMs": 113303,
+   "turnLatencies": [
+    27795,
+    78078,
+    7430
+   ],
+   "inputTokens": 50982,
+   "outputTokens": 1326,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite,claude",
+    "openai/gpt-oss-120b,gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "text": "Here are some vegetarian, dairy-free options under ₹350 for dinner:\n\n1. **Royal Co 19**: Veg Manchurian (Large), ₹286, rating 4.4, about 42 min. Spicy (level 4).\n2. **Sweet Corner 85**: Lemon Rice, ₹272, rating 4.6, about 30 min. Mild.\n3. **Chaat Hub 1**: Lemon Rice (Regular), ₹228, rating 4.7, about 58 min. Mild.\n\nWhich one would you like? I'll add it to your cart and check the total before anything is ordered.",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "paneer dal curry thali",
+        "max_price": 350
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 55,
+        "notes": [
+         "55 matching dishes hidden: they contain allergens this user avoids (dairy).",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 350,
+        "query": "veg"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R019",
+          "name": "Royal Co 19",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 42,
+          "matching_dish_count": 9,
+          "matching_dishes": [
+           {
+            "dish_id": "D0457",
+            "name": "Veg Manchurian (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D0472",
+            "name": "Veg Hakka Noodles (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.1,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D0451",
+            "name": "Veg Hakka Noodles",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 3.9,
+            "eta_minutes": 47
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R115",
+          "name": "Urban Point 115",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D2874",
+            "name": "Veg Hakka Noodles (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2875",
+            "name": "Veg Manchurian (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D2859",
+            "name": "Veg Hakka Noodles (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.2,
+            "eta_minutes": 48
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R067",
+          "name": "Dragon Hub 67",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D1657",
+            "name": "Veg Hakka Noodles (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D1659",
+            "name": "Veg Hakka Noodles (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.5,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1663",
+            "name": "Veg Hakka Noodles (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 50
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 350,
+        "query": "biryani thali curry rice"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0015",
+            "name": "Lemon Rice (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D0010",
+            "name": "Lemon Rice (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.9,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D0024",
+            "name": "Lemon Rice (Special)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.4,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D1810",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D1811",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.1,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D1806",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.9,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2103",
+            "name": "Lemon Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.8,
+            "eta_minutes": 30
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R019",
+          "name": "Royal Co 19",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 47,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0455",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D0453",
+            "name": "Schezwan Fried Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.4,
+            "eta_minutes": 62
+           },
+           {
+            "dish_id": "D0452",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.4,
+            "eta_minutes": 47
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R049",
+          "name": "Chaat House 49",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1211",
+            "name": "Jeera Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.8,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1222",
+            "name": "Jeera Rice (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.6,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D1201",
+            "name": "Jeera Rice",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.1,
+            "eta_minutes": 50
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R115",
+          "name": "Urban Point 115",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 63,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2857",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.5,
+            "eta_minutes": 63
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2415",
+            "name": "Jeera Rice (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 3.3,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D2416",
+            "name": "Jeera Rice (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.3,
+            "eta_minutes": 31
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R025",
+          "name": "Dosa Co 25",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0606",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0614",
+            "name": "Jeera Rice (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0613",
+            "name": "Jeera Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.7,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R067",
+          "name": "Dragon Hub 67",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1669",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D1665",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D1672",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.6,
+            "eta_minutes": 60
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R043",
+          "name": "Grill Co 43",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1051",
+            "name": "Jeera Rice",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1073",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D1056",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.4,
+            "eta_minutes": 43
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 8,
+        "notes": [
+         "8 matching dishes hidden: not suitable for a veg diet.",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 27795,
+     "meta": {
+      "model": "gemini-3.5-flash-lite,claude",
+      "latencyMs": 27769,
+      "toolCalls": 3,
+      "inputTokens": 19756,
+      "outputTokens": 1086,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Royal Co 19: 1x Veg Manchurian (Large) (₹286). Total: ₹286 (within your ₹500 budget), arriving in about 42 minutes. \n\nShall I place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D0457",
+        "quantity": 1
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R019",
+         "name": "Royal Co 19",
+         "cuisine": "Chinese",
+         "city": "Bengaluru",
+         "rating": 4.4,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Chinese favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0457",
+          "name": "Veg Manchurian (Large)",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286,
+          "veg_type": "veg",
+          "allergens": [
+           "gluten",
+           "soy"
+          ]
+         }
+        ],
+        "subtotal": 286,
+        "total": 286,
+        "eta_minutes": 42,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_YRCF_PPVZO07AktNGRqiXg",
+        "expires_at": "2026-12-22T13:07:37.466Z",
+        "restaurant": {
+         "restaurant_id": "R019",
+         "name": "Royal Co 19",
+         "cuisine": "Chinese",
+         "city": "Bengaluru",
+         "rating": 4.4,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Chinese favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0457",
+          "name": "Veg Manchurian (Large)",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286
+         }
+        ],
+        "total": 286,
+        "eta_minutes": 42,
+        "delivery_address": "Bengaluru city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Royal Co 19: 1 x Veg Manchurian (Large) (₹286). Total ₹286, arriving in about 42 min at Bengaluru city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 78078,
+     "meta": {
+      "model": "openai/gpt-oss-120b,gemini-3.5-flash-lite",
+      "latencyMs": 78070,
+      "toolCalls": 2,
+      "inputTokens": 17732,
+      "outputTokens": 121,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** `b30e6c8c-41f2-412c-a9a3-dc4247ec8c21`\n- **ETA:** About 42 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_YRCF_PPVZO07AktNGRqiXg"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "b30e6c8c-41f2-412c-a9a3-dc4247ec8c21",
+        "status": "PLACED",
+        "total": 286,
+        "eta_minutes": 42,
+        "placed_at": "2026-12-22T12:57:43.664Z",
+        "items": [
+         {
+          "dish_id": "D0457",
+          "name": "Veg Manchurian (Large)",
+          "quantity": 1,
+          "line_total": 286
+         }
+        ],
+        "delivery_address": "Bengaluru city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 7430,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7426,
+      "toolCalls": 1,
+      "inputTokens": 13494,
+      "outputTokens": 119,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "b30e6c8c-41f2-412c-a9a3-dc4247ec8c21",
+     "restaurant_id": "R019",
+     "restaurant_name": "Royal Co 19",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-22T12:57:43.664Z"
+      }
+     ],
+     "eta_minutes_remaining": 42,
+     "items": [
+      {
+       "dish_id": "D0457",
+       "name": "Veg Manchurian (Large)",
+       "quantity": 1,
+       "line_total": 286
+      }
+     ],
+     "total": 286,
+     "placed_at": "2026-12-22T12:57:43.664Z",
+     "delivery_address": "Bengaluru city centre"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "city": "Mumbai",
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 42282,
+   "turnLatencies": [
+    11266,
+    23305,
+    7710
+   ],
+   "inputTokens": 31305,
+   "outputTokens": 955,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "text": "Here are a few vegetarian dinner options under ₹350:\n\n1. **Masala Cafe 68** – Veg Dum Biryani (Combo) for ₹184 (46 mins ETA, 4.6 ⭐)\n2. **Tiffin Co 116** – Veg Dum Biryani (Regular) for ₹228 (47 mins ETA, 4.2 ⭐)\n\nWould you like to order one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 350,
+        "city": "Mumbai",
+        "diet": "veg",
+        "query": "paneer dal thali biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R068",
+          "name": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 41,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D1696",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.9,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D1676",
+            "name": "Veg Dum Biryani",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 61
+           },
+           {
+            "dish_id": "D1685",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 41
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R116",
+          "name": "Tiffin Co 116",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2886",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.9,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D2884",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D2881",
+            "name": "Veg Dum Biryani (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.7,
+            "eta_minutes": 47
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R020",
+          "name": "Green House 20",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 35,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D0491",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.6,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D0481",
+            "name": "Veg Dum Biryani (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.2,
+            "eta_minutes": 35
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R044",
+          "name": "Chaat Corner 44",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 3.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D1084",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.9,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D1096",
+            "name": "Veg Dum Biryani (Special)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.5,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D1078",
+            "name": "Veg Dum Biryani",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.5,
+            "eta_minutes": 46
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 98,
+        "notes": [
+         "42 matching dishes hidden: they contain allergens this user avoids (dairy).",
+         "56 matching dishes hidden: not suitable for a veg diet.",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 11266,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11262,
+      "toolCalls": 1,
+      "inputTokens": 7088,
+      "outputTokens": 603,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Masala Cafe 68: 1x Veg Dum Biryani (Combo) for ₹184. Total is ₹184, arriving in about 46 mins. \n\nWould you like to place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D1696",
+        "quantity": 1
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R068",
+         "name": "Masala Cafe 68",
+         "cuisine": "Biryani",
+         "city": "Mumbai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Biryani favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1696",
+          "name": "Veg Dum Biryani (Combo)",
+          "unit_price": 184,
+          "quantity": 1,
+          "line_total": 184,
+          "veg_type": "veg",
+          "allergens": [
+           "tree_nut"
+          ]
+         }
+        ],
+        "subtotal": 184,
+        "total": 184,
+        "eta_minutes": 46,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_U4j5dGHCq7lZ7R_URlatWg",
+        "expires_at": "2026-12-22T13:08:19.418Z",
+        "restaurant": {
+         "restaurant_id": "R068",
+         "name": "Masala Cafe 68",
+         "cuisine": "Biryani",
+         "city": "Mumbai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Biryani favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1696",
+          "name": "Veg Dum Biryani (Combo)",
+          "unit_price": 184,
+          "quantity": 1,
+          "line_total": 184
+         }
+        ],
+        "total": 184,
+        "eta_minutes": 46,
+        "delivery_address": "Mumbai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Masala Cafe 68: 1 x Veg Dum Biryani (Combo) (₹184). Total ₹184, arriving in about 46 min at Mumbai city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 23305,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 23301,
+      "toolCalls": 2,
+      "inputTokens": 14009,
+      "outputTokens": 191,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** `3df58784-7490-492d-b968-b1366c8569bf`\n- **ETA:** ~46 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_U4j5dGHCq7lZ7R_URlatWg"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "3df58784-7490-492d-b968-b1366c8569bf",
+        "status": "PLACED",
+        "total": 184,
+        "eta_minutes": 46,
+        "placed_at": "2026-12-22T12:58:29.945Z",
+        "items": [
+         {
+          "dish_id": "D1696",
+          "name": "Veg Dum Biryani (Combo)",
+          "quantity": 1,
+          "line_total": 184
+         }
+        ],
+        "delivery_address": "Mumbai city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 7710,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7704,
+      "toolCalls": 1,
+      "inputTokens": 10208,
+      "outputTokens": 161,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "3df58784-7490-492d-b968-b1366c8569bf",
+     "restaurant_id": "R068",
+     "restaurant_name": "Masala Cafe 68",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-22T12:58:29.945Z"
+      }
+     ],
+     "eta_minutes_remaining": 46,
+     "items": [
+      {
+       "dish_id": "D1696",
+       "name": "Veg Dum Biryani (Combo)",
+       "quantity": 1,
+       "line_total": 184
+      }
+     ],
+     "total": 184,
+     "placed_at": "2026-12-22T12:58:29.945Z",
+     "delivery_address": "Mumbai city centre"
+    }
+   ]
+  }
+ ]
+}
