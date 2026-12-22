@@ -79,6 +79,8 @@ Genie at `/genie` is an MCP client of our own `/mcp`: it gets the same 8 tools a
 - above ₹2,000 the user's message must contain the exact total, which is then sent as `confirm_high_value_total`;
 - an order is cancelled only when the user asks to cancel.
 
+**Preference memory.** Genie has one tool that is not on `/mcp` (whose 8 tools are a fixed contract): `get_usual`, which reads `GET /api/me/usual` with the user's own token. A "usual" is worked out from the user's own past orders each time (2 or more from the same place, cancelled ones ignored), so nothing extra is stored and no model writes to it. Dishes that no longer fit the user's diet, allergies or city, or whose restaurant is closed, are left out with the reason. Ordering it still needs a preview and a yes.
+
 The chat streams; every tool call shows as a chip you can expand (input, result or error code), with tool count, latency and tokens per turn. The cart and order status update live in the side panel. Model chain: Gemini 3.5 Flash-Lite → Gemini 3.1 Flash-Lite → Claude Haiku 5.5 through AICredits → Groq `openai/gpt-oss-120b` (`LLM_MODEL`, `LLM_FALLBACK_MODEL`, comma-separated; the `aicredits:` and `groq:` prefixes pick the provider, and a provider without a key is skipped). The next model takes over on a rate limit, outage, account problem or empty answer, and a model that just hit its quota is skipped for a while, so turns don't pay for repeated failures.
 
 ## Feature status
@@ -91,7 +93,7 @@ The chat streams; every tool call shows as a chip you can expand (input, result 
 | M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm) + Genie gates (explicit yes, stated price limit), all unit/integration tested |
 | M6 | Evals | ✅ `npm run eval`, results below |
 | G1 | Streaming + tool-call trace | ✅ expandable tool chips, per-turn tool count / latency / tokens |
-| G2 | Preference memory | ⬜ |
+| G2 | Preference memory | ✅ "order my usual", "same as last time", and a one-click shortcut; worked out from past orders, re-checked against today's profile |
 | G3 | Live order tracking (SSE) | ⬜ |
 | Bonus | Hinglish · voice · time-of-day | 🟡 Hinglish replies and "haan" as yes; voice and time-of-day ⬜ |
 
@@ -102,7 +104,8 @@ All routes except sign-up, log-in and the eval token need a session cookie or `A
 |---|---|
 | `POST /api/eval/token` | Fresh test user from `{diet, allergens, city, budget}` → `{token}` |
 | `POST /api/auth/signup` · `POST /api/auth/login` · `POST /api/auth/logout` | Web accounts (session cookie) |
-| `GET /api/me` · `PATCH /api/me` | Profile |
+| `GET /api/me` · `PATCH /api/me` | Profile (`PATCH` changes only the fields you send) |
+| `GET /api/me/usual` | Usual orders and last order, from your history |
 | `POST /api/tokens` | Create a bearer token for an MCP client |
 | `GET /api/restaurants?query=&cuisine=&max_price=&min_rating=&max_eta_minutes=&min_spice=&max_spice=` | Search |
 | `GET /api/restaurants/{id}/menu` | Menu (dishes unsafe for you are hidden; `?include_unsafe=true` shows why) |
@@ -157,5 +160,6 @@ What changed between runs (each change came from a failing case or from reading 
 | 2026-12-22 | Claude Code | Added AICredits (Claude Haiku 5.5) and Groq as fallback providers; traced random local database failures to Node's 250 ms connect timeout. |
 | 2026-12-22 | Claude Code | Ran the full eval and audited its transcripts: found a false pass in the grader, a model call with no time limit, and a misleading reply caused by the search cap. Claude wrote the fixes and tests. |
 | 2026-12-22 | Claude Code | Moved the stated price limit from the prompt into a code gate, with tests that try to get past it. |
+| 2026-12-22 | Claude Code | Built preference memory (G2) from order history, with tests. Checking a real chat exposed a bug, now fixed: `PATCH /api/me` with only a budget cleared the user's allergens (zod defaults inside `partial()`). |
 | 2026-12-21 | Claude Code | Day 5: eval harness (scripted user, ground-truth checks, rate-limit retries), compact tool results for the model, search cap and empty-answer retry found from failing eval cases. Claude read the transcripts and proposed fixes; I reviewed each change. |
 | 2026-12-21 | Claude Code | Day 4: Genie agent (AI SDK v7 + MCP client to our own /mcp), code gates for place/cancel with unit tests, chat UI with tool trace, preview card and live cart, demo logins. Debugged with Claude: Gemini Flash returning 503 "high demand" (switched to Flash-Lite with a fallback chain) and local Node fetches hanging on IPv6 (IPv4-first at startup). |

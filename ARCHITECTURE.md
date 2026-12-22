@@ -82,6 +82,8 @@ Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(token_has
 
 **Prompt injection.** Safety does not depend on detecting it: no tool can change the delivery address or skip confirmation, and every result carries the true `is_open`. On top of that, descriptions are sanitized at seed time (suspicious sentences dropped, `description_flagged` set) and tool output is treated as untrusted data.
 
+**Preference memory is derived, not stored.** "Your usual" is a pure function (`src/domain/memory.ts`) over the user's last 30 uncancelled orders. There is no memory table and no LLM-written notes, so it cannot drift from what happened or be poisoned by restaurant text. Each remembered dish passes through the same `unsafeReasons` check as a search result, because the profile may have changed since. Genie reads it over REST with the user's token, so the MCP tool list stays exactly the 8 contract tools. The cost: it only knows what was ordered, not tastes the user mentions in chat.
+
 **ETA.** `prep_minutes + ceil(5 + km × 1.3 / 25 × 60)`: haversine distance, 1.3 road factor, 25 km/h, 5 min pickup. Users without coordinates (e.g. eval-token users) are placed at their city's centroid.
 
 **Order simulator.** Status is a pure function of time since placing (scaled by `SIM_SPEED`): PLACED → ACCEPTED (0.5 min) → PREPARING (1 min) → OUT_FOR_DELIVERY (+prep) → DELIVERED (ETA). No background worker is needed on serverless. Cancel is allowed only in PLACED or ACCEPTED.

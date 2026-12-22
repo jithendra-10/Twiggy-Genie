@@ -45,6 +45,10 @@ function summary(name: string, data: Record<string, unknown> | undefined): strin
       return `total ${rupees(data.total as number)}`;
     case "place_order":
       return "order placed";
+    case "get_usual": {
+      const n = data.orders_count as number;
+      return n ? `from ${n} past order${n === 1 ? "" : "s"}` : "no orders yet";
+    }
     default:
       return String(data.status ?? "");
   }
@@ -59,6 +63,7 @@ const LABELS: Record<string, string> = {
   place_order: "Placing order",
   track_order: "Tracking order",
   cancel_order: "Cancelling order",
+  get_usual: "Remembering past orders",
 };
 
 export function ToolChip({ part }: { part: ToolPartData }) {

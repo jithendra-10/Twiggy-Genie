@@ -1,6 +1,7 @@
 /**
  * Genie's agent loop. Genie is just another MCP client: it calls our own /mcp with the user's
- * token, so it gets exactly the same tools and guardrails as Claude Desktop or Cursor.
+ * token, so it gets exactly the same tools and guardrails as Claude Desktop or Cursor,
+ * plus one read-only tool for the user's own order history (see memory.ts).
  * On top of that, place_order and cancel_order are wrapped in code gates (see gates.ts).
  */
 import { createMCPClient } from "@ai-sdk/mcp";
@@ -8,6 +9,7 @@ import { convertToModelMessages, stepCountIs, streamText, type ToolSet, type UIM
 import type { UserCtx } from "@/services/context";
 import { compactForModel } from "./compact";
 import { gateCancelOrder, gatePlaceOrder, previewShownBeforeLastUserMessage, type ChatMessage } from "./gates";
+import { usualTool } from "./memory";
 import { genieModel } from "./model";
 import { MAX_SEARCHES, MAX_STEPS, SEARCH_LIMIT_MESSAGE, stepPolicy } from "./policy";
 import { overLimitMessage, statedPriceLimit } from "./price-limit";
@@ -107,7 +109,7 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
   });
   const stats: TurnStats = { toolCalls: 0, gateBlocks: [], models: [] };
   try {
-    const tools = gateTools(await mcp.tools(), opts.messages as unknown as ChatMessage[], stats);
+    const tools = gateTools({ ...(await mcp.tools()), get_usual: usualTool(opts.mcpUrl, opts.token) as ToolSet[string] }, opts.messages as unknown as ChatMessage[], stats);
     const result = streamText({
       model: genieModel(),
       instructions: genieInstructions(opts.user),

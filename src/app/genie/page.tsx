@@ -6,7 +6,9 @@ import { Nav } from "@/components/Nav";
 import { OrderCard, PreviewCard, ToolChip, toolNameOf, type ToolPartData } from "@/components/genie/ToolPart";
 import { SidePanel } from "@/components/genie/SidePanel";
 import { Markdown } from "@/components/genie/Markdown";
+import { api } from "@/lib/client";
 import { useProfile } from "@/lib/useProfile";
+import type { OrderMemory } from "@/services/memory";
 import type { GenieMetadata } from "@/app/api/chat/route";
 
 const SUGGESTIONS = [
@@ -21,6 +23,7 @@ const CART_TOOLS = new Set(["add_to_cart", "preview_order", "place_order", "canc
 export default function GeniePage() {
   const { profile } = useProfile();
   const [input, setInput] = useState("");
+  const [usual, setUsual] = useState<OrderMemory["usuals"][number]>();
   const { messages, sendMessage, status, error, stop } = useChat<UIMessage<GenieMetadata>>({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
@@ -38,6 +41,11 @@ export default function GeniePage() {
     // Braces matter: newer browsers return a Promise from scrollIntoView, and React treats a returned value as cleanup.
     bottom.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  useEffect(() => {
+    // Only a shortcut on the empty chat: if it fails, the chat works without it.
+    api<OrderMemory>("/api/me/usual").then((m) => setUsual(m.usuals.find((u) => u.items.length)), () => {});
+  }, []);
 
   const send = (text: string) => {
     if (!text.trim() || busy) return;
@@ -62,6 +70,11 @@ export default function GeniePage() {
                   order without your yes.
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
+                  {usual && (
+                    <button onClick={() => send("Order my usual")} className="rounded-full border border-orange-400 bg-orange-50 px-3 py-1.5 text-sm font-medium hover:bg-orange-100">
+                      My usual from {usual.restaurant}
+                    </button>
+                  )}
                   {SUGGESTIONS.map((s) => (
                     <button key={s} onClick={() => send(s)} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:border-orange-400">
                       {s}
