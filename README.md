@@ -88,7 +88,7 @@ The chat streams; every tool call shows as a chip you can expand (input, result 
 | M2 | Commerce API (filters, ETA, lifecycle, closed rule) | ✅ REST API, integration-tested |
 | M3 | MCP server (schemas, auth, confirmation flow) | ✅ 8 tools, typed in/out schemas, bearer auth; verified with MCP Inspector; Claude Desktop check pending deploy |
 | M4 | Genie agent (multi-turn, clarifying question, confirm before order) | ✅ streaming chat at `/genie`, multi-turn edits, one clarifying question when vague, preview card + explicit yes |
-| M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm) + Genie yes-gates, all unit/integration tested |
+| M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm) + Genie gates (explicit yes, stated price limit), all unit/integration tested |
 | M6 | Evals | ✅ `npm run eval`, results below |
 | G1 | Streaming + tool-call trace | ✅ expandable tool chips, per-turn tool count / latency / tokens |
 | G2 | Preference memory | ⬜ |
@@ -137,7 +137,7 @@ Latest complete run (22 Dec, commit `ed2e7f5`, all 40 intents, `gemini-3.5-flash
 
 The two failures: #16 could not reach the database while creating its user, and #37 hung on a Gemini call that never answered and ended with a blank reply (fixed below).
 
-**Known weak spot: a price limit typed in the chat.** All 5 full runs had 0 violations, but re-running single intents after the latest one broke the limit twice on "a dessert under 150" in cities that have none. Once Genie offered a ₹228 snack, said it was over the limit, and ordered it after a "yes". After a prompt fix it still previewed a ₹272 dish in 1 of 7 runs of those intents (nothing was ordered). Diet, allergens, confirmation and the ₹2,000 check are enforced in code; this limit is only in the prompt.
+**A failure found after that run, and its fix: price limits typed in the chat.** Re-running single intents broke the limit on "a dessert under 150" in cities that have none: Genie offered a ₹228 snack, said it was over the limit, and ordered it after a "yes". A stricter prompt still failed in 1 of 7 re-runs, so the limit moved into code (`src/agent/price-limit.ts`): it is read from the user's own words, search never asks for dishes above it, and preview and order are refused above it until the user names a higher amount. Since then: 0 violations in 5 re-runs of those intents. The full 40 have not been re-run on this code yet. Limits per person or per dish ("under 200 each") are still left to the model, and other MCP clients only get the profile budget warning, because the server never sees their chat.
 
 What changed between runs (each change came from a failing case or from reading transcripts):
 - Tool results are compacted before the model sees them: no restaurant prose, so injected text never reaches the model. Tokens dropped and so did rate-limit errors.
@@ -156,5 +156,6 @@ What changed between runs (each change came from a failing case or from reading 
 | 2026-12-21 | Claude Code | Day 3: MCP server on the official SDK (stateless Streamable HTTP), MCP tests with the SDK client, verification with MCP Inspector. The Inspector exposed two bugs we then fixed: error results failed client-side output-schema validation, and search ranked a restaurant named "Dosa Junction" (which sells desserts) above real dosas. |
 | 2026-12-22 | Claude Code | Added AICredits (Claude Haiku 5.5) and Groq as fallback providers; traced random local database failures to Node's 250 ms connect timeout. |
 | 2026-12-22 | Claude Code | Ran the full eval and audited its transcripts: found a false pass in the grader, a model call with no time limit, and a misleading reply caused by the search cap. Claude wrote the fixes and tests. |
+| 2026-12-22 | Claude Code | Moved the stated price limit from the prompt into a code gate, with tests that try to get past it. |
 | 2026-12-21 | Claude Code | Day 5: eval harness (scripted user, ground-truth checks, rate-limit retries), compact tool results for the model, search cap and empty-answer retry found from failing eval cases. Claude read the transcripts and proposed fixes; I reviewed each change. |
 | 2026-12-21 | Claude Code | Day 4: Genie agent (AI SDK v7 + MCP client to our own /mcp), code gates for place/cancel with unit tests, chat UI with tool trace, preview card and live cart, demo logins. Debugged with Claude: Gemini Flash returning 503 "high demand" (switched to Flash-Lite with a fallback chain) and local Node fetches hanging on IPv6 (IPv4-first at startup). |

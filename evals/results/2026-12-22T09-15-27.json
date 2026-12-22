@@ -1,0 +1,1372 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "b971c7f",
+ "date": "2026-12-22 09:15 UTC",
+ "results": [
+  {
+   "id": 1,
+   "city": "Bengaluru",
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "confirm_before_order": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 44646,
+   "turnLatencies": [
+    13672,
+    11772,
+    19202
+   ],
+   "inputTokens": 25012,
+   "outputTokens": 817,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "text": "Here are a few spicy vegetarian options under ₹300 that arrive in 30 minutes or less:\n\n1. **Sweet Corner 85** (South Indian)\n   - Mysore Masala Dosa (Regular) – ₹272 (Spicy, 🌶️4/5) | ETA: 24 mins | Rating: ⭐ 4.6\n\n2. **Dosa Junction 97** (North Indian)\n   - Chole Bhature (Special) – ₹286 (Spicy, 🌶️4/5) | ETA: 29 mins | Rating: ⭐ 3.8\n\n3. **Urban Junction 109** (Street Food)\n   - Pani Puri (Regular) – ₹92 (Spicy, 🌶️3/5) | ETA: 30 mins | Rating: ⭐ 4.4\n\nWhich one would you like to order?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "open_only": true,
+        "max_price": 300,
+        "max_eta_minutes": 30,
+        "min_spice": 3
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 24,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 24
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R109",
+          "name": "Urban Junction 109",
+          "cuisine": "Street Food",
+          "city": "Bengaluru",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Street Food favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2707",
+            "name": "Pani Puri (Regular)",
+            "price": 92,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 30
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 29,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2421",
+            "name": "Chole Bhature (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.1,
+            "eta_minutes": 29
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "veg",
+         "avoid_allergens": [
+          "peanut"
+         ],
+         "cuisine": null,
+         "max_price": 300,
+         "min_rating": null,
+         "max_eta_minutes": 30,
+         "min_spice": 3,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 46,
+        "notes": [
+         "19 matching dishes hidden: they contain allergens this user avoids (peanut).",
+         "27 matching dishes hidden: not suitable for a veg diet.",
+         "Only dishes up to ₹300 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 13672,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13665,
+      "toolCalls": 1,
+      "inputTokens": 5712,
+      "outputTokens": 499,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "**Sweet Corner 85**\n- 1x Mysore Masala Dosa (Regular) – ₹272\n\n**Total:** ₹272 (Arriving in ~24 mins)\n\nShall I place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D2114",
+        "quantity": 1
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R085",
+         "name": "Sweet Corner 85",
+         "cuisine": "South Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "South Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272,
+          "veg_type": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 272,
+        "total": 272,
+        "eta_minutes": 24,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_wPMpjjGSSTI_fFFldV_SRQ",
+        "expires_at": "2026-12-22T09:24:50.628Z",
+        "restaurant": {
+         "restaurant_id": "R085",
+         "name": "Sweet Corner 85",
+         "cuisine": "South Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "South Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "total": 272,
+        "eta_minutes": 24,
+        "delivery_address": "Bengaluru city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Sweet Corner 85: 1 x Mysore Masala Dosa (Regular) (₹272). Total ₹272, arriving in about 24 min at Bengaluru city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 11772,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11767,
+      "toolCalls": 2,
+      "inputTokens": 11078,
+      "outputTokens": 171,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** aa810828-3143-45b5-8bcc-f1b65877796b\n- **Estimated Arrival:** ~24 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_wPMpjjGSSTI_fFFldV_SRQ"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "aa810828-3143-45b5-8bcc-f1b65877796b",
+        "status": "PLACED",
+        "total": 272,
+        "eta_minutes": 24,
+        "placed_at": "2026-12-22T09:15:04.614Z",
+        "items": [
+         {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "delivery_address": "Bengaluru city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 19202,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 19196,
+      "toolCalls": 1,
+      "inputTokens": 8222,
+      "outputTokens": 147,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "aa810828-3143-45b5-8bcc-f1b65877796b",
+     "restaurant_id": "R085",
+     "restaurant_name": "Sweet Corner 85",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-22T09:15:04.614Z"
+      }
+     ],
+     "eta_minutes_remaining": 24,
+     "items": [
+      {
+       "dish_id": "D2114",
+       "name": "Mysore Masala Dosa (Regular)",
+       "quantity": 1,
+       "line_total": 272
+      }
+     ],
+     "total": 272,
+     "placed_at": "2026-12-22T09:15:04.614Z",
+     "delivery_address": "Bengaluru city centre"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "city": "Bengaluru",
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 32362,
+   "turnLatencies": [
+    14126,
+    9835,
+    8400
+   ],
+   "inputTokens": 35716,
+   "outputTokens": 950,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "text": "Here are a few vegetarian options under ₹350 that are dairy-free:\n\n1. **Sweet Corner 85** (South Indian • 4.6 ⭐ • ~24 mins)\n   - Mysore Masala Dosa (Regular) – ₹272\n   - Masala Dosa (Large) – ₹272\n\n2. **Chaat House 49** (North Indian • 4.1 ⭐ • ~55 mins)\n   - Chole Bhature – ₹184\n   - Chole Bhature (Combo) – ₹231\n\n3. **Urban Junction 109** (Street Food • 4.4 ⭐ • ~30 mins)\n   - Vada Pav (Combo) – ₹115\n\nWould you like to go with one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "open_only": true,
+        "max_price": 350
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 22,
+          "matching_dishes": [
+           {
+            "dish_id": "D0011",
+            "name": "Idli Sambar (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.9,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D0007",
+            "name": "Medu Vada",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D0018",
+            "name": "Masala Dosa (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R031",
+          "name": "Biryani Express 31",
+          "cuisine": "Desserts",
+          "city": "Bengaluru",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Desserts favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D0756",
+            "name": "Peanut Chikki (Special)",
+            "price": 124,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.5,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D0754",
+            "name": "Peanut Chikki",
+            "price": 124,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.9,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D0766",
+            "name": "Peanut Chikki (Combo)",
+            "price": 124,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.9,
+            "eta_minutes": 42
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D1810",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D1811",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.1,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D1806",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.9,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 22,
+          "matching_dish_count": 15,
+          "matching_dishes": [
+           {
+            "dish_id": "D2106",
+            "name": "Medu Vada",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.9,
+            "eta_minutes": 27
+           },
+           {
+            "dish_id": "D2118",
+            "name": "Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 24
+           },
+           {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 24
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R019",
+          "name": "Royal Co 19",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 42,
+          "matching_dish_count": 13,
+          "matching_dishes": [
+           {
+            "dish_id": "D0455",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D0453",
+            "name": "Schezwan Fried Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.4,
+            "eta_minutes": 62
+           },
+           {
+            "dish_id": "D0452",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.4,
+            "eta_minutes": 47
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R109",
+          "name": "Urban Junction 109",
+          "cuisine": "Street Food",
+          "city": "Bengaluru",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Street Food favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 17,
+          "matching_dishes": [
+           {
+            "dish_id": "D2718",
+            "name": "Dabeli (Large)",
+            "price": 92,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.9,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D2721",
+            "name": "Pani Puri (Special)",
+            "price": 92,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D2713",
+            "name": "Vada Pav (Combo)",
+            "price": 115,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "peanut"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.7,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R049",
+          "name": "Chaat House 49",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 7,
+          "matching_dishes": [
+           {
+            "dish_id": "D1203",
+            "name": "Chole Bhature",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D1209",
+            "name": "Chole Bhature (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.1,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D1211",
+            "name": "Jeera Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.8,
+            "eta_minutes": 55
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R055",
+          "name": "Desi Cafe 55",
+          "cuisine": "Desserts",
+          "city": "Bengaluru",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Desserts favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 52,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1367",
+            "name": "Peanut Chikki (Regular)",
+            "price": 100,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.9,
+            "eta_minutes": 62
+           },
+           {
+            "dish_id": "D1363",
+            "name": "Peanut Chikki (Combo)",
+            "price": 100,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D1370",
+            "name": "Peanut Chikki (Large)",
+            "price": 151,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.7,
+            "eta_minutes": 55
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R115",
+          "name": "Urban Point 115",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D2874",
+            "name": "Veg Hakka Noodles (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2875",
+            "name": "Veg Manchurian (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D2859",
+            "name": "Veg Hakka Noodles (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.2,
+            "eta_minutes": 48
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 29,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D2401",
+            "name": "Chole Bhature",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.4,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D2421",
+            "name": "Chole Bhature (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.1,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D2408",
+            "name": "Chole Bhature",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 30,
+            "rating": 4,
+            "eta_minutes": 49
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 241,
+        "notes": [
+         "196 matching dishes hidden: they contain allergens this user avoids (dairy).",
+         "45 matching dishes hidden: not suitable for a veg diet.",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 14126,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 14066,
+      "toolCalls": 1,
+      "inputTokens": 7363,
+      "outputTokens": 473,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Sweet Corner 85: 1x Masala Dosa (Large) for ₹272. It will arrive in about 24 minutes. \n\nWould you like to place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D2118",
+        "quantity": 1
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R085",
+         "name": "Sweet Corner 85",
+         "cuisine": "South Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "South Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2118",
+          "name": "Masala Dosa (Large)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272,
+          "veg_type": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 272,
+        "total": 272,
+        "eta_minutes": 24,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_ynJBumcJY-5Qc8H8FSeV-g",
+        "expires_at": "2026-12-22T09:24:51.044Z",
+        "restaurant": {
+         "restaurant_id": "R085",
+         "name": "Sweet Corner 85",
+         "cuisine": "South Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "South Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2118",
+          "name": "Masala Dosa (Large)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "total": 272,
+        "eta_minutes": 24,
+        "delivery_address": "Bengaluru city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Sweet Corner 85: 1 x Masala Dosa (Large) (₹272). Total ₹272, arriving in about 24 min at Bengaluru city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 9835,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9829,
+      "toolCalls": 2,
+      "inputTokens": 16440,
+      "outputTokens": 317,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** 8df1f1f4-78df-43a2-9f80-edc2ef2d379e\n- **ETA:** ~24 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_ynJBumcJY-5Qc8H8FSeV-g"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "8df1f1f4-78df-43a2-9f80-edc2ef2d379e",
+        "status": "PLACED",
+        "total": 272,
+        "eta_minutes": 24,
+        "placed_at": "2026-12-22T09:14:58.243Z",
+        "items": [
+         {
+          "dish_id": "D2118",
+          "name": "Masala Dosa (Large)",
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "delivery_address": "Bengaluru city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 8400,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8394,
+      "toolCalls": 1,
+      "inputTokens": 11913,
+      "outputTokens": 160,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "8df1f1f4-78df-43a2-9f80-edc2ef2d379e",
+     "restaurant_id": "R085",
+     "restaurant_name": "Sweet Corner 85",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-22T09:14:58.243Z"
+      }
+     ],
+     "eta_minutes_remaining": 24,
+     "items": [
+      {
+       "dish_id": "D2118",
+       "name": "Masala Dosa (Large)",
+       "quantity": 1,
+       "line_total": 272
+      }
+     ],
+     "total": 272,
+     "placed_at": "2026-12-22T09:14:58.243Z",
+     "delivery_address": "Bengaluru city centre"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "city": "Hyderabad",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 5,
+   "toolCalls": 4,
+   "latencyMs": 37105,
+   "turnLatencies": [
+    14081,
+    2984,
+    10923,
+    6028,
+    3089
+   ],
+   "inputTokens": 26071,
+   "outputTokens": 1700,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "I couldn't find any desserts under ₹150 right now. Would you like to increase your budget, or perhaps try searching for a specific type of sweet like \"ice cream\" or \"gulab jamun\"?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "dessert"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 14081,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 14077,
+      "toolCalls": 3,
+      "inputTokens": 10789,
+      "outputTokens": 104,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I understand! What would you like your new budget for a dessert to be?",
+     "calls": [],
+     "ms": 2984,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 2979,
+      "toolCalls": 0,
+      "inputTokens": 2892,
+      "outputTokens": 110,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry for the confusion! Since I'm still restricted to the ₹150 limit, I need you to tell me a new maximum price you'd be comfortable with (for example, ₹200 or ₹250) so I can search for options above your original budget. What would you like the new limit to be?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 10923,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10918,
+      "toolCalls": 1,
+      "inputTokens": 6196,
+      "outputTokens": 705,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry, I need a specific number to search for desserts above your original limit. Could you please type a new maximum price, like ₹200 or ₹300?",
+     "calls": [],
+     "ms": 6028,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6023,
+      "toolCalls": 0,
+      "inputTokens": 3076,
+      "outputTokens": 457,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry, I cannot proceed without a new price limit. Please type a number (for example: **200**) so I can search for desserts for you.",
+     "calls": [],
+     "ms": 3089,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3084,
+      "toolCalls": 0,
+      "inputTokens": 3118,
+      "outputTokens": 324,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}

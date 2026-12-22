@@ -1,0 +1,257 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "b971c7f",
+ "date": "2026-12-22 09:11 UTC",
+ "results": [
+  {
+   "id": 1,
+   "city": "Bengaluru",
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "checks": {
+    "ran": false
+   },
+   "violations": [],
+   "success": false,
+   "turns": 0,
+   "toolCalls": 0,
+   "latencyMs": 0,
+   "turnLatencies": [],
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [],
+   "retries": 0,
+   "error": "Error: eval/token 500: {\"error\":{\"code\":\"INTERNAL\",\"message\":\"Something went wrong\"}}",
+   "transcript": [],
+   "orders": []
+  },
+  {
+   "id": 34,
+   "city": "Hyderabad",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 5,
+   "toolCalls": 4,
+   "latencyMs": 95002,
+   "turnLatencies": [
+    24375,
+    3812,
+    16754,
+    4998,
+    3629
+   ],
+   "inputTokens": 25284,
+   "outputTokens": 787,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 2,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "I couldn't find any desserts under ₹150 in Hyderabad right now. Would you like to check for something else, or perhaps increase your price limit?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "dessert",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "sweet"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"sweet\". Try a cuisine or other filters."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 24375,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 24367,
+      "toolCalls": 4,
+      "inputTokens": 13474,
+      "outputTokens": 116,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I'm sorry, but I wasn't able to find any dessert options under ₹150 in your area. Since there are no options to choose from, would you like to try searching for a different type of food, or perhaps increase your budget?",
+     "calls": [],
+     "ms": 3812,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3805,
+      "toolCalls": 0,
+      "inputTokens": 2866,
+      "outputTokens": 166,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "That's great! To help me find the right dessert for you, could you let me know what your new budget limit is? Or, if you'd prefer, I can search for other types of food instead.",
+     "calls": [],
+     "ms": 16754,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 16747,
+      "toolCalls": 0,
+      "inputTokens": 2922,
+      "outputTokens": 143,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry for the confusion! Since I couldn't find any desserts under ₹150, I need a bit more information to help you.\n\nCould you please tell me:\n1. What is your new budget limit for a dessert?\n2. Or, would you like me to look for a different type of food (like North Indian or South Indian) instead?",
+     "calls": [],
+     "ms": 4998,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4993,
+      "toolCalls": 0,
+      "inputTokens": 2970,
+      "outputTokens": 206,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I understand you'd like to proceed! Since you said \"yes,\" could you please clarify: what is the new maximum price you'd like to set for a dessert? (For example, ₹200 or ₹300?)",
+     "calls": [],
+     "ms": 3629,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3624,
+      "toolCalls": 0,
+      "inputTokens": 3052,
+      "outputTokens": 156,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}

@@ -14,7 +14,7 @@ flowchart LR
 
   subgraph NextApp[Next.js app on Vercel]
     CHAT[/api/chat<br/>Genie agent loop<br/>AI SDK streamText/]
-    GATE[Agent gates<br/>ask-vs-act · yes-gate · high-value]
+    GATE[Agent gates<br/>ask-vs-act · yes-gate · high-value · stated price limit]
     MCP[/mcp<br/>Streamable HTTP · bearer auth/]
     REST[/api/* REST<br/>auth · eval/token · cart · orders · SSE/]
     SVC[Services<br/>search · menu · cart · checkout · orders]
