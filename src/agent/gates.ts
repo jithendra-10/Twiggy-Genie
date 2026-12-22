@@ -55,7 +55,7 @@ export function textOf(message: ChatMessage | undefined): string {
     .trim();
 }
 
-function toolNameOf(part: ChatPart): string | undefined {
+export function toolNameOf(part: ChatPart): string | undefined {
   if (part.type === "dynamic-tool") return part.toolName;
   if (part.type.startsWith("tool-")) return part.type.slice(5);
   return undefined;

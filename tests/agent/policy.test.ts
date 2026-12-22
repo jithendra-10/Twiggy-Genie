@@ -11,7 +11,7 @@ describe("stepPolicy", () => {
 describe("search cap", () => {
   it("stops calling the server after the budget, and tells the model to answer", async () => {
     const execute = vi.fn(async () => ({ structuredContent: { results: [] } }));
-    const raw = { search_restaurants: { execute }, place_order: {}, cancel_order: {} } as unknown as ToolSet;
+    const raw = { search_restaurants: { execute }, preview_order: {}, place_order: {}, cancel_order: {} } as unknown as ToolSet;
     const newTurn = () => gateTools(raw, [], { toolCalls: 0, gateBlocks: [], models: [] }).search_restaurants as unknown as { execute: (a: unknown, o: unknown) => Promise<{ isError?: boolean; content?: { text: string }[] }> };
     const search = newTurn();
     for (let i = 0; i < MAX_SEARCHES; i++) expect((await search.execute({}, {})).isError).toBeUndefined();

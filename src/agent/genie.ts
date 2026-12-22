@@ -7,9 +7,10 @@ import { createMCPClient } from "@ai-sdk/mcp";
 import { convertToModelMessages, stepCountIs, streamText, type ToolSet, type UIMessage } from "ai";
 import type { UserCtx } from "@/services/context";
 import { compactForModel } from "./compact";
-import { gateCancelOrder, gatePlaceOrder, type ChatMessage } from "./gates";
+import { gateCancelOrder, gatePlaceOrder, previewShownBeforeLastUserMessage, type ChatMessage } from "./gates";
 import { genieModel } from "./model";
 import { MAX_SEARCHES, MAX_STEPS, SEARCH_LIMIT_MESSAGE, stepPolicy } from "./policy";
+import { overLimitMessage, statedPriceLimit } from "./price-limit";
 import { genieInstructions } from "./prompt";
 
 const MAX_HISTORY = 40;
@@ -29,19 +30,44 @@ function withCompactOutput(tools: ToolSet): ToolSet {
   ) as ToolSet;
 }
 
-/** Replace the model's place_order / cancel_order with gated versions, and cap searches. Called once per turn. */
+/**
+ * Replace the model's place_order / cancel_order with gated versions, cap searches,
+ * and hold search, preview and order to the price limit the user stated. Called once per turn. */
 export function gateTools(raw: ToolSet, messages: ChatMessage[], stats: TurnStats): ToolSet {
   const tools = withCompactOutput(raw);
   const place = raw.place_order as ToolLike;
   const cancel = raw.cancel_order as ToolLike;
   const search = raw.search_restaurants as ToolLike;
+  const preview = raw.preview_order as ToolLike;
+  const limit = statedPriceLimit(messages);
   let searches = 0;
+  const overLimit = (total: number, max: number) => {
+    stats.gateBlocks.push("OVER_PRICE_LIMIT");
+    return refusal("OVER_PRICE_LIMIT", overLimitMessage(total, max));
+  };
   return {
     ...tools,
     search_restaurants: {
       ...tools.search_restaurants,
-      execute: async (args: unknown, options: unknown) =>
-        ++searches > MAX_SEARCHES ? refusal("SEARCH_LIMIT", SEARCH_LIMIT_MESSAGE) : search.execute!(args, options),
+      execute: async (args: unknown, options: unknown) => {
+        if (++searches > MAX_SEARCHES) return refusal("SEARCH_LIMIT", SEARCH_LIMIT_MESSAGE);
+        if (limit === null) return search.execute!(args, options);
+        const asked = args as { max_price?: number };
+        const result = (await search.execute!({ ...asked, max_price: Math.min(asked.max_price ?? limit, limit) }, options)) as { structuredContent?: { notes?: string[] } };
+        // Say so, or the model reads "no results" as "no restaurants here at all".
+        const data = result.structuredContent;
+        const note = `Only dishes up to ₹${limit} were searched: the limit the user set in this chat. There may be others above it.`;
+        return data ? { ...result, structuredContent: { ...data, notes: [...(data.notes ?? []), note] } } : result;
+      },
+    },
+    preview_order: {
+      ...tools.preview_order,
+      execute: async (args: unknown, options: unknown) => {
+        const result = await preview.execute!(args, options);
+        const total = (result as { structuredContent?: { total?: number } }).structuredContent?.total;
+        // The refusal replaces the preview, so its confirmation id never reaches the chat and can't be used.
+        return limit !== null && total !== undefined && total > limit ? overLimit(total, limit) : result;
+      },
     },
     place_order: {
       ...tools.place_order,
@@ -51,6 +77,9 @@ export function gateTools(raw: ToolSet, messages: ChatMessage[], stats: TurnStat
           stats.gateBlocks.push(gate.code);
           return refusal(gate.code, gate.message);
         }
+        // The limit may have been stated after the preview was shown.
+        const total = previewShownBeforeLastUserMessage(messages)!.total;
+        if (limit !== null && total > limit) return overLimit(total, limit);
         // The id and amount come from what the user saw, not from the model's arguments.
         return place.execute!(gate.args, options);
       },
@@ -78,7 +107,7 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
   });
   const stats: TurnStats = { toolCalls: 0, gateBlocks: [], models: [] };
   try {
-    const tools = gateTools(await mcp.tools(), messages as unknown as ChatMessage[], stats);
+    const tools = gateTools(await mcp.tools(), opts.messages as unknown as ChatMessage[], stats);
     const result = streamText({
       model: genieModel(),
       instructions: genieInstructions(opts.user),
