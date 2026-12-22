@@ -1,12 +1,14 @@
 "use client";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Nav } from "@/components/Nav";
 import { OrderCard, PreviewCard, ToolChip, toolNameOf, type ToolPartData } from "@/components/genie/ToolPart";
 import { SidePanel } from "@/components/genie/SidePanel";
 import { Markdown } from "@/components/genie/Markdown";
+import { OrderNotice } from "@/components/genie/OrderNotice";
 import { api } from "@/lib/client";
+import { useOrderUpdates } from "@/lib/useOrderUpdates";
 import { useProfile } from "@/lib/useProfile";
 import type { OrderMemory } from "@/services/memory";
 import type { GenieMetadata } from "@/app/api/chat/route";
@@ -18,7 +20,11 @@ const SUGGESTIONS = [
   "Where is my order?",
 ];
 
-const CART_TOOLS = new Set(["add_to_cart", "preview_order", "place_order", "cancel_order"]);
+const CART_TOOLS = ["add_to_cart", "preview_order", "place_order", "cancel_order"];
+const ORDER_TOOLS = ["place_order", "cancel_order"];
+
+/** How many calls to these tools have finished: changes exactly when there is something new to load. */
+const finishedCalls = (parts: ToolPartData[], tools: string[]) => parts.filter((p) => tools.includes(toolNameOf(p) ?? "") && p.state === "output-available").length;
 
 export default function GeniePage() {
   const { profile } = useProfile();
@@ -30,17 +36,14 @@ export default function GeniePage() {
   const busy = status === "submitted" || status === "streaming";
   const bottom = useRef<HTMLDivElement>(null);
 
-  // Refresh the side panel whenever a cart-changing tool finishes.
-  const refreshKey = useMemo(
-    () =>
-      messages.flatMap((m) => m.parts as ToolPartData[]).filter((p) => CART_TOOLS.has(toolNameOf(p) ?? "") && p.state === "output-available").length,
-    [messages],
-  );
+  const parts = useMemo(() => messages.flatMap((m) => m.parts as ToolPartData[]), [messages]);
+  const { orders, notices } = useOrderUpdates(finishedCalls(parts, ORDER_TOOLS), messages.length);
+  const noticesAfter = (count: number) => notices.filter((n) => n.afterMessage === count).map((n) => <OrderNotice key={`${n.order_id}-${n.status}`} order={n} />);
 
   useEffect(() => {
     // Braces matter: newer browsers return a Promise from scrollIntoView, and React treats a returned value as cleanup.
     bottom.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, notices]);
 
   useEffect(() => {
     // Only a shortcut on the empty chat: if it fails, the chat works without it.
@@ -84,8 +87,10 @@ export default function GeniePage() {
               </div>
             )}
 
-            {messages.map((m) => (
-              <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex flex-col gap-2"}>
+            {noticesAfter(0)}
+            {messages.map((m, index) => (
+              <Fragment key={m.id}>
+              <div className={m.role === "user" ? "flex justify-end" : "flex flex-col gap-2"}>
                 {m.role === "user" ? (
                   <div className="max-w-[80%] rounded-2xl rounded-br-sm bg-orange-600 px-4 py-2 text-white">
                     {m.parts.map((p, i) => (p.type === "text" ? <span key={i}>{p.text}</span> : null))}
@@ -129,6 +134,8 @@ export default function GeniePage() {
                   </>
                 )}
               </div>
+              {noticesAfter(index + 1)}
+              </Fragment>
             ))}
             {status === "submitted" && <div className="text-sm text-zinc-500">Genie is thinking…</div>}
             {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Something went wrong: {error.message}. Try again.</div>}
@@ -156,7 +163,7 @@ export default function GeniePage() {
             )}
           </form>
         </section>
-        <SidePanel profile={profile} refreshKey={refreshKey} />
+        <SidePanel profile={profile} refreshKey={finishedCalls(parts, CART_TOOLS)} orders={orders} />
       </main>
     </>
   );

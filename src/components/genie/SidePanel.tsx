@@ -1,7 +1,9 @@
 "use client";
-/** Live cart and order status next to the chat. Refreshes when Genie changes something. */
-import { useCallback, useEffect, useState } from "react";
+/** Cart and order status next to the chat. The cart refreshes when Genie changes it; orders are pushed (useOrderUpdates). */
+import { useEffect, useState } from "react";
 import { api, rupees, type Profile } from "@/lib/client";
+import { isActive, type TrackedOrder } from "@/domain/order-updates";
+import { ORDER_STATUSES } from "@/domain/lifecycle";
 
 type Cart = {
   restaurant: { name: string } | null;
@@ -11,37 +13,13 @@ type Cart = {
   budget: number;
   warnings: string[];
 };
-type Order = { order_id: string; restaurant_name: string; status: string; total: number; eta_minutes_remaining: number; placed_at: string };
 
-const STATUS_STEPS = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
-
-export function SidePanel({ profile, refreshKey }: { profile: Profile; refreshKey: number }) {
+export function SidePanel({ profile, refreshKey, orders }: { profile: Profile; refreshKey: number; orders: TrackedOrder[] }) {
   const [cart, setCart] = useState<Cart | null>(null);
-  const [orders, setOrders] = useState<Order[]>([]);
-
-  const load = useCallback(
-    () =>
-      Promise.all([
-        api<Cart>("/api/cart").catch(() => null),
-        api<{ orders: Order[] }>("/api/orders").catch(() => ({ orders: [] as Order[] })),
-      ]).then(([c, o]) => {
-        setCart(c);
-        setOrders(o.orders.slice(0, 3));
-      }),
-    [],
-  );
 
   useEffect(() => {
-    load();
-  }, [load, refreshKey]);
-
-  // Poll while an order is on its way (status is computed by the server's lifecycle simulator).
-  const active = orders.some((o) => o.status !== "DELIVERED" && o.status !== "CANCELLED");
-  useEffect(() => {
-    if (!active) return;
-    const t = setInterval(load, 10_000);
-    return () => clearInterval(t);
-  }, [active, load]);
+    api<Cart>("/api/cart").then(setCart, () => {}); // keep showing the last cart if a refresh fails
+  }, [refreshKey]);
 
   return (
     <aside className="flex flex-col gap-4 self-start lg:sticky lg:top-4">
@@ -88,7 +66,7 @@ export function SidePanel({ profile, refreshKey }: { profile: Profile; refreshKe
           <h2 className="mb-2 font-semibold">Orders</h2>
           <ul className="space-y-3">
             {orders.map((o) => {
-              const step = STATUS_STEPS.indexOf(o.status);
+              const step = (ORDER_STATUSES as readonly string[]).indexOf(o.status);
               return (
                 <li key={o.order_id}>
                   <div className="flex justify-between">
@@ -97,11 +75,11 @@ export function SidePanel({ profile, refreshKey }: { profile: Profile; refreshKe
                   </div>
                   <div className="text-xs text-zinc-500">
                     {o.status.replaceAll("_", " ").toLowerCase()}
-                    {o.status !== "DELIVERED" && o.status !== "CANCELLED" && ` · ~${o.eta_minutes_remaining} min left`}
+                    {isActive(o) && ` · ~${o.eta_minutes_remaining} min left`}
                   </div>
                   {o.status !== "CANCELLED" && (
                     <div className="mt-1 flex gap-1">
-                      {STATUS_STEPS.map((s, i) => (
+                      {ORDER_STATUSES.map((s, i) => (
                         <div key={s} className={`h-1.5 flex-1 rounded ${i <= step ? "bg-green-500" : "bg-zinc-200"}`} />
                       ))}
                     </div>

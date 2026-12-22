@@ -88,12 +88,14 @@ Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(token_has
 
 **Order simulator.** Status is a pure function of time since placing (scaled by `SIM_SPEED`): PLACED → ACCEPTED (0.5 min) → PREPARING (1 min) → OUT_FOR_DELIVERY (+prep) → DELIVERED (ETA). No background worker is needed on serverless. Cancel is allowed only in PLACED or ACCEPTED.
 
+**Live tracking.** `GET /api/orders/events` is a Server-Sent Events stream. The server re-reads the user's latest 3 orders every 5 s and sends them only when something changed, so a cancel from another MCP client shows up too. It ends when nothing is on its way, when the browser leaves, or after 280 s (before the 300 s function limit; the browser reconnects by itself). A hidden tab closes its stream. SSE rather than WebSockets because updates go one way and it is plain HTTP. Status notes are drawn in the chat but are not chat messages: the model and the confirmation gates never see them.
+
 ## Trade-offs
 | Choice | Benefit | Cost |
 |---|---|---|
 | Single Next.js deploy | one URL, one env, simple ops | REST, MCP, UI share scaling/limits |
 | Stateless MCP | works on serverless, no sticky sessions | no server-initiated notifications over MCP (G3 uses SSE instead) |
-| Lazy time-derived simulator | no worker/cron, deterministic tests | status only "moves" when read |
+| Lazy time-derived simulator | no worker/cron, deterministic tests | status only "moves" when read, so the live stream has to re-read every 5 s |
 | Genie → own MCP over HTTP | proves the MCP tools are sufficient; one code path | extra network hop per tool call |
 | Guardrails reject rather than silently filter at add time | explicit, testable, model learns why | model must recover from errors (prompted + tested) |
 | No fees/taxes | budget semantics exact | less realistic |
