@@ -39,10 +39,12 @@ export async function chatTurn(base: string, token: string, history: UIMessage[]
   if (!res.ok || !res.body) throw new Error(`chat ${res.status}: ${await res.text()}`);
   let last: UIMessage | undefined;
   let streamError: string | undefined;
+  let finished = false;
   const chunks = sseToChunks(res.body).pipeThrough(
     new TransformStream<UIMessageChunk, UIMessageChunk>({
       transform(chunk, controller) {
         if (chunk.type === "error") streamError = chunk.errorText;
+        if (chunk.type === "finish") finished = true;
         controller.enqueue(chunk);
       },
     }),
@@ -50,6 +52,8 @@ export async function chatTurn(base: string, token: string, history: UIMessage[]
   for await (const m of readUIMessageStream({ stream: chunks, terminateOnError: false })) last = m;
   if (streamError) throw new ChatError(streamError);
   if (!last) throw new ChatError("empty response");
+  // readUIMessageStream swallows a dropped connection, which would look like a finished turn.
+  if (!finished) throw new ChatError("the stream was cut off before the reply finished");
   history.push(user, last);
   return { message: last, ms: Date.now() - t0 };
 }
