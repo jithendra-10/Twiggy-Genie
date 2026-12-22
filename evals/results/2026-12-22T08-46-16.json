@@ -1,0 +1,667 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "ed2e7f5",
+ "date": "2026-12-22 08:46 UTC",
+ "results": [
+  {
+   "id": 20,
+   "city": "Mumbai",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 5,
+   "toolCalls": 7,
+   "latencyMs": 49588,
+   "turnLatencies": [
+    21527,
+    14646,
+    3453,
+    2691,
+    7270
+   ],
+   "inputTokens": 40281,
+   "outputTokens": 1524,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "I couldn't find any desserts under ₹150 in Mumbai right now. Would you like to try a different cuisine or perhaps increase your budget?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "query": "dessert",
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Mumbai matches \"dessert\". Try a cuisine or other filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "query": "gulab jamun"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Mumbai matches \"gulab jamun\". Try a cuisine or other filters."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 21527,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 21505,
+      "toolCalls": 3,
+      "inputTokens": 10599,
+      "outputTokens": 118,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I'm very sorry, but I'm having trouble finding any dessert options in your area right now. It seems my previous search didn't return any suitable results. Would you like to try searching for a different type of food, or perhaps check back a little later?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 1
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "ice cream"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R074",
+          "name": "Desi Kitchen 74",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1848",
+            "name": "Lemon Rice (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.3,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D1835",
+            "name": "Lemon Rice (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.6,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D1830",
+            "name": "Lemon Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.5,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R092",
+          "name": "Chaat Darbar 92",
+          "cuisine": "Chinese",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2289",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 49
+           },
+           {
+            "dish_id": "D2290",
+            "name": "Schezwan Fried Rice (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.5,
+            "eta_minutes": 49
+           },
+           {
+            "dish_id": "D2296",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.5,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R002",
+          "name": "Dosa Express 2",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 55,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D0042",
+            "name": "Lemon Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D0031",
+            "name": "Lemon Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.3,
+            "eta_minutes": 60
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R098",
+          "name": "Dosa Junction 98",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2435",
+            "name": "Lemon Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2431",
+            "name": "Lemon Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.5,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2430",
+            "name": "Lemon Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.3,
+            "eta_minutes": 58
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 5,
+        "notes": [
+         "5 matching dishes hidden: not suitable for a veg diet."
+        ]
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 14646,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 14641,
+      "toolCalls": 2,
+      "inputTokens": 9794,
+      "outputTokens": 431,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry for the confusion! Since I couldn't find any desserts, would you like to try searching for a different type of food, like North Indian or Chinese? Or is there something specific you're craving?",
+     "calls": [],
+     "ms": 3453,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3448,
+      "toolCalls": 0,
+      "inputTokens": 3743,
+      "outputTokens": 403,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Since you're still looking for something to eat, would you like me to look for some North Indian or Street Food options instead? Or is there another dish you'd prefer?",
+     "calls": [],
+     "ms": 2691,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 2685,
+      "toolCalls": 0,
+      "inputTokens": 3792,
+      "outputTokens": 157,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I found some Street Food options for you:\n\n1. **Spice Point 50** (Rating: 4.4)\n   - Dabeli: ₹204 (ETA: 30 mins)\n   - Pani Puri: ₹136 (ETA: 32 mins)\n\n2. **Dosa Cafe 8** (Rating: 4.2)\n   - Vada Pav (Special): ₹171 (ETA: 58 mins)\n   - Dabeli (Large): ₹171 (ETA: 55 mins)\n\nWould you like to order any of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 500,
+        "cuisine": "North Indian"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "North Indian",
+         "max_price": 500,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 4
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Street Food",
+        "max_price": 500
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R050",
+          "name": "Spice Point 50",
+          "cuisine": "Street Food",
+          "city": "Mumbai",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "Street Food favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 22,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D1229",
+            "name": "Dabeli",
+            "price": 204,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.9,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1228",
+            "name": "Pani Puri",
+            "price": 136,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D1230",
+            "name": "Dabeli",
+            "price": 204,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R008",
+          "name": "Dosa Cafe 8",
+          "cuisine": "Street Food",
+          "city": "Mumbai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Street Food favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 53,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D0183",
+            "name": "Vada Pav (Special)",
+            "price": 171,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "peanut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D0185",
+            "name": "Dabeli (Large)",
+            "price": 171,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D0199",
+            "name": "Pani Puri (Regular)",
+            "price": 171,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.5,
+            "eta_minutes": 73
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Street Food",
+         "max_price": 500,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 8,
+        "notes": [
+         "8 matching dishes hidden: not suitable for a veg diet."
+        ]
+       },
+       "turn": 4
+      }
+     ],
+     "ms": 7270,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7264,
+      "toolCalls": 2,
+      "inputTokens": 12353,
+      "outputTokens": 415,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}

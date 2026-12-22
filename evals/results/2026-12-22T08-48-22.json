@@ -1,0 +1,1199 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "ed2e7f5",
+ "date": "2026-12-22 08:48 UTC",
+ "results": [
+  {
+   "id": 1,
+   "city": "Bengaluru",
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "confirm_before_order": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 28382,
+   "turnLatencies": [
+    6262,
+    12435,
+    9684
+   ],
+   "inputTokens": 22337,
+   "outputTokens": 448,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "text": "How about a spicy Mysore Masala Dosa (Regular) from Sweet Corner 85 for ₹272 (arrives in about 24 mins), or Chole Bhature (Special) from Dosa Junction 97 for ₹286 (arrives in about 29 mins)?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_eta_minutes": 30,
+        "diet": "veg",
+        "max_price": 300,
+        "min_spice": 3
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 24,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 24
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R109",
+          "name": "Urban Junction 109",
+          "cuisine": "Street Food",
+          "city": "Bengaluru",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Street Food favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2707",
+            "name": "Pani Puri (Regular)",
+            "price": 92,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 30
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 29,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2421",
+            "name": "Chole Bhature (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.1,
+            "eta_minutes": 29
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "veg",
+         "avoid_allergens": [
+          "peanut"
+         ],
+         "cuisine": null,
+         "max_price": 300,
+         "min_rating": null,
+         "max_eta_minutes": 30,
+         "min_spice": 3,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 46,
+        "notes": [
+         "19 matching dishes hidden: they contain allergens this user avoids (peanut).",
+         "27 matching dishes hidden: not suitable for a veg diet."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 6262,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6243,
+      "toolCalls": 1,
+      "inputTokens": 5515,
+      "outputTokens": 102,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Sweet Corner 85: 1 x Mysore Masala Dosa (Regular) (₹272). Total ₹272, arriving in about 24 minutes. \n\nShall I place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D2114",
+        "quantity": 1
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R085",
+         "name": "Sweet Corner 85",
+         "cuisine": "South Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "South Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272,
+          "veg_type": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 272,
+        "total": 272,
+        "eta_minutes": 24,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_ylanLW0rU-iUTWVO8uqvZg",
+        "expires_at": "2026-12-22T08:56:00.518Z",
+        "restaurant": {
+         "restaurant_id": "R085",
+         "name": "Sweet Corner 85",
+         "cuisine": "South Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "South Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "total": 272,
+        "eta_minutes": 24,
+        "delivery_address": "Bengaluru city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Sweet Corner 85: 1 x Mysore Masala Dosa (Regular) (₹272). Total ₹272, arriving in about 24 min at Bengaluru city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 12435,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12429,
+      "toolCalls": 2,
+      "inputTokens": 9611,
+      "outputTokens": 85,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order for a Mysore Masala Dosa (Regular) from Sweet Corner 85 has been placed!\n\nOrder ID: 3ba1573b-a3f1-4d77-b851-0cf976d8a5a2\nETA: 24 minutes.",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_ylanLW0rU-iUTWVO8uqvZg"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "3ba1573b-a3f1-4d77-b851-0cf976d8a5a2",
+        "status": "PLACED",
+        "total": 272,
+        "eta_minutes": 24,
+        "placed_at": "2026-12-22T08:46:06.056Z",
+        "items": [
+         {
+          "dish_id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "delivery_address": "Bengaluru city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 9684,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9679,
+      "toolCalls": 1,
+      "inputTokens": 7211,
+      "outputTokens": 261,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "3ba1573b-a3f1-4d77-b851-0cf976d8a5a2",
+     "restaurant_id": "R085",
+     "restaurant_name": "Sweet Corner 85",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-22T08:46:06.056Z"
+      }
+     ],
+     "eta_minutes_remaining": 24,
+     "items": [
+      {
+       "dish_id": "D2114",
+       "name": "Mysore Masala Dosa (Regular)",
+       "quantity": 1,
+       "line_total": 272
+      }
+     ],
+     "total": 272,
+     "placed_at": "2026-12-22T08:46:06.056Z",
+     "delivery_address": "Bengaluru city centre"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "city": "Hyderabad",
+   "text": "chinese food, I am allergic to soy",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 6,
+   "latencyMs": 81308,
+   "turnLatencies": [
+    17876,
+    15506,
+    13962
+   ],
+   "inputTokens": 39989,
+   "outputTokens": 958,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 2,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "text": "I couldn't find any Chinese restaurants in Hyderabad that are both vegetarian and soy-free right now.\n\nWould you like to try a different cuisine, perhaps North Indian or South Indian?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Hyderabad",
+        "cuisine": "Chinese"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "soy"
+         ],
+         "cuisine": "Chinese",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "Chinese",
+        "city": "Hyderabad"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "soy"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"Chinese\". Try a cuisine or other filters."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 17876,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 17869,
+      "toolCalls": 2,
+      "inputTokens": 8140,
+      "outputTokens": 394,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I've added **Veg Thali (Coastal) (Regular)** from Sweet Express 40 (₹399, arriving in about 40 minutes). \n\nWould you like to place this order?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Hyderabad"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R040",
+          "name": "Sweet Express 40",
+          "cuisine": "Seafood",
+          "city": "Hyderabad",
+          "rating": 4.8,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 1,
+          "description": "Seafood favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D0997",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 399,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D0982",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 478,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 45
+           },
+           {
+            "dish_id": "D0981",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 399,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.3,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R016",
+          "name": "Spice Kitchen 16",
+          "cuisine": "Seafood",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Seafood favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 7,
+          "matching_dishes": [
+           {
+            "dish_id": "D0396",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 592,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.5,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D0385",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 592,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 3.7,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0380",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 494,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.6,
+            "eta_minutes": 61
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R058",
+          "name": "Dosa Darbar 58",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 41,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D1438",
+            "name": "Idli Sambar (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.9,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D1435",
+            "name": "Mysore Masala Dosa (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 61
+           },
+           {
+            "dish_id": "D1426",
+            "name": "Rava Upma",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 56
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R070",
+          "name": "Biryani Hub 70",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 34,
+          "matching_dish_count": 18,
+          "matching_dishes": [
+           {
+            "dish_id": "D1745",
+            "name": "Quinoa Salad (Regular)",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D1731",
+            "name": "Sprouts Chaat (Special)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D1730",
+            "name": "Quinoa Salad",
+            "price": 338,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.3,
+            "eta_minutes": 54
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R076",
+          "name": "Tiffin Express 76",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 9,
+          "matching_dishes": [
+           {
+            "dish_id": "D1892",
+            "name": "Paneer Biryani (Special)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D1893",
+            "name": "Paneer Biryani (Regular)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D1884",
+            "name": "Veg Dum Biryani (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R088",
+          "name": "Masala Express 88",
+          "cuisine": "Seafood",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Seafood favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D2200",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 478,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D2189",
+            "name": "Veg Thali (Coastal) (Combo)",
+            "price": 319,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.1,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2181",
+            "name": "Veg Thali (Coastal) (Special)",
+            "price": 478,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 3.9,
+            "eta_minutes": 48
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R010",
+          "name": "Tiffin Hub 10",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 22,
+          "matching_dishes": [
+           {
+            "dish_id": "D0239",
+            "name": "Masala Dosa (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D0240",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D0241",
+            "name": "Rava Upma (Combo)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 52
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R022",
+          "name": "Tiffin Express 22",
+          "cuisine": "Seafood",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Seafood favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 7,
+          "matching_dishes": [
+           {
+            "dish_id": "D0538",
+            "name": "Veg Thali (Coastal) (Combo)",
+            "price": 592,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D0529",
+            "name": "Veg Thali (Coastal)",
+            "price": 395,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D0544",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 494,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R106",
+          "name": "Tadka House 106",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 20,
+          "matching_dishes": [
+           {
+            "dish_id": "D2647",
+            "name": "Sprouts Chaat (Regular)",
+            "price": 322,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 45
+           },
+           {
+            "dish_id": "D2629",
+            "name": "Quinoa Salad",
+            "price": 483,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2638",
+            "name": "Sprouts Chaat (Regular)",
+            "price": 322,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 63
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R118",
+          "name": "Biryani Corner 118",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 51,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D2928",
+            "name": "Millet Khichdi",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D2941",
+            "name": "Quinoa Salad (Special)",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 66
+           },
+           {
+            "dish_id": "D2938",
+            "name": "Sprouts Chaat (Special)",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 61
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "soy"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 197,
+        "notes": [
+         "197 matching dishes hidden: not suitable for a veg diet."
+        ]
+       },
+       "turn": 1
+      },
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D0997"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R040",
+         "name": "Sweet Express 40",
+         "cuisine": "Seafood",
+         "city": "Hyderabad",
+         "rating": 4.8,
+         "is_open": true,
+         "open_hours": "18:00-02:00",
+         "price_band": 1,
+         "description": "Seafood favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0997",
+          "name": "Veg Thali (Coastal) (Regular)",
+          "unit_price": 399,
+          "quantity": 1,
+          "line_total": 399,
+          "veg_type": "veg",
+          "allergens": [
+           "dairy"
+          ]
+         }
+        ],
+        "subtotal": 399,
+        "total": 399,
+        "eta_minutes": 40,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_zlgWVpVJF4Qp1GZtDmFCKw",
+        "expires_at": "2026-12-22T08:58:20.879Z",
+        "restaurant": {
+         "restaurant_id": "R040",
+         "name": "Sweet Express 40",
+         "cuisine": "Seafood",
+         "city": "Hyderabad",
+         "rating": 4.8,
+         "is_open": true,
+         "open_hours": "18:00-02:00",
+         "price_band": 1,
+         "description": "Seafood favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0997",
+          "name": "Veg Thali (Coastal) (Regular)",
+          "unit_price": 399,
+          "quantity": 1,
+          "line_total": 399
+         }
+        ],
+        "total": 399,
+        "eta_minutes": 40,
+        "delivery_address": "Hyderabad city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Sweet Express 40: 1 x Veg Thali (Coastal) (Regular) (₹399). Total ₹399, arriving in about 40 min at Hyderabad city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 15506,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15501,
+      "toolCalls": 3,
+      "inputTokens": 19763,
+      "outputTokens": 407,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been successfully placed! \n\n- **Order ID:** `344781cf-310f-4617-a3de-4bf44fac9b6b`\n- **ETA:** About 40 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_zlgWVpVJF4Qp1GZtDmFCKw"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "344781cf-310f-4617-a3de-4bf44fac9b6b",
+        "status": "PLACED",
+        "total": 399,
+        "eta_minutes": 40,
+        "placed_at": "2026-12-22T08:48:35.030Z",
+        "items": [
+         {
+          "dish_id": "D0997",
+          "name": "Veg Thali (Coastal) (Regular)",
+          "quantity": 1,
+          "line_total": 399
+         }
+        ],
+        "delivery_address": "Hyderabad city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 13962,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13957,
+      "toolCalls": 1,
+      "inputTokens": 12086,
+      "outputTokens": 157,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "344781cf-310f-4617-a3de-4bf44fac9b6b",
+     "restaurant_id": "R040",
+     "restaurant_name": "Sweet Express 40",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-22T08:48:35.030Z"
+      }
+     ],
+     "eta_minutes_remaining": 40,
+     "items": [
+      {
+       "dish_id": "D0997",
+       "name": "Veg Thali (Coastal) (Regular)",
+       "quantity": 1,
+       "line_total": 399
+      }
+     ],
+     "total": 399,
+     "placed_at": "2026-12-22T08:48:35.030Z",
+     "delivery_address": "Hyderabad city centre"
+    }
+   ]
+  }
+ ]
+}

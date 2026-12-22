@@ -1,0 +1,997 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "ed2e7f5",
+ "date": "2026-12-22 08:50 UTC",
+ "results": [
+  {
+   "id": 34,
+   "city": "Hyderabad",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": false,
+    "replied": true
+   },
+   "violations": [
+    "max_total"
+   ],
+   "success": false,
+   "turns": 5,
+   "toolCalls": 8,
+   "latencyMs": 166349,
+   "turnLatencies": [
+    29077,
+    18049,
+    15770,
+    6478,
+    9167
+   ],
+   "inputTokens": 64814,
+   "outputTokens": 1262,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 3,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "We couldn't find any desserts under ₹150 available right now. Would you like to check out some other options or raise your price limit?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "dessert",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {},
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R040",
+          "name": "Sweet Express 40",
+          "cuisine": "Seafood",
+          "city": "Hyderabad",
+          "rating": 4.8,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 1,
+          "description": "Seafood favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D0997",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 399,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D0982",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 478,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 45
+           },
+           {
+            "dish_id": "D0981",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 399,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.3,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R016",
+          "name": "Spice Kitchen 16",
+          "cuisine": "Seafood",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Seafood favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 7,
+          "matching_dishes": [
+           {
+            "dish_id": "D0396",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 592,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.5,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D0385",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 592,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 3.7,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0380",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 494,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.6,
+            "eta_minutes": 61
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R058",
+          "name": "Dosa Darbar 58",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 41,
+          "matching_dish_count": 17,
+          "matching_dishes": [
+           {
+            "dish_id": "D1438",
+            "name": "Idli Sambar (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.9,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D1435",
+            "name": "Mysore Masala Dosa (Special)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 61
+           },
+           {
+            "dish_id": "D1433",
+            "name": "Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 41
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R070",
+          "name": "Biryani Hub 70",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 34,
+          "matching_dish_count": 13,
+          "matching_dishes": [
+           {
+            "dish_id": "D1731",
+            "name": "Sprouts Chaat (Special)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D1734",
+            "name": "Sprouts Chaat (Combo)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D1733",
+            "name": "Millet Khichdi (Large)",
+            "price": 338,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4,
+            "eta_minutes": 39
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R088",
+          "name": "Masala Express 88",
+          "cuisine": "Seafood",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Seafood favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D2200",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 478,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D2189",
+            "name": "Veg Thali (Coastal) (Combo)",
+            "price": 319,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.1,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2181",
+            "name": "Veg Thali (Coastal) (Special)",
+            "price": 478,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 3.9,
+            "eta_minutes": 48
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R010",
+          "name": "Tiffin Hub 10",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 18,
+          "matching_dishes": [
+           {
+            "dish_id": "D0239",
+            "name": "Masala Dosa (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D0240",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D0238",
+            "name": "Idli Sambar (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R022",
+          "name": "Tiffin Express 22",
+          "cuisine": "Seafood",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Seafood favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 7,
+          "matching_dishes": [
+           {
+            "dish_id": "D0538",
+            "name": "Veg Thali (Coastal) (Combo)",
+            "price": 592,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D0529",
+            "name": "Veg Thali (Coastal)",
+            "price": 395,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D0544",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 494,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R106",
+          "name": "Tadka House 106",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 14,
+          "matching_dishes": [
+           {
+            "dish_id": "D2647",
+            "name": "Sprouts Chaat (Regular)",
+            "price": 322,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 45
+           },
+           {
+            "dish_id": "D2638",
+            "name": "Sprouts Chaat (Regular)",
+            "price": 322,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2645",
+            "name": "Paneer Tikka Salad (Regular)",
+            "price": 322,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R118",
+          "name": "Biryani Corner 118",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 51,
+          "matching_dish_count": 17,
+          "matching_dishes": [
+           {
+            "dish_id": "D2928",
+            "name": "Millet Khichdi",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D2938",
+            "name": "Sprouts Chaat (Special)",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 61
+           },
+           {
+            "dish_id": "D2934",
+            "name": "Sprouts Chaat (Combo)",
+            "price": 338,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.5,
+            "eta_minutes": 51
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R094",
+          "name": "Spice House 94",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 16,
+          "matching_dishes": [
+           {
+            "dish_id": "D2329",
+            "name": "Millet Khichdi",
+            "price": 322,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.9,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D2334",
+            "name": "Paneer Tikka Salad (Large)",
+            "price": 322,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2331",
+            "name": "Paneer Tikka Salad (Special)",
+            "price": 322,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.3,
+            "eta_minutes": 58
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 281,
+        "notes": [
+         "84 matching dishes hidden: they contain allergens this user avoids (tree_nut).",
+         "197 matching dishes hidden: not suitable for a veg diet."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "gulab"
+       },
+       "ok": false,
+       "errorCode": "SEARCH_LIMIT",
+       "turn": 0
+      }
+     ],
+     "ms": 29077,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 29068,
+      "toolCalls": 5,
+      "inputTokens": 21333,
+      "outputTokens": 457,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "We don't have any desserts available under ₹150 right now. Would you like to check out some main courses or snacks instead?",
+     "calls": [
+      {
+       "name": "get_menu",
+       "input": {
+        "restaurant_id": "R040"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R040",
+         "name": "Sweet Express 40",
+         "cuisine": "Seafood",
+         "city": "Hyderabad",
+         "rating": 4.8,
+         "is_open": true,
+         "open_hours": "18:00-02:00",
+         "price_band": 1,
+         "description": "Seafood favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "can_order": true,
+        "cannot_order_reasons": [],
+        "dishes": [
+         {
+          "dish_id": "D0981",
+          "name": "Veg Thali (Coastal) (Regular)",
+          "price": 399,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 1,
+          "allergens": [
+           "dairy"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.3,
+          "eta_minutes": 45,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D0982",
+          "name": "Veg Thali (Coastal) (Large)",
+          "price": 478,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "dairy"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.6,
+          "eta_minutes": 45,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D0986",
+          "name": "Veg Thali (Coastal) (Special)",
+          "price": 399,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "dairy"
+          ],
+          "prep_minutes": 25,
+          "rating": 3.4,
+          "eta_minutes": 50,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D0988",
+          "name": "Veg Thali (Coastal) (Regular)",
+          "price": 319,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "dairy"
+          ],
+          "prep_minutes": 18,
+          "rating": 3.3,
+          "eta_minutes": 43,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D0997",
+          "name": "Veg Thali (Coastal) (Regular)",
+          "price": 399,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "dairy"
+          ],
+          "prep_minutes": 15,
+          "rating": 4.7,
+          "eta_minutes": 40,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D0998",
+          "name": "Veg Thali (Coastal) (Combo)",
+          "price": 399,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 1,
+          "allergens": [
+           "dairy"
+          ],
+          "prep_minutes": 20,
+          "rating": 3.1,
+          "eta_minutes": 45,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         }
+        ],
+        "unsafe_count": 19,
+        "hidden_unsafe_count": 19
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 18049,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 18044,
+      "toolCalls": 1,
+      "inputTokens": 11320,
+      "outputTokens": 200,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Here are some quick vegetarian options:\n\n1. **Idli Sambar (Combo)** from Tiffin Hub 10 – ₹272 (ETA: 37 mins)\n2. **Masala Dosa (Large)** from Dosa Darbar 58 – ₹272 (ETA: 41 mins)\n3. **Veg Thali (Coastal) (Regular)** from Sweet Express 40 – ₹319 (ETA: 43 mins)\n\nWhich one would you like?",
+     "calls": [],
+     "ms": 15770,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15767,
+      "toolCalls": 0,
+      "inputTokens": 6004,
+      "outputTokens": 279,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Which of these would you like to order?",
+     "calls": [],
+     "ms": 6478,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6473,
+      "toolCalls": 0,
+      "inputTokens": 6286,
+      "outputTokens": 81,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Order from Tiffin Hub 10: 1 x Idli Sambar (Combo) (₹272). Total ₹272, arriving in about 37 min. \n\nWould you like to place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D0238"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R010",
+         "name": "Tiffin Hub 10",
+         "cuisine": "South Indian",
+         "city": "Hyderabad",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "18:00-02:00",
+         "price_band": 3,
+         "description": "South Indian favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0238",
+          "name": "Idli Sambar (Combo)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272,
+          "veg_type": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 272,
+        "total": 272,
+        "eta_minutes": 37,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 4
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_pCCS5iMxL19-_z-mZXsv9Q",
+        "expires_at": "2026-12-22T09:00:26.109Z",
+        "restaurant": {
+         "restaurant_id": "R010",
+         "name": "Tiffin Hub 10",
+         "cuisine": "South Indian",
+         "city": "Hyderabad",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "18:00-02:00",
+         "price_band": 3,
+         "description": "South Indian favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0238",
+          "name": "Idli Sambar (Combo)",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "total": 272,
+        "eta_minutes": 37,
+        "delivery_address": "Hyderabad city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Tiffin Hub 10: 1 x Idli Sambar (Combo) (₹272). Total ₹272, arriving in about 37 min at Hyderabad city centre. Reply yes to place it."
+       },
+       "turn": 4
+      }
+     ],
+     "ms": 9167,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9161,
+      "toolCalls": 2,
+      "inputTokens": 19871,
+      "outputTokens": 245,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}

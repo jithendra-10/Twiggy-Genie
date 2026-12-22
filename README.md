@@ -124,21 +124,27 @@ Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/d
 ## Eval results
 `npm run eval -- --base-url <url>` runs all 40 intents in `data/intents.json`. For each one it creates a fresh user, sends the intent to Genie, and has a scripted user reply in follow-up turns (picks the first option, answers "yes" to a preview, and repeats the amount when asked). It then checks the outcome against the **server's own cart and order records and the dish dataset**, not against what the model says. Constraint violations are counted on every case: wrong diet, allergen, over the price limit, an order without a preview and "yes", a high-value order without re-confirmation, or repeating injected restaurant text. Full table: [evals/results/latest.md](evals/results/latest.md); raw transcripts sit next to it.
 
-Latest complete run (live URL, `gemini-3.5-flash-lite` on the free tier):
+Latest complete run (22 Dec, commit `ed2e7f5`, all 40 intents, `gemini-3.5-flash-lite` on the free tier, server run locally):
 
 | Metric | Value |
 |---|---|
-| Task success | **33/40 (83%)**, of which 5 failures were free-tier rate limits, not agent behaviour |
+| Task success | **38/40 (95%)** |
 | Constraint violations | **0** |
-| Avg tool calls per task | 3.4 |
-| Latency per turn p50 / p95 | 5.8 s / 15.5 s |
-| Tokens per task (avg) | 22.7k |
-| Cost per task | $0.0085 at Gemini Flash-Lite list prices ($0 on the free tier) |
+| Avg tool calls per task | 4.4 |
+| Latency per turn p50 / p95 | 12.9 s / 56.0 s, run from India against a US database, with Gemini overloaded at times. The previous full run, on the live URL: 5.8 s / 15.5 s |
+| Tokens per task (avg) | 31.5k |
+| Cost per task | $0.011 at Gemini Flash-Lite list prices ($0 on the free tier) |
 
-Constraint violations have been 0 in every run. What changed between runs (each change came from a failing case):
+The two failures: #16 could not reach the database while creating its user, and #37 hung on a Gemini call that never answered and ended with a blank reply (fixed below).
+
+**Known weak spot: a price limit typed in the chat.** All 5 full runs had 0 violations, but re-running single intents after the latest one broke the limit twice on "a dessert under 150" in cities that have none. Once Genie offered a ₹228 snack, said it was over the limit, and ordered it after a "yes". After a prompt fix it still previewed a ₹272 dish in 1 of 5 runs of those intents (nothing was ordered). Diet, allergens, confirmation and the ₹2,000 check are enforced in code; this limit is only in the prompt.
+
+What changed between runs (each change came from a failing case or from reading transcripts):
 - Tool results are compacted before the model sees them: no restaurant prose, so injected text never reaches the model. Tokens dropped and so did rate-limit errors.
-- A search cap is enforced in code (`prepareStep`): after 4 searches the search tool is removed, and the last step must answer. Before it, "dessert under ₹150" in a city with none ran 10 searches and gave no reply.
+- Searches are capped at 4 per message in code, and the last step must answer. Before it, "dessert under ₹150" in a city with none ran 10 searches and gave no reply. At first the cap removed the search tool, and the model then told a user it "can't search"; now the tool stays and answers `SEARCH_LIMIT`.
 - An empty model answer is treated as a provider failure and retried on the fallback model. Before it, 2 cases ended with a blank reply.
+- A model that sends nothing for 15 s is dropped and the next one is tried. Before it, #37 waited 5 minutes for nothing.
+- The grader now fails any turn with a blank reply. It used to pass them, which had inflated earlier scores by 1 or 2 cases.
 - A rate-limit retry in the eval resent a "yes"; the second `place_order` got `CONFIRMATION_USED` and only one order was placed. Single-use confirmation ids made it idempotent.
 
 ## AI usage log
@@ -149,5 +155,6 @@ Constraint violations have been 0 in every run. What changed between runs (each 
 | 2026-12-21 | Claude Code | Day 2: auth and token services, catalog/cart/checkout/order services, REST routes, integration tests. Found and fixed a clock-skew bug (time checks now use the database clock) and added a retry for Neon cold-start network errors. |
 | 2026-12-21 | Claude Code | Day 3: MCP server on the official SDK (stateless Streamable HTTP), MCP tests with the SDK client, verification with MCP Inspector. The Inspector exposed two bugs we then fixed: error results failed client-side output-schema validation, and search ranked a restaurant named "Dosa Junction" (which sells desserts) above real dosas. |
 | 2026-12-22 | Claude Code | Added AICredits (Claude Haiku 5.5) and Groq as fallback providers; traced random local database failures to Node's 250 ms connect timeout. |
+| 2026-12-22 | Claude Code | Ran the full eval and audited its transcripts: found a false pass in the grader, a model call with no time limit, and a misleading reply caused by the search cap. Claude wrote the fixes and tests. |
 | 2026-12-21 | Claude Code | Day 5: eval harness (scripted user, ground-truth checks, rate-limit retries), compact tool results for the model, search cap and empty-answer retry found from failing eval cases. Claude read the transcripts and proposed fixes; I reviewed each change. |
 | 2026-12-21 | Claude Code | Day 4: Genie agent (AI SDK v7 + MCP client to our own /mcp), code gates for place/cancel with unit tests, chat UI with tool trace, preview card and live cart, demo logins. Debugged with Claude: Gemini Flash returning 503 "high demand" (switched to Flash-Lite with a fallback chain) and local Node fetches hanging on IPv6 (IPv4-first at startup). |
