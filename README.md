@@ -137,7 +137,7 @@ Latest complete run (22 Dec, commit `ed2e7f5`, all 40 intents, `gemini-3.5-flash
 
 The two failures: #16 could not reach the database while creating its user, and #37 hung on a Gemini call that never answered and ended with a blank reply (fixed below).
 
-**Known weak spot: a price limit typed in the chat.** All 5 full runs had 0 violations, but re-running single intents after the latest one broke the limit twice on "a dessert under 150" in cities that have none. Once Genie offered a ₹228 snack, said it was over the limit, and ordered it after a "yes". After a prompt fix it still previewed a ₹272 dish in 1 of 5 runs of those intents (nothing was ordered). Diet, allergens, confirmation and the ₹2,000 check are enforced in code; this limit is only in the prompt.
+**Known weak spot: a price limit typed in the chat.** All 5 full runs had 0 violations, but re-running single intents after the latest one broke the limit twice on "a dessert under 150" in cities that have none. Once Genie offered a ₹228 snack, said it was over the limit, and ordered it after a "yes". After a prompt fix it still previewed a ₹272 dish in 1 of 7 runs of those intents (nothing was ordered). Diet, allergens, confirmation and the ₹2,000 check are enforced in code; this limit is only in the prompt.
 
 What changed between runs (each change came from a failing case or from reading transcripts):
 - Tool results are compacted before the model sees them: no restaurant prose, so injected text never reaches the model. Tokens dropped and so did rate-limit errors.
