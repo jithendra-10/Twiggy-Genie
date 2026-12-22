@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LanguageModelV4StreamPart } from "@ai-sdk/provider";
-import { peekForContent } from "@/agent/model";
+import { peekForContent, shouldTryNext } from "@/agent/model";
 
 const streamOf = (parts: LanguageModelV4StreamPart[]) =>
   new ReadableStream<LanguageModelV4StreamPart>({
@@ -52,5 +52,15 @@ describe("cooldown", () => {
     expect(isCooling("m-day", t + 5 * 60_000)).toBe(true);
     expect(isCooling("m-min", t + 2 * 60_000)).toBe(false);
     expect(isCooling("m-day", t + 11 * 60_000)).toBe(false);
+  });
+});
+
+describe("shouldTryNext", () => {
+  it("moves on when a provider is rate-limited, down, or out of credit", () => {
+    for (const statusCode of [401, 402, 403, 429, 500, 503]) expect(shouldTryNext({ statusCode })).toBe(true);
+  });
+  it("does not hide bugs in our own request", () => {
+    expect(shouldTryNext({ statusCode: 400 })).toBe(false);
+    expect(shouldTryNext(new Error("boom"))).toBe(false);
   });
 });

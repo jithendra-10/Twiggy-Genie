@@ -1,5 +1,5 @@
 /** Scripted conversation with Genie: npx tsx scripts/genie-chat.ts [base] -- "msg 1" "msg 2" ... */
-import { chatTurn, describe } from "./genie-client";
+import { chatTurn, describe, evalToken } from "./genie-client";
 import type { UIMessage } from "ai";
 
 async function main() {
@@ -8,7 +8,7 @@ async function main() {
   const base = (sep > 0 ? args[0] : undefined) ?? "http://localhost:3000";
   const msgs = sep >= 0 ? args.slice(sep + 1) : args;
   const profile = JSON.parse(process.env.PROFILE ?? '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}');
-  const { token } = await (await fetch(`${base}/api/eval/token`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) })).json();
+  const token = await evalToken(base, profile);
   const history: UIMessage[] = [];
   for (const text of msgs) {
     console.log(`\n👤 ${text}`);

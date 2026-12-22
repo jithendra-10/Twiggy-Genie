@@ -9,7 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import type { UIMessage } from "ai";
-import { ChatError, chatTurn } from "./genie-client";
+import { ChatError, chatTurn, evalToken } from "./genie-client";
 
 // ---------- inputs ----------
 
@@ -136,8 +136,7 @@ type Result = {
 
 async function runIntent(intent: Intent): Promise<Result> {
   const profile = { budget: 500, ...intent.profile };
-  const res = await fetch(`${BASE}/api/eval/token`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) });
-  const { token } = (await res.json()) as { token: string };
+  const token = await evalToken(BASE, profile);
   const history: UIMessage[] = [];
   const turns: TurnLog[] = [];
   let error: string | undefined;

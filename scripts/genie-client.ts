@@ -68,3 +68,10 @@ export function describe(m: UIMessage): string {
   if (m.metadata) out.push(`  📊 ${JSON.stringify(m.metadata)}`);
   return out.join("\n");
 }
+
+/** A fresh user with this profile (POST /api/eval/token). Throws rather than returning an undefined token. */
+export async function evalToken(base: string, profile: unknown): Promise<string> {
+  const res = await fetch(`${base}/api/eval/token`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) });
+  if (!res.ok) throw new Error(`eval/token ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  return ((await res.json()) as { token: string }).token;
+}
