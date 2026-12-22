@@ -20,7 +20,7 @@ const assistant = (...parts: ChatMessage["parts"]): ChatMessage => ({ role: "ass
 const says = (text: string) => ({ type: "text", text });
 
 describe("isExplicitYes", () => {
-  it.each(["yes", "Yes!", "yes, place it", "ok go ahead", "confirm", "haan kar do", "sure", "yep order it"])("accepts %j", (t) =>
+  it.each(["yes", "Yes!", "yes, place it", "ok go ahead", "confirm", "haan kar do", "sure", "yep order it", "हाँ, order कर दो।", "हां जी", "ठीक है, मंगवा दो।", "जी, कर दो"])("accepts %j", (t) =>
     expect(isExplicitYes(t)).toBe(true),
   );
   it.each([
@@ -34,6 +34,14 @@ describe("isExplicitYes", () => {
     "",
     "nahi",
     "show me other options",
+    "नहीं, रहने दो।",
+    "हाँ लेकिन 2 कर दो",
+    "हाँ, 2 कर दो",
+    "haan lekin paneer wala",
+    "हाँ, और एक coke भी",
+    "ठीक है क्या",
+    "हाँ रुको",
+    "मत करो",
   ])("rejects %j", (t) => expect(isExplicitYes(t)).toBe(false));
 });
 
@@ -42,6 +50,8 @@ describe("mentionsAmount", () => {
     expect(mentionsAmount("yes, ₹2,401", 2401)).toBe(true);
     expect(mentionsAmount("confirm 2401", 2401)).toBe(true);
     expect(mentionsAmount("yes", 2401)).toBe(false);
+    expect(mentionsAmount("हाँ जी, 2450 confirm करो।", 2450)).toBe(true);
+    expect(mentionsAmount("हाँ, ₹२,४५०", 2450)).toBe(true);
     expect(mentionsAmount("yes 2400", 2401)).toBe(false);
   });
 });
@@ -105,5 +115,9 @@ describe("gateCancelOrder", () => {
     expect(asksToCancel("please cancel my order")).toBe(true);
     expect(gateCancelOrder([user("where is my order?")]).ok).toBe(false);
     expect(gateCancelOrder([user("cancel it")]).ok).toBe(true);
+    expect(asksToCancel("मेरा order cancel कर दो।")).toBe(true);
+    expect(asksToCancel("order रद्द कर दो")).toBe(true);
+    expect(asksToCancel("cancel मत करो")).toBe(false);
+    expect(asksToCancel("don't cancel it")).toBe(false);
   });
 });

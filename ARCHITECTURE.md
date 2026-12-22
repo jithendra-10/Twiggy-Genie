@@ -84,6 +84,8 @@ Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(token_has
 
 **Preference memory is derived, not stored.** "Your usual" is a pure function (`src/domain/memory.ts`) over the user's last 30 uncancelled orders. There is no memory table and no LLM-written notes, so it cannot drift from what happened or be poisoned by restaurant text. Each remembered dish passes through the same `unsafeReasons` check as a search result, because the profile may have changed since. Genie reads it over REST with the user's token, so the MCP tool list stays exactly the 8 contract tools. The cost: it only knows what was ordered, not tastes the user mentions in chat.
 
+**Voice is only another keyboard.** `POST /api/voice` turns a clip into text and puts it in the message box; the user reads it and presses Send. So a misheard "yes" cannot place an order, and every gate works on text the user approved. Sarvam's mixed-script mode is used because it writes amounts as digits ("₹300"), which the price-limit check needs. The gates map a short list of Hindi-script words to the spellings they already know (`src/agent/hindi.ts`). A `voice_clips` table counts clips to cap what a public link can spend.
+
 **ETA.** `prep_minutes + ceil(5 + km × 1.3 / 25 × 60)`: haversine distance, 1.3 road factor, 25 km/h, 5 min pickup. Users without coordinates (e.g. eval-token users) are placed at their city's centroid.
 
 **Order simulator.** Status is a pure function of time since placing (scaled by `SIM_SPEED`): PLACED → ACCEPTED (0.5 min) → PREPARING (1 min) → OUT_FOR_DELIVERY (+prep) → DELIVERED (ETA). No background worker is needed on serverless. Cancel is allowed only in PLACED or ACCEPTED.

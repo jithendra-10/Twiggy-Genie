@@ -8,6 +8,7 @@
  *   never from the model's arguments.
  * - cancel_order only if the user's latest message asks to cancel.
  */
+import { latinWords } from "./hindi";
 
 /** Minimal shape of the UI messages we read (AI SDK UIMessage, structurally). */
 export type ChatPart = {
@@ -28,23 +29,25 @@ export type ShownPreview = {
 const YES =
   /\b(yes|yeah|yep|yup|sure|ok|okay|confirm|confirmed|go ahead|place it|place the order|place order|order it|do it|proceed|haan|haa|han|ji|theek hai|thik hai|kar do|karo|chalo)\b/i;
 const NOT_YES =
-  /\b(no|nope|not|don'?t|do not|wait|hold on|stop|cancel|change|instead|remove|add|swap|but|nahi|nahin|mat|ruko)\b|\?/i;
+  /\b(no|nope|not|don'?t|do not|wait|hold on|stop|cancel|change|instead|remove|add|swap|but|nahi|nahin|mat|ruko|rehne|lekin|aur|badal|hata|hatao|kya)\b|\b\d{1,2}\s*(kar|plate|piece)|\?/i;
 
 /** "yes", "Yes, place it", "haan kar do" -> true. "yes but add a coke", "no", "is it veg?" -> false. */
 export function isExplicitYes(text: string): boolean {
-  const t = text.trim();
+  const t = latinWords(text).trim();
   if (!t || t.length > 120) return false;
   return YES.test(t) && !NOT_YES.test(t);
 }
 
 /** True when the message contains the exact amount, e.g. "yes, ₹2,401" or "confirm 2401". */
 export function mentionsAmount(text: string, amount: number): boolean {
-  const numbers = text.match(/\d[\d,]*/g) ?? [];
+  const numbers = latinWords(text).match(/\d[\d,]*/g) ?? [];
   return numbers.some((n) => Number(n.replace(/,/g, "")) === amount);
 }
 
 export function asksToCancel(text: string): boolean {
-  return /\b(cancel|band karo|nahi chahiye|don'?t want (it|the order))\b/i.test(text);
+  const t = latinWords(text);
+  if (/\b(don'?t|do not|never) cancel\b|\bcancel (mat|nahi|nahin)\b/i.test(t)) return false;
+  return /\b(cancel|band karo|nahi chahiye|don'?t want (it|the order))\b/i.test(t);
 }
 
 export function textOf(message: ChatMessage | undefined): string {

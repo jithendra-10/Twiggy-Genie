@@ -26,6 +26,13 @@ describe("statedPriceLimit", () => {
     ["200 tak ka dosa", 200],
     ["dinner, 500 or less", 500],
     ["snack under ₹40", 40],
+    // as speech to text writes them
+    ["150 से कम में कुछ मीठा दिखाओ।", 150],
+    ["₹250 तक veg बिरयानी चाहिए।", 250],
+    ["500 के अंदर पनीर butter मसाला 2 plate.", 500],
+    ["300 रुपये के अंदर, 30 मिनट के अंदर", 300],
+    ["मेरा बजट 400 है", 400],
+    ["2 हज़ार तक", 2000],
   ])("reads %j", (text, limit) => expect(limitAfter(text)).toBe(limit));
 
   it.each([
@@ -37,6 +44,8 @@ describe("statedPriceLimit", () => {
     "max 2 items",
     "thalis under 200 each for 4 people",
     "anything above 300",
+    "30 मिनट के अंदर भेजो",
+    "2 plate बिरयानी",
   ])("finds no limit in %j", (text) => expect(limitAfter(text)).toBeNull());
 
   it("is not moved by a bare yes or by what the assistant says", () => {

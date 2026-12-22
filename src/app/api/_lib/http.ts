@@ -28,6 +28,9 @@ const STATUS: Record<ErrorCode, number> = {
   CART_CHANGED_SINCE_PREVIEW: 409,
   HIGH_VALUE_CONFIRMATION_REQUIRED: 409,
   ORDER_NOT_CANCELLABLE: 409,
+  VOICE_LIMIT: 429,
+  VOICE_NOT_HEARD: 422,
+  VOICE_UNAVAILABLE: 503,
 };
 
 export function errorResponse(e: unknown): Response {

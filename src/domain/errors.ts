@@ -14,7 +14,10 @@ export type ErrorCode =
   | "CONFIRMATION_USED"
   | "CART_CHANGED_SINCE_PREVIEW"
   | "HIGH_VALUE_CONFIRMATION_REQUIRED"
-  | "ORDER_NOT_CANCELLABLE";
+  | "ORDER_NOT_CANCELLABLE"
+  | "VOICE_LIMIT"
+  | "VOICE_NOT_HEARD"
+  | "VOICE_UNAVAILABLE";
 
 /** A rule was broken. Safe to show to the user and to the model. */
 export class DomainError extends Error {

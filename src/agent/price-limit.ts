@@ -6,6 +6,7 @@
  * - "any price", "forget the budget"         clears it
  * Limits per person or per dish ("under 200 each") are left to the model: they don't cap the order total.
  */
+import { latinWords } from "./hindi";
 import { textOf, toolData, toolNameOf, type ChatMessage } from "./gates";
 
 // Not a price if a unit follows: "under 30 minutes", "under 500 calories".
@@ -40,7 +41,7 @@ function nextLimit(limit: number | null, text: string): number | null {
 export function statedPriceLimit(messages: ChatMessage[]): number | null {
   let limit: number | null = null;
   for (const m of messages) {
-    if (m.role === "user") limit = nextLimit(limit, textOf(m));
+    if (m.role === "user") limit = nextLimit(limit, latinWords(textOf(m)));
     else if (m.parts.some((p) => toolNameOf(p) === "place_order" && toolData(p))) limit = null; // next order starts fresh
   }
   return limit;

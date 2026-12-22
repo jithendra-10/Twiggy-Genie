@@ -188,3 +188,18 @@ export const orders = pgTable(
   },
   (t) => [index("orders_user_placed_idx").on(t.userId, t.placedAt)],
 );
+
+// ---------- voice input ----------
+
+/** One row per clip sent to speech to text, to enforce the daily limits. No audio or text is kept. */
+export const voiceClips = pgTable(
+  "voice_clips",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("voice_clips_created_idx").on(t.createdAt)],
+);

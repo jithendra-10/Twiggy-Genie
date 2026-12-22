@@ -5,6 +5,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Nav } from "@/components/Nav";
 import { OrderCard, PreviewCard, ToolChip, toolNameOf, type ToolPartData } from "@/components/genie/ToolPart";
 import { SidePanel } from "@/components/genie/SidePanel";
+import { MicButton } from "@/components/genie/MicButton";
 import { Markdown } from "@/components/genie/Markdown";
 import { OrderNotice } from "@/components/genie/OrderNotice";
 import { api } from "@/lib/client";
@@ -29,6 +30,8 @@ const finishedCalls = (parts: ToolPartData[], tools: string[]) => parts.filter((
 export default function GeniePage() {
   const { profile } = useProfile();
   const [input, setInput] = useState("");
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const inputBox = useRef<HTMLInputElement>(null);
   const [usual, setUsual] = useState<OrderMemory["usuals"][number]>();
   const { messages, sendMessage, status, error, stop } = useChat<UIMessage<GenieMetadata>>({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
@@ -142,6 +145,7 @@ export default function GeniePage() {
             <div ref={bottom} />
           </div>
 
+          {voiceError && <div role="alert" className="border-t border-zinc-200 bg-amber-50 px-4 py-2 text-sm text-amber-800">{voiceError}</div>}
           <form
             className="flex gap-2 border-t border-zinc-200 bg-white p-3"
             onSubmit={(e) => {
@@ -150,11 +154,20 @@ export default function GeniePage() {
             }}
           >
             <input
-              className="input flex-1"
+              ref={inputBox}
+              className="input min-w-0 flex-1"
               placeholder="e.g. veg biryani under ₹300, or 'haan, order kar do'"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               autoFocus
+            />
+            <MicButton
+              disabled={busy}
+              onError={setVoiceError}
+              onText={(text) => {
+                setInput((typed) => (typed.trim() ? `${typed.trim()} ${text}` : text));
+                inputBox.current?.focus();
+              }}
             />
             {busy ? (
               <button type="button" onClick={() => stop()} className="rounded-lg border border-zinc-300 px-4">Stop</button>
