@@ -8,10 +8,12 @@ import { SidePanel } from "@/components/genie/SidePanel";
 import { MealShortcut } from "@/components/genie/MealShortcut";
 import { MicButton } from "@/components/genie/MicButton";
 import { Markdown } from "@/components/genie/Markdown";
+import { VoiceBar } from "@/components/genie/VoiceBar";
 import { OrderNotice } from "@/components/genie/OrderNotice";
 import { api } from "@/lib/client";
 import { useOrderUpdates } from "@/lib/useOrderUpdates";
 import { useProfile } from "@/lib/useProfile";
+import { useVoice } from "@/lib/useVoice";
 import type { OrderMemory } from "@/services/memory";
 import type { GenieMetadata } from "@/app/api/chat/route";
 
@@ -32,7 +34,7 @@ export default function GeniePage() {
   const { profile } = useProfile();
   const [input, setInput] = useState("");
   const [voiceError, setVoiceError] = useState<string | null>(null);
-  const inputBox = useRef<HTMLInputElement>(null);
+  const voice = useVoice({ onError: setVoiceError, onText: (text) => setInput((typed) => (typed.trim() ? `${typed.trim()} ${text}` : text)) });
   const [usual, setUsual] = useState<OrderMemory["usuals"][number]>();
   const { messages, sendMessage, status, error, stop } = useChat<UIMessage<GenieMetadata>>({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
@@ -67,7 +69,7 @@ export default function GeniePage() {
     <>
       <Nav email={profile.email} />
       <main className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 py-6 lg:grid-cols-[1fr_320px]">
-        <section className="flex h-[calc(100vh-6.5rem)] min-h-[480px] flex-col rounded-2xl border border-zinc-200 bg-zinc-50/50">
+        <section className="flex h-[calc(100vh-6.5rem)] min-h-[480px] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/50">
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
             {messages.length === 0 && (
               <div className="flex flex-col items-center gap-4 py-16 text-center">
@@ -155,26 +157,22 @@ export default function GeniePage() {
               send(input);
             }}
           >
-            <input
-              ref={inputBox}
-              className="input min-w-0 flex-1"
-              placeholder="e.g. veg biryani under ₹300, or 'haan, order kar do'"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              autoFocus
-            />
-            <MicButton
-              disabled={busy}
-              onError={setVoiceError}
-              onText={(text) => {
-                setInput((typed) => (typed.trim() ? `${typed.trim()} ${text}` : text));
-                inputBox.current?.focus();
-              }}
-            />
+            {voice.state === "idle" ? (
+              <input
+                className="input min-w-0 flex-1"
+                placeholder="e.g. veg biryani under ₹300, or 'haan, order kar do'"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                autoFocus
+              />
+            ) : (
+              <VoiceBar state={voice.state} mic={voice.mic} />
+            )}
+            <MicButton state={voice.state} disabled={busy} onStart={() => void voice.start()} onStop={voice.stop} />
             {busy ? (
               <button type="button" onClick={() => stop()} className="rounded-lg border border-zinc-300 px-4">Stop</button>
             ) : (
-              <button className="rounded-lg bg-orange-600 px-4 font-medium text-white hover:bg-orange-700">Send</button>
+              <button disabled={voice.state !== "idle"} className="rounded-lg bg-orange-600 px-4 font-medium text-white hover:bg-orange-700 disabled:opacity-50">Send</button>
             )}
           </form>
         </section>
