@@ -86,6 +86,8 @@ Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(token_has
 
 **Voice is only another keyboard.** `POST /api/voice` turns a clip into text and puts it in the message box; the user reads it and presses Send. So a misheard "yes" cannot place an order, and every gate works on text the user approved. Sarvam's mixed-script mode is used because it writes amounts as digits ("₹300"), which the price-limit check needs. The gates map a short list of Hindi-script words to the spellings they already know (`src/agent/hindi.ts`). A `voice_clips` table counts clips to cap what a public link can spend.
 
+**Time of day is a hint, not a rule.** `src/domain/meals.ts` maps the IST hour to a meal and to search words for dishes that exist in the catalogue. Only Genie's instructions and one shortcut use it. Search results for other MCP clients do not depend on the clock, so the same call gives the same answer at any hour. `open_hours` marks late kitchens (`open_late`), while `is_open` alone decides whether a place takes orders.
+
 **ETA.** `prep_minutes + ceil(5 + km × 1.3 / 25 × 60)`: haversine distance, 1.3 road factor, 25 km/h, 5 min pickup. Users without coordinates (e.g. eval-token users) are placed at their city's centroid.
 
 **Order simulator.** Status is a pure function of time since placing (scaled by `SIM_SPEED`): PLACED → ACCEPTED (0.5 min) → PREPARING (1 min) → OUT_FOR_DELIVERY (+prep) → DELIVERED (ETA). No background worker is needed on serverless. Cancel is allowed only in PLACED or ACCEPTED.

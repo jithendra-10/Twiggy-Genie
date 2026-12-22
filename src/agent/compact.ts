@@ -4,6 +4,8 @@
  * - cuts tokens (search/menu results were most of every prompt), and
  * - keeps third-party prose (restaurant descriptions) out of the model's context entirely.
  */
+import { opensLate } from "@/domain/meals";
+
 type McpResult = { isError?: boolean; structuredContent?: Record<string, unknown>; content?: { type: string; text?: string }[] };
 type Obj = Record<string, unknown>;
 
@@ -23,6 +25,7 @@ export function compactForModel(toolName: string, output: unknown): { type: "jso
         value: {
           results: (data.results as Obj[]).map((x) => ({
             ...pick(x, ["restaurant_id", "name", "cuisine", "rating", "eta_minutes_min", "matching_dish_count"]),
+            ...(opensLate(String(x.open_hours ?? "")) && { open_late: true }),
             dishes: (x.matching_dishes as Obj[]).map((d) => pick(d, DISH_KEYS)),
           })),
           hidden_unsafe_matches: data.hidden_unsafe_matches,

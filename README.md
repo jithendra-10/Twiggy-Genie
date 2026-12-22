@@ -83,6 +83,8 @@ Genie at `/genie` is an MCP client of our own `/mcp`: it gets the same 8 tools a
 
 **Live tracking.** While an order is on its way, `GET /api/orders/events` pushes each status change, shown as a small note in the chat ("out for delivery · about 20 min left"). Notes are display only: the model never sees them, so an update that lands between a preview and your "yes" cannot affect the order.
 
+**Time of day.** "What's good now?" or "breakfast" searches for dishes that suit the hour in India (idli and dosa in the morning, chaat in the evening), and after 11 pm Genie prefers kitchens open past midnight. It is only a hint: naming a dish always wins, and nothing is hidden or blocked by the clock.
+
 **Voice input.** The 🎤 button records up to 15 s and turns Hindi, Hinglish or English speech into text with Sarvam (`saaras:v4`). The text goes into the message box for you to check and send, never straight to Genie, because speech is sometimes misheard. The yes, cancel and price-limit checks also read Hindi script ("हाँ, order कर दो", "₹300 के अंदर"). Audio is sent to Sarvam and not stored by us. Clips are limited to 20 a day per user and 100 a day in total (`VOICE_DAILY_CLIPS`); after that, or without `SARVAM_API_KEY`, the button asks you to type.
 
 The chat streams; every tool call shows as a chip you can expand (input, result or error code), with tool count, latency and tokens per turn. The cart and order status update live in the side panel. Model chain: Gemini 3.5 Flash-Lite → Gemini 3.1 Flash-Lite → Claude Haiku 5.5 through AICredits → Groq `openai/gpt-oss-120b` (`LLM_MODEL`, `LLM_FALLBACK_MODEL`, comma-separated; the `aicredits:` and `groq:` prefixes pick the provider, and a provider without a key is skipped). The next model takes over on a rate limit, outage, account problem or empty answer, and a model that just hit its quota is skipped for a while, so turns don't pay for repeated failures.
@@ -99,7 +101,7 @@ The chat streams; every tool call shows as a chip you can expand (input, result 
 | G1 | Streaming + tool-call trace | ✅ expandable tool chips, per-turn tool count / latency / tokens |
 | G2 | Preference memory | ✅ "order my usual", "same as last time", and a one-click shortcut; worked out from past orders, re-checked against today's profile |
 | G3 | Live order tracking (SSE) | ✅ status changes appear in the chat and side panel as they happen, including orders placed or cancelled from another client while one is being tracked |
-| Bonus | Hinglish · voice · time-of-day | 🟡 Hindi and Hinglish replies, "haan" and "हाँ" as yes ✅; voice input ✅; time-of-day ⬜ |
+| Bonus | Hinglish · voice · time-of-day | ✅ Hindi and Hinglish replies, "haan" and "हाँ" as yes; voice input; suggestions that fit the time of day in India |
 
 ## REST API
 All routes except sign-up, log-in and the eval token need a session cookie or `Authorization: Bearer <token>`. Errors are `{"error": {"code", "message", "details"}}`.
@@ -168,6 +170,7 @@ What changed between runs (each change came from a failing case or from reading 
 | 2026-12-22 | Claude Code | Moved the stated price limit from the prompt into a code gate, with tests that try to get past it. |
 | 2026-12-22 | Claude Code | Built preference memory (G2) from order history, with tests. Checking a real chat exposed a bug, now fixed: `PATCH /api/me` with only a budget cleared the user's allergens (zod defaults inside `partial()`). |
 | 2026-12-22 | Claude Code | Added voice input with Sarvam speech to text. Testing with generated Hindi clips showed that Latin-script output writes amounts as words, which would have bypassed the price limit, so it uses the mode that writes digits and the safety checks now read Hindi script. |
+| 2026-12-22 | Claude Code | Added time-of-day suggestions, checked in chats against servers with a shifted clock (8 am, midnight). |
 | 2026-12-22 | Claude Code | Built live order tracking (G3): the SSE route, chat notes and unit tests; checked in a sped-up local chat, including updates arriving while a preview waits for a yes. |
 | 2026-12-21 | Claude Code | Day 5: eval harness (scripted user, ground-truth checks, rate-limit retries), compact tool results for the model, search cap and empty-answer retry found from failing eval cases. Claude read the transcripts and proposed fixes; I reviewed each change. |
 | 2026-12-21 | Claude Code | Day 4: Genie agent (AI SDK v7 + MCP client to our own /mcp), code gates for place/cancel with unit tests, chat UI with tool trace, preview card and live cart, demo logins. Debugged with Claude: Gemini Flash returning 503 "high demand" (switched to Flash-Lite with a fallback chain) and local Node fetches hanging on IPv6 (IPv4-first at startup). |

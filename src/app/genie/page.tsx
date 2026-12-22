@@ -5,6 +5,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Nav } from "@/components/Nav";
 import { OrderCard, PreviewCard, ToolChip, toolNameOf, type ToolPartData } from "@/components/genie/ToolPart";
 import { SidePanel } from "@/components/genie/SidePanel";
+import { MealShortcut } from "@/components/genie/MealShortcut";
 import { MicButton } from "@/components/genie/MicButton";
 import { Markdown } from "@/components/genie/Markdown";
 import { OrderNotice } from "@/components/genie/OrderNotice";
@@ -81,6 +82,7 @@ export default function GeniePage() {
                       My usual from {usual.restaurant}
                     </button>
                   )}
+                  <MealShortcut onPick={send} />
                   {SUGGESTIONS.map((s) => (
                     <button key={s} onClick={() => send(s)} className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:border-orange-400">
                       {s}
