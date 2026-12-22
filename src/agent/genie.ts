@@ -9,7 +9,7 @@ import type { UserCtx } from "@/services/context";
 import { compactForModel } from "./compact";
 import { gateCancelOrder, gatePlaceOrder, type ChatMessage } from "./gates";
 import { genieModel } from "./model";
-import { MAX_STEPS, stepPolicy } from "./policy";
+import { MAX_SEARCHES, MAX_STEPS, SEARCH_LIMIT_MESSAGE, stepPolicy } from "./policy";
 import { genieInstructions } from "./prompt";
 
 const MAX_HISTORY = 40;
@@ -29,13 +29,20 @@ function withCompactOutput(tools: ToolSet): ToolSet {
   ) as ToolSet;
 }
 
-/** Replace the model's place_order / cancel_order with gated versions. */
+/** Replace the model's place_order / cancel_order with gated versions, and cap searches. Called once per turn. */
 export function gateTools(raw: ToolSet, messages: ChatMessage[], stats: TurnStats): ToolSet {
   const tools = withCompactOutput(raw);
   const place = raw.place_order as ToolLike;
   const cancel = raw.cancel_order as ToolLike;
+  const search = raw.search_restaurants as ToolLike;
+  let searches = 0;
   return {
     ...tools,
+    search_restaurants: {
+      ...tools.search_restaurants,
+      execute: async (args: unknown, options: unknown) =>
+        ++searches > MAX_SEARCHES ? refusal("SEARCH_LIMIT", SEARCH_LIMIT_MESSAGE) : search.execute!(args, options),
+    },
     place_order: {
       ...tools.place_order,
       execute: async (_modelArgs: unknown, options: unknown) => {
@@ -78,8 +85,7 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
       messages: await convertToModelMessages(messages, { tools }),
       tools,
       stopWhen: stepCountIs(MAX_STEPS),
-      prepareStep: ({ stepNumber, steps }) =>
-        stepPolicy(stepNumber, steps.flatMap((s) => s.toolCalls.map((c) => c.toolName)), Object.keys(tools)) as never,
+      prepareStep: ({ stepNumber }) => stepPolicy(stepNumber),
       maxRetries: 1,
       temperature: 0.3,
       providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } }, groq: { reasoningEffort: "low" } },

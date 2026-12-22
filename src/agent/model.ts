@@ -1,6 +1,6 @@
 /**
  * The LLM behind Genie: an ordered chain of models. If one fails before streaming starts (429/5xx, or
- * its account is out of credit) or ends a step with an empty answer, the next one is tried at once.
+ * its account is out of credit), stays silent for 15 s, or ends a step with an empty answer, the next one is tried at once.
  * Configure with LLM_MODEL and LLM_FALLBACK_MODEL (comma-separated). An id picks its provider by prefix:
  *   aicredits:anthropic/claude-haiku-5.5  paid, OpenAI-compatible gateway
  *   groq:openai/gpt-oss-120b              free, but only 8k tokens/min
@@ -9,7 +9,7 @@
 import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import type { LanguageModelV4, LanguageModelV4StreamPart } from "@ai-sdk/provider";
+import type { LanguageModelV4, LanguageModelV4CallOptions, LanguageModelV4StreamPart, LanguageModelV4StreamResult } from "@ai-sdk/provider";
 
 export const PRIMARY_MODEL = process.env.LLM_MODEL || "gemini-3.5-flash-lite";
 export const FALLBACK_MODELS = (process.env.LLM_FALLBACK_MODEL || "gemini-3.1-flash-lite,aicredits:anthropic/claude-haiku-5.5,groq:openai/gpt-oss-120b").split(",").map((m) => m.trim()).filter(Boolean);
@@ -49,6 +49,36 @@ export async function peekForContent(stream: ReadableStream<LanguageModelV4Strea
   });
 }
 
+/** How long a model may stay silent before we give up on it. The whole request has 60 s (maxDuration in the chat route). */
+export const FIRST_CONTENT_TIMEOUT_MS = 15_000;
+
+/**
+ * Starts one model step. Returns null if the answer is empty (see peekForContent). If nothing arrives
+ * within `timeoutMs` the call is aborted and fails with status 504, so the chain treats it like an outage.
+ * Without this, a Gemini call that never answered left the user waiting until the request was cut off.
+ */
+export async function startStep(model: LanguageModelV4, options: LanguageModelV4CallOptions, timeoutMs = FIRST_CONTENT_TIMEOUT_MS): Promise<LanguageModelV4StreamResult | null> {
+  const abort = new AbortController();
+  const abortSignal = options.abortSignal ? AbortSignal.any([options.abortSignal, abort.signal]) : abort.signal;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timedOut = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(Object.assign(new Error(`${model.modelId} sent nothing for ${timeoutMs} ms`), { statusCode: 504 }));
+      abort.abort();
+    }, timeoutMs);
+  });
+  const firstContent = (async () => {
+    const result = await model.doStream({ ...options, abortSignal });
+    const stream = await peekForContent(result.stream);
+    return stream && { ...result, stream };
+  })();
+  try {
+    return await Promise.race([firstContent, timedOut]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Models that just failed are skipped for a while, so a turn does not pay two
  * slow 429s on every step before reaching a model that works. In memory, per server instance.
@@ -83,9 +113,8 @@ export function withFallback(primary: LanguageModelV4, fallback: LanguageModelV4
     async doStream(options) {
       if (isCooling(primary.modelId)) return fallback.doStream(options);
       try {
-        const result = await primary.doStream(options);
-        const stream = await peekForContent(result.stream);
-        if (stream) return { ...result, stream };
+        const result = await startStep(primary, options);
+        if (result) return result;
         console.warn(`[genie] ${primary.modelId} returned an empty answer, using ${fallback.modelId}`);
       } catch (e) {
         if (!shouldTryNext(e)) throw e;
@@ -93,6 +122,22 @@ export function withFallback(primary: LanguageModelV4, fallback: LanguageModelV4
         console.warn(`[genie] ${primary.modelId} unavailable (HTTP ${(e as { statusCode?: number }).statusCode}), using ${fallback.modelId}`);
       }
       return fallback.doStream(options);
+    },
+  };
+}
+
+/** End of the chain: nothing left to fall back to, so silence or an empty answer becomes an error the user sees. */
+export function lastResort(model: LanguageModelV4): LanguageModelV4 {
+  return {
+    specificationVersion: "v4",
+    provider: model.provider,
+    modelId: model.modelId,
+    supportedUrls: model.supportedUrls,
+    doGenerate: (options) => model.doGenerate(options),
+    async doStream(options) {
+      const result = await startStep(model, options);
+      if (!result) throw Object.assign(new Error(`${model.modelId} returned an empty answer`), { statusCode: 502 });
+      return result;
     },
   };
 }
@@ -119,9 +164,9 @@ function hasKey(id: string): boolean {
 
 export function genieModel(): LanguageModelV4 {
   const ids = [PRIMARY_MODEL, ...FALLBACK_MODELS].filter(hasKey);
-  return (ids.length ? ids : [PRIMARY_MODEL])
-    .map(modelFor)
-    .reduceRight((next, model) => withFallback(model, next));
+  const models = (ids.length ? ids : [PRIMARY_MODEL]).map(modelFor);
+  const last = lastResort(models.pop()!);
+  return models.reduceRight((next, model) => withFallback(model, next), last);
 }
 
 /** USD per million tokens, from env (defaults: Gemini Flash paid-tier list prices; free tier costs 0). */
