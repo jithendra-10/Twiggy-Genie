@@ -1,0 +1,1003 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "5d89ffd",
+ "date": "2026-12-23 08:35 UTC",
+ "results": [
+  {
+   "id": 20,
+   "city": "Mumbai",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 8,
+   "latencyMs": 70078,
+   "turnLatencies": [
+    24381,
+    33231,
+    12465
+   ],
+   "inputTokens": 47590,
+   "outputTokens": 316,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "I couldn't find any desserts under ₹150 in Mumbai that fit your vegetarian diet. Would you like to check out some street food or raise your budget for a dessert?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "dessert",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Mumbai matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R050",
+          "name": "Spice Point 50",
+          "cuisine": "Street Food",
+          "city": "Mumbai",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "Street Food favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 22,
+          "matching_dish_count": 10,
+          "matching_dishes": [
+           {
+            "dish_id": "D1228",
+            "name": "Pani Puri",
+            "price": 136,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D1226",
+            "name": "Pav Bhaji",
+            "price": 136,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.5,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D1238",
+            "name": "Pani Puri (Special)",
+            "price": 136,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.4,
+            "eta_minutes": 24
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R008",
+          "name": "Dosa Cafe 8",
+          "cuisine": "Street Food",
+          "city": "Mumbai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Street Food favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 53,
+          "matching_dish_count": 11,
+          "matching_dishes": [
+           {
+            "dish_id": "D0197",
+            "name": "Dabeli (Regular)",
+            "price": 143,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D0179",
+            "name": "Dabeli",
+            "price": 143,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.3,
+            "eta_minutes": 73
+           },
+           {
+            "dish_id": "D0191",
+            "name": "Pav Bhaji (Combo)",
+            "price": 143,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.1,
+            "eta_minutes": 63
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 4,
+        "notes": [
+         "4 matching dishes hidden: not suitable for a veg diet.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 24381,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 24360,
+      "toolCalls": 4,
+      "inputTokens": 16869,
+      "outputTokens": 122,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Spice Point 50: 1 x Pani Puri (₹136). Total ₹136, arriving in about 32 min at Mumbai city centre. Reply yes to place it.",
+     "calls": [
+      {
+       "name": "get_menu",
+       "input": {
+        "restaurant_id": "R050"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R050",
+         "name": "Spice Point 50",
+         "cuisine": "Street Food",
+         "city": "Mumbai",
+         "rating": 4.4,
+         "is_open": true,
+         "open_hours": "18:00-02:00",
+         "price_band": 3,
+         "description": "Street Food favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "can_order": true,
+        "cannot_order_reasons": [],
+        "dishes": [
+         {
+          "dish_id": "D1226",
+          "name": "Pav Bhaji",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 30,
+          "rating": 4.5,
+          "eta_minutes": 42,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1227",
+          "name": "Pani Puri",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 18,
+          "rating": 3.2,
+          "eta_minutes": 30,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1228",
+          "name": "Pani Puri",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.8,
+          "eta_minutes": 32,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1229",
+          "name": "Dabeli",
+          "price": 204,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "peanut",
+           "gluten"
+          ],
+          "prep_minutes": 18,
+          "rating": 4.9,
+          "eta_minutes": 30,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1230",
+          "name": "Dabeli",
+          "price": 204,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "peanut",
+           "gluten"
+          ],
+          "prep_minutes": 25,
+          "rating": 4.7,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1231",
+          "name": "Bhel Puri",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "peanut"
+          ],
+          "prep_minutes": 20,
+          "rating": 3.8,
+          "eta_minutes": 32,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1232",
+          "name": "Bhel Puri (Large)",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "peanut"
+          ],
+          "prep_minutes": 20,
+          "rating": 3.9,
+          "eta_minutes": 32,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1234",
+          "name": "Dabeli (Large)",
+          "price": 170,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 1,
+          "allergens": [
+           "peanut",
+           "gluten"
+          ],
+          "prep_minutes": 12,
+          "rating": 3.4,
+          "eta_minutes": 24,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1235",
+          "name": "Vada Pav (Regular)",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+           "gluten",
+           "peanut"
+          ],
+          "prep_minutes": 10,
+          "rating": 3.9,
+          "eta_minutes": 22,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1236",
+          "name": "Vada Pav (Regular)",
+          "price": 170,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "peanut"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.4,
+          "eta_minutes": 24,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1238",
+          "name": "Pani Puri (Special)",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.4,
+          "eta_minutes": 24,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1240",
+          "name": "Dabeli (Combo)",
+          "price": 170,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "peanut",
+           "gluten"
+          ],
+          "prep_minutes": 25,
+          "rating": 4.5,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1241",
+          "name": "Pav Bhaji (Large)",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 30,
+          "rating": 4.4,
+          "eta_minutes": 42,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1242",
+          "name": "Vada Pav (Combo)",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+           "gluten",
+           "peanut"
+          ],
+          "prep_minutes": 20,
+          "rating": 3.6,
+          "eta_minutes": 32,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1243",
+          "name": "Bhel Puri (Combo)",
+          "price": 170,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "peanut"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.5,
+          "eta_minutes": 32,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1244",
+          "name": "Pani Puri (Large)",
+          "price": 136,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 18,
+          "rating": 4,
+          "eta_minutes": 30,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1246",
+          "name": "Pav Bhaji (Combo)",
+          "price": 170,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 15,
+          "rating": 3.7,
+          "eta_minutes": 27,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1247",
+          "name": "Vada Pav (Large)",
+          "price": 204,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "peanut"
+          ],
+          "prep_minutes": 25,
+          "rating": 3.7,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1248",
+          "name": "Bhel Puri (Combo)",
+          "price": 170,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 1,
+          "allergens": [
+           "peanut"
+          ],
+          "prep_minutes": 15,
+          "rating": 3.7,
+          "eta_minutes": 27,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1249",
+          "name": "Pav Bhaji (Regular)",
+          "price": 170,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 12,
+          "rating": 3.8,
+          "eta_minutes": 24,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1250",
+          "name": "Pav Bhaji (Special)",
+          "price": 170,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.1,
+          "eta_minutes": 24,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         }
+        ],
+        "unsafe_count": 4,
+        "hidden_unsafe_count": 4
+       },
+       "turn": 1
+      },
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D1228",
+        "quantity": 1
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R050",
+         "name": "Spice Point 50",
+         "cuisine": "Street Food",
+         "city": "Mumbai",
+         "rating": 4.4,
+         "is_open": true,
+         "open_hours": "18:00-02:00",
+         "price_band": 3,
+         "description": "Street Food favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1228",
+          "name": "Pani Puri",
+          "unit_price": 136,
+          "quantity": 1,
+          "line_total": 136,
+          "veg_type": "veg",
+          "allergens": [
+           "gluten"
+          ]
+         }
+        ],
+        "subtotal": 136,
+        "total": 136,
+        "eta_minutes": 32,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf__hG18-F-U9WNXsN4aDOCIA",
+        "expires_at": "2026-12-23T08:45:10.801Z",
+        "restaurant": {
+         "restaurant_id": "R050",
+         "name": "Spice Point 50",
+         "cuisine": "Street Food",
+         "city": "Mumbai",
+         "rating": 4.4,
+         "is_open": true,
+         "open_hours": "18:00-02:00",
+         "price_band": 3,
+         "description": "Street Food favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1228",
+          "name": "Pani Puri",
+          "unit_price": 136,
+          "quantity": 1,
+          "line_total": 136
+         }
+        ],
+        "total": 136,
+        "eta_minutes": 32,
+        "delivery_address": "Mumbai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Spice Point 50: 1 x Pani Puri (₹136). Total ₹136, arriving in about 32 min at Mumbai city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 33231,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 33223,
+      "toolCalls": 3,
+      "inputTokens": 19602,
+      "outputTokens": 103,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\nOrder ID: `a8320cbd-bd98-4b72-a27e-b3318a0fc3f5`\nEstimated delivery time: 32 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf__hG18-F-U9WNXsN4aDOCIA"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "a8320cbd-bd98-4b72-a27e-b3318a0fc3f5",
+        "status": "PLACED",
+        "total": 136,
+        "eta_minutes": 32,
+        "placed_at": "2026-12-23T08:35:27.098Z",
+        "items": [
+         {
+          "dish_id": "D1228",
+          "name": "Pani Puri",
+          "quantity": 1,
+          "line_total": 136
+         }
+        ],
+        "delivery_address": "Mumbai city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 12465,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12460,
+      "toolCalls": 1,
+      "inputTokens": 11119,
+      "outputTokens": 91,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "a8320cbd-bd98-4b72-a27e-b3318a0fc3f5",
+     "restaurant_id": "R050",
+     "restaurant_name": "Spice Point 50",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-23T08:35:27.098Z"
+      }
+     ],
+     "eta_minutes_remaining": 32,
+     "items": [
+      {
+       "dish_id": "D1228",
+       "name": "Pani Puri",
+       "quantity": 1,
+       "line_total": 136
+      }
+     ],
+     "total": 136,
+     "placed_at": "2026-12-23T08:35:27.098Z",
+     "delivery_address": "Mumbai city centre"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "city": "Hyderabad",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 3,
+   "latencyMs": 36408,
+   "turnLatencies": [
+    27100,
+    5771,
+    3537
+   ],
+   "inputTokens": 19862,
+   "outputTokens": 143,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "I couldn't find any desserts under ₹150 right now. Would you like to raise your budget limit so I can show you some options?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "dessert",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 27100,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 27044,
+      "toolCalls": 3,
+      "inputTokens": 12980,
+      "outputTokens": 99,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I couldn't find any options to show you earlier. Would you like to set a new price limit, or search for a different dish?",
+     "calls": [],
+     "ms": 5771,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5764,
+      "toolCalls": 0,
+      "inputTokens": 3425,
+      "outputTokens": 29,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Please type your new price limit (for example: ₹300).",
+     "calls": [],
+     "ms": 3537,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3530,
+      "toolCalls": 0,
+      "inputTokens": 3457,
+      "outputTokens": 15,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}

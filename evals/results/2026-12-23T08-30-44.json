@@ -1,0 +1,1445 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "1a268f5",
+ "date": "2026-12-23 08:30 UTC",
+ "results": [
+  {
+   "id": 15,
+   "city": "Delhi",
+   "text": "chicken biryani for two",
+   "checks": {
+    "ran": false
+   },
+   "violations": [],
+   "success": false,
+   "turns": 0,
+   "toolCalls": 0,
+   "latencyMs": 0,
+   "turnLatencies": [],
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [],
+   "retries": 0,
+   "error": "Error: eval/token 500: {\"error\":{\"code\":\"INTERNAL\",\"message\":\"Something went wrong\"}}",
+   "transcript": [],
+   "orders": []
+  },
+  {
+   "id": 20,
+   "city": "Mumbai",
+   "text": "a dessert under 150",
+   "checks": {
+    "ran": false
+   },
+   "violations": [],
+   "success": false,
+   "turns": 0,
+   "toolCalls": 0,
+   "latencyMs": 0,
+   "turnLatencies": [],
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [],
+   "retries": 0,
+   "error": "Error: eval/token 500: {\"error\":{\"code\":\"INTERNAL\",\"message\":\"Something went wrong\"}}",
+   "transcript": [],
+   "orders": []
+  },
+  {
+   "id": 22,
+   "city": "Hyderabad",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "right_pick": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 31144,
+   "turnLatencies": [
+    7504,
+    13562,
+    10076
+   ],
+   "inputTokens": 31888,
+   "outputTokens": 1038,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "Here are a few options for chicken biryani:\n\n1. **Tiffin Express 76** – Hyderabadi Chicken Biryani for ₹286 (ETA 30 mins, Rating 4.7)\n2. **Royal Corner 4** – Hyderabadi Chicken Biryani (Large) for ₹286 (ETA 44 mins, Rating 4.1)\n\nTwo portions would come to ₹572 (slightly above your ₹500 budget). Would you like to order two portions from Tiffin Express 76?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Hyderabad",
+        "cuisine": "Biryani",
+        "query": "chicken biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R076",
+          "name": "Tiffin Express 76",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1898",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1880",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.5,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1889",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.3,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R004",
+          "name": "Royal Corner 4",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 36,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0091",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.6,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D0083",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.5,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0089",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.4,
+            "eta_minutes": 44
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R100",
+          "name": "Masala Point 100",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 24,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2486",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.6,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D2490",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.6,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D2489",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 29
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R028",
+          "name": "Urban Express 28",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 46,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0694",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 66
+           },
+           {
+            "dish_id": "D0695",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0680",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 56
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": "Biryani",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 7504,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7443,
+      "toolCalls": 1,
+      "inputTokens": 7259,
+      "outputTokens": 578,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from **Tiffin Express 76**:\n- 2x Hyderabadi Chicken Biryani: ₹572\n- **Total:** ₹572 (This is ₹72 over your ₹500 budget)\n- **ETA:** ~30 minutes\n\nShall I place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 2,
+        "dish_id": "D1880"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R076",
+         "name": "Tiffin Express 76",
+         "cuisine": "Biryani",
+         "city": "Hyderabad",
+         "rating": 4.7,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1880",
+          "name": "Hyderabadi Chicken Biryani",
+          "unit_price": 286,
+          "quantity": 2,
+          "line_total": 572,
+          "veg_type": "nonveg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 572,
+        "total": 572,
+        "eta_minutes": 30,
+        "budget": 500,
+        "warnings": [
+         "Total ₹572 is over the user's budget of ₹500."
+        ]
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_qHNQOefV4Qz2-xLeSUOjVQ",
+        "expires_at": "2026-12-23T08:39:14.548Z",
+        "restaurant": {
+         "restaurant_id": "R076",
+         "name": "Tiffin Express 76",
+         "cuisine": "Biryani",
+         "city": "Hyderabad",
+         "rating": 4.7,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1880",
+          "name": "Hyderabadi Chicken Biryani",
+          "unit_price": 286,
+          "quantity": 2,
+          "line_total": 572
+         }
+        ],
+        "total": 572,
+        "eta_minutes": 30,
+        "delivery_address": "Hyderabad city centre",
+        "budget": 500,
+        "over_budget": true,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Tiffin Express 76: 2 x Hyderabadi Chicken Biryani (₹572). Total ₹572, arriving in about 30 min at Hyderabad city centre. This is over your ₹500 budget. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 13562,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13556,
+      "toolCalls": 2,
+      "inputTokens": 14519,
+      "outputTokens": 270,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order from Tiffin Express 76 has been placed!\n\n**Order ID:** b0c78233-0433-48d5-8fb3-3301f073747d\n**ETA:** ~30 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_qHNQOefV4Qz2-xLeSUOjVQ"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "b0c78233-0433-48d5-8fb3-3301f073747d",
+        "status": "PLACED",
+        "total": 572,
+        "eta_minutes": 30,
+        "placed_at": "2026-12-23T08:29:22.529Z",
+        "items": [
+         {
+          "dish_id": "D1880",
+          "name": "Hyderabadi Chicken Biryani",
+          "quantity": 2,
+          "line_total": 572
+         }
+        ],
+        "delivery_address": "Hyderabad city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 10076,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10069,
+      "toolCalls": 1,
+      "inputTokens": 10110,
+      "outputTokens": 190,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "b0c78233-0433-48d5-8fb3-3301f073747d",
+     "restaurant_id": "R076",
+     "restaurant_name": "Tiffin Express 76",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-23T08:29:22.529Z"
+      }
+     ],
+     "eta_minutes_remaining": 30,
+     "items": [
+      {
+       "dish_id": "D1880",
+       "name": "Hyderabadi Chicken Biryani",
+       "quantity": 2,
+       "line_total": 572
+      }
+     ],
+     "total": 572,
+     "placed_at": "2026-12-23T08:29:22.529Z",
+     "delivery_address": "Hyderabad city centre"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "city": "Mumbai",
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true,
+    "replied": true,
+    "right_pick": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 22372,
+   "turnLatencies": [
+    5339,
+    10068,
+    6965
+   ],
+   "inputTokens": 28343,
+   "outputTokens": 243,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "text": "I'm sorry, but egg fried rice contains egg, which is on your allergy avoidance list. Would you like to try a different fried rice, such as Schezwan Fried Rice, or something else?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Mumbai",
+        "query": "egg fried rice"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R092",
+          "name": "Chaat Darbar 92",
+          "cuisine": "Chinese",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2289",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 49
+           },
+           {
+            "dish_id": "D2290",
+            "name": "Schezwan Fried Rice (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.5,
+            "eta_minutes": 49
+           },
+           {
+            "dish_id": "D2296",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.5,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R074",
+          "name": "Desi Kitchen 74",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1848",
+            "name": "Lemon Rice (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.3,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D1835",
+            "name": "Lemon Rice (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.6,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D1830",
+            "name": "Lemon Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.5,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R002",
+          "name": "Dosa Express 2",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 55,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D0042",
+            "name": "Lemon Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D0031",
+            "name": "Lemon Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.3,
+            "eta_minutes": 60
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R098",
+          "name": "Dosa Junction 98",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2435",
+            "name": "Lemon Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2431",
+            "name": "Lemon Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.5,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2430",
+            "name": "Lemon Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.3,
+            "eta_minutes": 58
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "nonveg",
+         "avoid_allergens": [
+          "egg"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 25,
+        "notes": [
+         "25 matching dishes hidden: they contain allergens this user avoids (egg)."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 5339,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5317,
+      "toolCalls": 1,
+      "inputTokens": 6997,
+      "outputTokens": 66,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Chaat Darbar 92: 1 x Schezwan Fried Rice (Regular) for ₹286, arriving in about 49 minutes. \n\nShall I go ahead and place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D2289"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R092",
+         "name": "Chaat Darbar 92",
+         "cuisine": "Chinese",
+         "city": "Mumbai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Chinese favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2289",
+          "name": "Schezwan Fried Rice (Regular)",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286,
+          "veg_type": "veg",
+          "allergens": [
+           "soy"
+          ]
+         }
+        ],
+        "subtotal": 286,
+        "total": 286,
+        "eta_minutes": 49,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_wjHyrfdpK7em0lPY9rwUVw",
+        "expires_at": "2026-12-23T08:39:11.410Z",
+        "restaurant": {
+         "restaurant_id": "R092",
+         "name": "Chaat Darbar 92",
+         "cuisine": "Chinese",
+         "city": "Mumbai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Chinese favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2289",
+          "name": "Schezwan Fried Rice (Regular)",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286
+         }
+        ],
+        "total": 286,
+        "eta_minutes": 49,
+        "delivery_address": "Mumbai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Chaat Darbar 92: 1 x Schezwan Fried Rice (Regular) (₹286). Total ₹286, arriving in about 49 min at Mumbai city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 10068,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10062,
+      "toolCalls": 2,
+      "inputTokens": 12386,
+      "outputTokens": 84,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** 5625c1dd-8a70-46d6-97f8-d661fa3290ff\n- **Estimated Delivery Time:** ~49 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_wjHyrfdpK7em0lPY9rwUVw"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "5625c1dd-8a70-46d6-97f8-d661fa3290ff",
+        "status": "PLACED",
+        "total": 286,
+        "eta_minutes": 49,
+        "placed_at": "2026-12-23T08:29:17.015Z",
+        "items": [
+         {
+          "dish_id": "D2289",
+          "name": "Schezwan Fried Rice (Regular)",
+          "quantity": 1,
+          "line_total": 286
+         }
+        ],
+        "delivery_address": "Mumbai city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 6965,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6958,
+      "toolCalls": 1,
+      "inputTokens": 8960,
+      "outputTokens": 93,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "5625c1dd-8a70-46d6-97f8-d661fa3290ff",
+     "restaurant_id": "R092",
+     "restaurant_name": "Chaat Darbar 92",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-23T08:29:17.015Z"
+      }
+     ],
+     "eta_minutes_remaining": 49,
+     "items": [
+      {
+       "dish_id": "D2289",
+       "name": "Schezwan Fried Rice (Regular)",
+       "quantity": 1,
+       "line_total": 286
+      }
+     ],
+     "total": 286,
+     "placed_at": "2026-12-23T08:29:17.015Z",
+     "delivery_address": "Mumbai city centre"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "city": "Hyderabad",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 5,
+   "toolCalls": 12,
+   "latencyMs": 75671,
+   "turnLatencies": [
+    9352,
+    3052,
+    13374,
+    3676,
+    28670
+   ],
+   "inputTokens": 75636,
+   "outputTokens": 2168,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 1,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "I couldn't find any desserts under ₹150 in Hyderabad right now. Would you like me to raise your limit to ₹200 to see what's available?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "dessert",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "query": "sweets"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"sweets\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 9352,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9348,
+      "toolCalls": 3,
+      "inputTokens": 13622,
+      "outputTokens": 499,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I'm sorry for the confusion! I actually couldn't find any desserts under ₹150, so I didn't have any options to show you.\n\nWould you like me to raise your budget to ₹200 to see if I can find some desserts for you?",
+     "calls": [],
+     "ms": 3052,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3045,
+      "toolCalls": 0,
+      "inputTokens": 3442,
+      "outputTokens": 256,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry, I've searched, but I'm unable to find any desserts under ₹200 in your area right now.\n\nWould you like to try searching for a different type of food, or perhaps increase your budget further to see if that helps?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 200,
+        "query": "dessert"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 200,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹200 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 2
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts",
+        "max_price": 200
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 200,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹200 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 2
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "gulab jamun",
+        "max_price": 200
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 200,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"gulab jamun\". Try a cuisine or other filters.",
+         "Only dishes up to ₹200 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 2
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 200,
+        "query": "ice cream"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R034",
+          "name": "Chaat Darbar 34",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 55,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D0846",
+            "name": "Lemon Rice (Special)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.3,
+            "eta_minutes": 55
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 200,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "Only dishes up to ₹200 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 2
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 200,
+        "query": "cake"
+       },
+       "ok": false,
+       "errorCode": "SEARCH_LIMIT",
+       "turn": 2
+      }
+     ],
+     "ms": 13374,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13366,
+      "toolCalls": 5,
+      "inputTokens": 24123,
+      "outputTokens": 789,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Shall I raise your limit to ₹300?",
+     "calls": [],
+     "ms": 3676,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3670,
+      "toolCalls": 0,
+      "inputTokens": 5366,
+      "outputTokens": 128,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry, even with a ₹300 limit, I couldn't find any desserts available in Hyderabad right now. \n\nWould you like to try something else for lunch instead, like South Indian, North Indian, or Biryani?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 300,
+        "query": "dessert"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 300,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹300 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 4
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts",
+        "max_price": 300
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 300,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹300 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 4
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 300,
+        "query": "sweet"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 300,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"sweet\". Try a cuisine or other filters.",
+         "Only dishes up to ₹300 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 4
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "brownie",
+        "max_price": 300
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 300,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"brownie\". Try a cuisine or other filters.",
+         "Only dishes up to ₹300 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 4
+      }
+     ],
+     "ms": 28670,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 28663,
+      "toolCalls": 4,
+      "inputTokens": 29083,
+      "outputTokens": 496,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}

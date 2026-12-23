@@ -1,0 +1,384 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "5d89ffd",
+ "date": "2026-12-23 08:35 UTC",
+ "results": [
+  {
+   "id": 20,
+   "city": "Mumbai",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 4,
+   "toolCalls": 2,
+   "latencyMs": 21461,
+   "turnLatencies": [
+    11560,
+    2712,
+    3700,
+    3489
+   ],
+   "inputTokens": 21518,
+   "outputTokens": 839,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "I couldn't find any desserts under ₹150 in Mumbai right now. Would you like to raise your price limit, or perhaps try a different type of food?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "query": "dessert"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Mumbai matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 11560,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11539,
+      "toolCalls": 2,
+      "inputTokens": 9936,
+      "outputTokens": 475,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Since we didn't find any desserts under ₹150, there aren't any options to pick from just yet. Would you like to check out items above ₹150, or perhaps search for a different snack or meal?",
+     "calls": [],
+     "ms": 2712,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 2705,
+      "toolCalls": 0,
+      "inputTokens": 3729,
+      "outputTokens": 92,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your price limit is still ₹150. What new amount would you like to set as your limit, or what else would you like to search for?",
+     "calls": [],
+     "ms": 3700,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3694,
+      "toolCalls": 0,
+      "inputTokens": 3824,
+      "outputTokens": 202,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Please type your new price limit (for example, \"up to 300\") so I can find desserts for you.",
+     "calls": [],
+     "ms": 3489,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3483,
+      "toolCalls": 0,
+      "inputTokens": 4029,
+      "outputTokens": 70,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 34,
+   "city": "Hyderabad",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 4,
+   "toolCalls": 5,
+   "latencyMs": 30800,
+   "turnLatencies": [
+    16914,
+    6168,
+    4432,
+    3286
+   ],
+   "inputTokens": 34177,
+   "outputTokens": 1047,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "We don't have any desserts under ₹150 available in Hyderabad right now. Would you like to check out some options slightly above ₹150, or perhaps try a different category?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "query": "dessert"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Hyderabad"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {},
+       "ok": false,
+       "errorCode": "SEARCH_LIMIT",
+       "turn": 0
+      }
+     ],
+     "ms": 16914,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 16906,
+      "toolCalls": 5,
+      "inputTokens": 21376,
+      "outputTokens": 636,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Since we didn't find any desserts under ₹150 in our last search, there weren't any options to pick from! Would you like to raise your price limit so we can check out some delicious desserts above ₹150?",
+     "calls": [],
+     "ms": 6168,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6162,
+      "toolCalls": 0,
+      "inputTokens": 4112,
+      "outputTokens": 114,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your price limit is still ₹150. Could you please type your new budget limit (for example, \"up to 300\") so I can search for desserts for you?",
+     "calls": [],
+     "ms": 4432,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4427,
+      "toolCalls": 0,
+      "inputTokens": 4229,
+      "outputTokens": 228,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I still need your new price limit! Please type the exact amount you'd like to set as your limit, such as \"up to 300\".",
+     "calls": [],
+     "ms": 3286,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3279,
+      "toolCalls": 0,
+      "inputTokens": 4460,
+      "outputTokens": 69,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}
