@@ -12,13 +12,13 @@ flowchart LR
     WEB[Genie web UI<br/>chat · tool trace · cart panel]
   end
 
-  subgraph NextApp[Next.js app on Vercel]
-    CHAT[/api/chat<br/>Genie agent loop<br/>AI SDK streamText/]
-    GATE[Agent gates<br/>yes-gate · high-value · cancel · stated price limit · search cap]
-    MCP[/mcp<br/>Streamable HTTP · bearer auth/]
-    REST[/api/* REST<br/>auth · eval/token · cart · orders · SSE/]
-    SVC[Services<br/>search · menu · cart · checkout · orders]
-    DOM[Domain (pure)<br/>diet · allergens · eta · lifecycle · sanitize]
+  subgraph NextApp["Next.js app on Vercel"]
+    CHAT["/api/chat<br/>Genie agent loop<br/>AI SDK streamText"]
+    GATE["Agent gates<br/>yes-gate · high-value · cancel · stated price limit · search cap"]
+    MCP["/mcp<br/>Streamable HTTP · bearer auth"]
+    REST["/api/* REST<br/>auth · eval/token · cart · orders · SSE"]
+    SVC["Services<br/>search · menu · cart · checkout · orders"]
+    DOM["Domain (pure)<br/>diet · allergens · eta · lifecycle · sanitize"]
   end
 
   DB[(Neon Postgres)]
