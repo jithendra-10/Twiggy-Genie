@@ -30,5 +30,6 @@ export function cartMatchesFirstOffer(offer: string, seen: SeenDish[], cart: See
   if (!base) return restaurant ? true : null;
   const variant = text.slice(position(text, base) + base.length).match(/^\s*\((Regular|Large|Combo|Special)\)/i)?.[1];
   const offered = (variant ? `${base} (${variant})` : base).toLowerCase();
-  return cart.some((c) => (variant ? c.dish : baseName(c.dish)).toLowerCase() === offered);
+  // Every dish must match: "A or B" offered and both added is a wrong pick too.
+  return cart.every((c) => (variant ? c.dish : baseName(c.dish)).toLowerCase() === offered);
 }

@@ -26,6 +26,13 @@ describe("cartMatchesFirstOffer", () => {
     expect(cartMatchesFirstOffer(offer, snacks, [snacks[1]])).toBe(true);
   });
 
+  it("fails both dishes added when one was offered (Run 7, #9)", () => {
+    const seen = at("Tadka Express 33", "Paneer Butter Masala", "Jeera Rice");
+    const offer = "1. **Tadka Express 33**: Paneer Butter Masala for ₹184 or Jeera Rice for ₹231.";
+    expect(cartMatchesFirstOffer(offer, seen, seen)).toBe(false);
+    expect(cartMatchesFirstOffer(offer, seen, [seen[0]])).toBe(true);
+  });
+
   it("does not confuse similar names", () => {
     const seen = [...at("Chaat Hub 1", "Masala Dosa"), ...at("Chaat Hub 12", "Mysore Masala Dosa")];
     const offer = "1. Chaat Hub 12: Mysore Masala Dosa\n2. Chaat Hub 1: Masala Dosa";
