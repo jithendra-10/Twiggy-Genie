@@ -50,7 +50,33 @@ describe("statedPriceLimit", () => {
 
   it("is not moved by a bare yes or by what the assistant says", () => {
     expect(limitAfter("a dessert under 150", "the first option please", "yes", "ok go ahead")).toBe(150);
-    expect(statedPriceLimit([user("dessert under 150"), says("Shall I raise the limit to under 500?"), user("yes")])).toBe(150);
+    expect(statedPriceLimit([user("dessert under 150"), says("Shall I raise the limit to ₹500?"), user("the first option please")])).toBe(150);
+  });
+
+  const answer = (question: string, reply = "yes") => statedPriceLimit([user("a dessert under 150"), says(question), user(reply)]);
+
+  it.each([
+    "Shall I raise your limit to ₹300?",
+    "I need a specific amount for your budget. Would you like me to search for desserts with a budget of ₹300 instead?",
+    "Nothing under ₹150. Would you like to set your new budget to ₹300 so I can find some options for you?",
+    "₹150 mein kuch nahi mila. Kya main ₹300 tak dekhun?",
+  ])("a yes accepts the one limit Genie asked about: %j", (question) => expect(answer(question)).toBe(300));
+
+  it.each([
+    "The Veg Manchurian is ₹228, slightly above your budget of ₹150. Shall I add it?",
+    "Would you like this ₹228 Manchurian, which is over your limit of ₹150?",
+    "Shall I raise your limit to ₹300 or look for snacks?",
+    "Shall I raise your limit to ₹300, maybe up to ₹500?",
+    "Shall I look under ₹300 each?",
+    "Shall I raise your limit to ₹300? Would you like something else?",
+    "Would you like to increase your budget?",
+    "I could go up to ₹300.",
+  ])("a yes does not raise it after %j", (question) => expect(answer(question)).toBe(150));
+
+  it("only a clear yes, given right after the question, accepts it", () => {
+    const question = "Shall I raise your limit to ₹300?";
+    for (const reply of ["no", "yes but not above 200", "what is there?"]) expect(answer(question, reply)).not.toBe(300);
+    expect(statedPriceLimit([user("dessert under 150"), says(question), user("hmm"), says("Anything else?"), user("yes")])).toBe(150);
   });
 
   it("changes when the user names a new amount", () => {
@@ -80,7 +106,7 @@ describe("tools under a stated limit", () => {
   it("search never asks for dishes above it, whatever the model passes", async () => {
     const { run } = setup([user("dessert under 150")], 0);
     expect(await run("search_restaurants")).toMatchObject({ args: { max_price: 150 }, structuredContent: { notes: [expect.stringContaining("₹150")] } });
-    expect(await run("search_restaurants", { max_price: 500 })).toMatchObject({ args: { max_price: 150 } });
+    expect(await run("search_restaurants", { max_price: 500 })).toMatchObject({ args: { max_price: 150 }, structuredContent: { notes: [expect.stringContaining("has not been raised")] } });
     expect(await run("search_restaurants", { max_price: 100 })).toMatchObject({ args: { max_price: 100 } });
   });
 

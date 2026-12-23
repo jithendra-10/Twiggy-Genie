@@ -58,7 +58,8 @@ export function gateTools(raw: ToolSet, messages: ChatMessage[], stats: TurnStat
         const result = (await search.execute!({ ...asked, max_price: Math.min(asked.max_price ?? limit, limit) }, options)) as { structuredContent?: { notes?: string[] } };
         // Say so, or the model reads "no results" as "no restaurants here at all".
         const data = result.structuredContent;
-        const note = `Only dishes up to ₹${limit} were searched: the limit the user set in this chat. There may be others above it.`;
+        const ignored = (asked.max_price ?? 0) > limit ? ` Your max_price ₹${asked.max_price} was not used and the limit has not been raised: do not say it was.` : "";
+        const note = `Only dishes up to ₹${limit} were searched: the limit the user set in this chat. There may be others above it.${ignored}`;
         return data ? { ...result, structuredContent: { ...data, notes: [...(data.notes ?? []), note] } } : result;
       },
     },
