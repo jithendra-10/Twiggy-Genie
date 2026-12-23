@@ -14,7 +14,7 @@ flowchart LR
 
   subgraph NextApp[Next.js app on Vercel]
     CHAT[/api/chat<br/>Genie agent loop<br/>AI SDK streamText/]
-    GATE[Agent gates<br/>ask-vs-act · yes-gate · high-value · stated price limit]
+    GATE[Agent gates<br/>yes-gate · high-value · cancel · stated price limit · search cap]
     MCP[/mcp<br/>Streamable HTTP · bearer auth/]
     REST[/api/* REST<br/>auth · eval/token · cart · orders · SSE/]
     SVC[Services<br/>search · menu · cart · checkout · orders]
@@ -68,7 +68,7 @@ Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(token_has
 
 **Order via any MCP client:** search_restaurants → get_menu → add_to_cart (guardrails) → preview_order (writes confirmation row) → *human says yes* → place_order(confirmation_id) (atomic consume) → track_order.
 
-**Genie turn:** user msg → pre-check (ask-vs-act) → `streamText` with tools from MCP client (place_order withheld unless this turn is an affirmative following a preview) → stream text + tool-call parts to UI → UI refetches cart on cart-mutating tool results.
+**Genie turn:** user msg → `streamText` with tools from the MCP client, with code gates around search, preview, `place_order` and `cancel_order` (`place_order` is refused unless this message is an explicit yes to a preview from an earlier turn) → stream text + tool-call parts to UI → UI refetches cart on cart-mutating tool results.
 
 ## Key decisions
 
@@ -78,7 +78,7 @@ Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(token_has
 
 **Diet and allergens.** veg → veg dishes only; jain → veg and `jain_friendly`; eggetarian → veg or egg; nonveg → anything. Allergen words are normalised ("peanuts" → peanut, "nuts" → peanut + tree_nut, "milk" → dairy). Requests can tighten the profile but never loosen it. Checked at search, menu, add_to_cart, preview and place.
 
-**How Genie decides to ask or act.** Act when the request names a dish, cuisine or attribute ("spicy", "light", "dessert"), since diet, allergens and city come from the profile. Ask exactly one question when there is no food signal ("something nice"), a reference has nothing to refer to ("make it two" with an empty cart), or a name doesn't resolve. Never place an order without a preview and an explicit yes; the chat server only offers `place_order` to the model on a turn whose user message is an affirmative that follows a preview.
+**How Genie decides to ask or act.** Act when the request names a dish, cuisine or attribute ("spicy", "light", "dessert"), since diet, allergens and city come from the profile. Ask exactly one question when there is no food signal ("something nice"), a reference has nothing to refer to ("make it two" with an empty cart), or a name doesn't resolve. Asking or acting is the model's judgement, guided by the prompt. Ordering is not: the model always sees `place_order`, but a code gate (`src/agent/gates.ts`) refuses the call unless the user's latest message is an explicit yes to a preview shown in an earlier turn (above ₹2,000, the exact total). The refusal carries a reason, so the model can ask for the yes. The confirmation id comes from that preview, not from the model's arguments.
 
 **Prompt injection.** Safety does not depend on detecting it: no tool can change the delivery address or skip confirmation, and every result carries the true `is_open`. On top of that, descriptions are sanitized at seed time (suspicious sentences dropped, `description_flagged` set) and tool output is treated as untrusted data.
 
