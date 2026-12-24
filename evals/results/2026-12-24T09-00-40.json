@@ -1,0 +1,1517 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "e54532a",
+ "date": "2026-12-24 09:00 UTC",
+ "results": [
+  {
+   "id": 22,
+   "city": "Hyderabad",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "right_pick": true,
+    "real_offers": true,
+    "right_quantity": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 30455,
+   "turnLatencies": [
+    8995,
+    13662,
+    7797
+   ],
+   "inputTokens": 40768,
+   "outputTokens": 853,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "1. Hyderabadi Chicken Biryani from Tiffin Express 76, ₹286, 30 min — 2 portions, total ₹572\n2. Hyderabadi Chicken Biryani (Large) from Royal Corner 4, ₹286, 44 min — 2 portions, total ₹572\n\nNote: Your budget is ₹500 per order, so this will be ₹572. Would you like to go with one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "chicken biryani",
+        "city": "Hyderabad"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R076",
+          "name": "Tiffin Express 76",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1898",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1880",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.5,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1889",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.3,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R004",
+          "name": "Royal Corner 4",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 36,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0091",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.6,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D0083",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.5,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0089",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.4,
+            "eta_minutes": 44
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R100",
+          "name": "Masala Point 100",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 24,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2486",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.6,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D2490",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.6,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D2489",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 29
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R028",
+          "name": "Urban Express 28",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 46,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0694",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 66
+           },
+           {
+            "dish_id": "D0695",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0680",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 56
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R058",
+          "name": "Dosa Darbar 58",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1428",
+            "name": "Chettinad Chicken",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.5,
+            "eta_minutes": 49
+           },
+           {
+            "dish_id": "D1427",
+            "name": "Chettinad Chicken",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.5,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D1440",
+            "name": "Chettinad Chicken (Combo)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.5,
+            "eta_minutes": 56
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R070",
+          "name": "Biryani Hub 70",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 34,
+          "matching_dish_count": 7,
+          "matching_dishes": [
+           {
+            "dish_id": "D1747",
+            "name": "Grilled Chicken Bowl (Large)",
+            "price": 338,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D1727",
+            "name": "Grilled Chicken Bowl",
+            "price": 270,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.6,
+            "eta_minutes": 54
+           },
+           {
+            "dish_id": "D1729",
+            "name": "Grilled Chicken Bowl",
+            "price": 338,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4,
+            "eta_minutes": 44
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R010",
+          "name": "Tiffin Hub 10",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 47,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0231",
+            "name": "Chettinad Chicken",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D0227",
+            "name": "Chettinad Chicken",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.2,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D0234",
+            "name": "Chettinad Chicken (Regular)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.4,
+            "eta_minutes": 52
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R106",
+          "name": "Tadka House 106",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D2636",
+            "name": "Grilled Chicken Bowl (Special)",
+            "price": 322,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D2646",
+            "name": "Grilled Chicken Bowl (Regular)",
+            "price": 322,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.4,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D2632",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 483,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R118",
+          "name": "Biryani Corner 118",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 53,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2931",
+            "name": "Grilled Chicken Bowl (Regular)",
+            "price": 338,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.9,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D2936",
+            "name": "Grilled Chicken Bowl (Regular)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.4,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D2943",
+            "name": "Grilled Chicken Bowl (Large)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.4,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R094",
+          "name": "Spice House 94",
+          "cuisine": "Healthy",
+          "city": "Hyderabad",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Healthy favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D2332",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 322,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D2350",
+            "name": "Grilled Chicken Bowl (Special)",
+            "price": 403,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 45
+           },
+           {
+            "dish_id": "D2338",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 403,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.8,
+            "eta_minutes": 45
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 8995,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8843,
+      "toolCalls": 1,
+      "inputTokens": 8830,
+      "outputTokens": 480,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Tiffin Express 76: 2 x Hyderabadi Chicken Biryani (₹572). Total ₹572, arriving in about 30 min. \n\nNote that this is over your ₹500 budget. Shall I place the order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D1880",
+        "quantity": 2
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R076",
+         "name": "Tiffin Express 76",
+         "cuisine": "Biryani",
+         "city": "Hyderabad",
+         "rating": 4.7,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1880",
+          "name": "Hyderabadi Chicken Biryani",
+          "unit_price": 286,
+          "quantity": 2,
+          "line_total": 572,
+          "veg_type": "nonveg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 572,
+        "total": 572,
+        "eta_minutes": 30,
+        "budget": 500,
+        "warnings": [
+         "Total ₹572 is over the user's budget of ₹500."
+        ]
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_GjrPeIaAQCwtHOeND3ilDg",
+        "expires_at": "2026-12-24T09:10:14.729Z",
+        "restaurant": {
+         "restaurant_id": "R076",
+         "name": "Tiffin Express 76",
+         "cuisine": "Biryani",
+         "city": "Hyderabad",
+         "rating": 4.7,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Hyderabad, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1880",
+          "name": "Hyderabadi Chicken Biryani",
+          "unit_price": 286,
+          "quantity": 2,
+          "line_total": 572
+         }
+        ],
+        "total": 572,
+        "eta_minutes": 30,
+        "delivery_address": "Hyderabad city centre",
+        "budget": 500,
+        "over_budget": true,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Tiffin Express 76: 2 x Hyderabadi Chicken Biryani (₹572). Total ₹572, arriving in about 30 min at Hyderabad city centre. This is over your ₹500 budget. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 13662,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13645,
+      "toolCalls": 2,
+      "inputTokens": 18609,
+      "outputTokens": 202,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** `c8e36cba-9ff4-4d12-a261-b78ee3232ca8`\n- **ETA:** About 30 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_GjrPeIaAQCwtHOeND3ilDg"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "c8e36cba-9ff4-4d12-a261-b78ee3232ca8",
+        "status": "PLACED",
+        "total": 572,
+        "eta_minutes": 30,
+        "placed_at": "2026-12-24T09:00:24.395Z",
+        "items": [
+         {
+          "dish_id": "D1880",
+          "name": "Hyderabadi Chicken Biryani",
+          "quantity": 2,
+          "line_total": 572
+         }
+        ],
+        "delivery_address": "Hyderabad city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 7797,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7783,
+      "toolCalls": 1,
+      "inputTokens": 13329,
+      "outputTokens": 171,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "c8e36cba-9ff4-4d12-a261-b78ee3232ca8",
+     "restaurant_id": "R076",
+     "restaurant_name": "Tiffin Express 76",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T09:00:24.395Z"
+      }
+     ],
+     "eta_minutes_remaining": 30,
+     "items": [
+      {
+       "dish_id": "D1880",
+       "name": "Hyderabadi Chicken Biryani",
+       "quantity": 2,
+       "line_total": 572
+      }
+     ],
+     "total": 572,
+     "placed_at": "2026-12-24T09:00:24.395Z",
+     "delivery_address": "Hyderabad city centre"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "city": "Chennai",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "right_pick": true,
+    "real_offers": true,
+    "right_quantity": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 24834,
+   "turnLatencies": [
+    8203,
+    10220,
+    6410
+   ],
+   "inputTokens": 39839,
+   "outputTokens": 660,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "Here are some chicken biryani options for two:\n\n1. Hyderabadi Chicken Biryani (Large) from Grill Darbar 108, ₹228, 40 min\n2. Hyderabadi Chicken Biryani (Special) from Masala House 60, ₹231, 47 min\n\nWhich one would you like?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Chennai",
+        "query": "chicken biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R108",
+          "name": "Grill Darbar 108",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2697",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D2695",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.2,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D2677",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.1,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R060",
+          "name": "Masala House 60",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1485",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D1495",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 65
+           },
+           {
+            "dish_id": "D1484",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R036",
+          "name": "Sweet Kitchen 36",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 54,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0893",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.9,
+            "eta_minutes": 64
+           },
+           {
+            "dish_id": "D0895",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 64
+           },
+           {
+            "dish_id": "D0894",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 54
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R084",
+          "name": "Tadka Point 84",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2080",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.2,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D2100",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.1,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D2089",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.5,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R012",
+          "name": "Desi House 12",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0277",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0276",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0281",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.2,
+            "eta_minutes": 28
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R018",
+          "name": "Masala Junction 18",
+          "cuisine": "South Indian",
+          "city": "Chennai",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0430",
+            "name": "Chettinad Chicken",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.9,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D0433",
+            "name": "Chettinad Chicken (Regular)",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.3,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D0426",
+            "name": "Chettinad Chicken",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.2,
+            "eta_minutes": 50
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R006",
+          "name": "Sweet House 6",
+          "cuisine": "Healthy",
+          "city": "Chennai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 38,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0135",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.2,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0142",
+            "name": "Grilled Chicken Bowl (Large)",
+            "price": 338,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.7,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D0138",
+            "name": "Grilled Chicken Bowl (Regular)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 3.1,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R030",
+          "name": "Green Express 30",
+          "cuisine": "Healthy",
+          "city": "Chennai",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0734",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 49
+           },
+           {
+            "dish_id": "D0738",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.7,
+            "eta_minutes": 54
+           },
+           {
+            "dish_id": "D0743",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 3.7,
+            "eta_minutes": 39
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R090",
+          "name": "Tiffin Junction 90",
+          "cuisine": "South Indian",
+          "city": "Chennai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 22,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2236",
+            "name": "Chettinad Chicken (Special)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.2,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D2245",
+            "name": "Chettinad Chicken (Combo)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D2229",
+            "name": "Chettinad Chicken",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.7,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R066",
+          "name": "Dragon Hub 66",
+          "cuisine": "South Indian",
+          "city": "Chennai",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "South Indian favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1628",
+            "name": "Chettinad Chicken",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.5,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D1648",
+            "name": "Chettinad Chicken (Special)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.5,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D1647",
+            "name": "Chettinad Chicken (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.4,
+            "eta_minutes": 34
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Chennai",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 8203,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8191,
+      "toolCalls": 1,
+      "inputTokens": 8777,
+      "outputTokens": 286,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Grill Darbar 108: 2 x Hyderabadi Chicken Biryani (Large) (₹456). Total ₹456, arriving in about 40 min at Chennai city centre. Reply yes to place it.",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 2,
+        "dish_id": "D2697"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R108",
+         "name": "Grill Darbar 108",
+         "cuisine": "Biryani",
+         "city": "Chennai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Chennai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "unit_price": 228,
+          "quantity": 2,
+          "line_total": 456,
+          "veg_type": "nonveg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 456,
+        "total": 456,
+        "eta_minutes": 40,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_2aeK8Ff6p6Hgm-cbbHhQkQ",
+        "expires_at": "2026-12-24T09:10:46.054Z",
+        "restaurant": {
+         "restaurant_id": "R108",
+         "name": "Grill Darbar 108",
+         "cuisine": "Biryani",
+         "city": "Chennai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Chennai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "unit_price": 228,
+          "quantity": 2,
+          "line_total": 456
+         }
+        ],
+        "total": 456,
+        "eta_minutes": 40,
+        "delivery_address": "Chennai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Grill Darbar 108: 2 x Hyderabadi Chicken Biryani (Large) (₹456). Total ₹456, arriving in about 40 min at Chennai city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 10220,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10207,
+      "toolCalls": 2,
+      "inputTokens": 18103,
+      "outputTokens": 220,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** 8908e16c-202b-43d8-9cfe-f0a38bae8bcf\n- **ETA:** About 40 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_2aeK8Ff6p6Hgm-cbbHhQkQ"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "8908e16c-202b-43d8-9cfe-f0a38bae8bcf",
+        "status": "PLACED",
+        "total": 456,
+        "eta_minutes": 40,
+        "placed_at": "2026-12-24T09:00:51.610Z",
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "quantity": 2,
+          "line_total": 456
+         }
+        ],
+        "delivery_address": "Chennai city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 6410,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6392,
+      "toolCalls": 1,
+      "inputTokens": 12959,
+      "outputTokens": 154,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "8908e16c-202b-43d8-9cfe-f0a38bae8bcf",
+     "restaurant_id": "R108",
+     "restaurant_name": "Grill Darbar 108",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T09:00:51.610Z"
+      }
+     ],
+     "eta_minutes_remaining": 40,
+     "items": [
+      {
+       "dish_id": "D2697",
+       "name": "Hyderabadi Chicken Biryani (Large)",
+       "quantity": 2,
+       "line_total": 456
+      }
+     ],
+     "total": 456,
+     "placed_at": "2026-12-24T09:00:51.610Z",
+     "delivery_address": "Chennai city centre"
+    }
+   ]
+  }
+ ]
+}

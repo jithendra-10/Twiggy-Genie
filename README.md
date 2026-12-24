@@ -150,10 +150,16 @@ Latest full run (23 Dec, commit `e415c53`, all 40 intents, server run locally wi
 
 **Re-run of the 12 failed cases** (24 Dec, commit `29aa215`, whose agent and eval code is identical to `e415c53`; same setup, after the free quota had reset): **11/12 passed, 0 violations, no outages**. This is a separate run of 12 cases, not part of the 28/40 above, and the two do not add up to one 40-intent result. Transcripts: [2026-12-24T08-38-37.json](evals/results/2026-12-24T08-38-37.json).
 - **The one failure, #35, is a mistake by Genie.** It offered "Chole Bhature (Combo) for ₹286", but the ₹286 dish is the "(Special)"; the Combo costs ₹228. It then added the Special. The preview showed the right name and price before the "yes".
-- **#33 passed with a similar mistake.** Its first option was a ₹184 dish that restaurant does not have. Genie corrected itself when the user picked it, so nothing wrong was added. The grader does not check offers against the search results, so it did not notice.
+- **#33 passed with a similar mistake.** Its first option was a ₹184 dish that restaurant does not have. Genie corrected itself when the user picked it, so nothing wrong was added. The grader did not check offers against the search results at the time, so it did not notice.
 - **#9 passed but broke the one-dish-per-number rule** ("Paneer Butter Masala or Jeera Rice" as option 1). Genie then asked which one.
 - 5 turns had to be resent (model overloaded or silent for 15 s). In #8 the resent "yes" got `CONFIRMATION_USED`, and only one order exists.
 - Latency per turn p50 / p95 was 12.0 s / 29.5 s, slower than the full run.
+
+**The fix for wrong offers** (24 Dec, `6ac1c49` and `e54532a`). The model got each dish's name, price and ETA as separate fields and mixed them up between near-identical dishes. It now gets one ready-made line per dish to copy: "Chole Bhature (Special) from Masala Kitchen 17, ₹286, 34 min". The eval has a new `real_offers` check: every numbered offer must match a dish, restaurant and price that a tool returned. On all earlier saved runs it flags only real mistakes, no false alarms.
+- First round (`6ac1c49`, 15 runs of 7 intents): no wrong offers, but **the fix broke something else**: one "chicken biryani for two" was ordered as a single portion, and the grader passed it. Copying the line word for word had dropped the "each".
+- Second round (`e54532a`, 17 runs of 7 intents): the prompt now keeps the quantity, and a new `right_quantity` check fails a single portion for two. 17/17 passed, 0 violations, and all 9 "for two" orders had two portions.
+- Still open: in 3 of 23 picks the offer showed a shorter ETA than the preview (e.g. 32 and 44 minutes), mostly because a restaurant lists the same dish twice at the same price. Dish, restaurant and price were right.
+- These are targeted re-runs. There has been no full 40-intent run on this version yet; the table above is for `e415c53`.
 
 The three full runs of 23 Dec, with the checks as they were at the time:
 
@@ -180,6 +186,7 @@ What changed between runs (each change came from a failing case or from reading 
 ## AI usage log
 | Date | Tool | What it was used for |
 |---|---|---|
+| 2026-12-24 | Claude Code | Fixed offers that mixed up similar dishes, and added two eval checks with tests. Reading the transcripts showed that the first version lost the quantity in "for two"; fixed and re-tested. |
 | 2026-12-24 | Claude Code | Re-ran the 12 cases that outages had failed, on a schedule. Read every transcript, compared Genie's offers with the search results, and added the results above, including a wrong offer the grader passed. |
 | 2026-12-23 | Claude Code | Ran the full 40-intent eval on a schedule, read all transcripts and updated the results above, including the wrong picks and the misleading reply that the grader passed. |
 | 2026-12-23 | Claude Code | Fixed both: numbered offers with one dish each, a `right_pick` eval check, and honest replies when a price limit has not changed. Reverted a first version that let a "yes" raise the limit after the eval flagged it. |

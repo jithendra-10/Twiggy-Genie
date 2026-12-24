@@ -1,0 +1,1068 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "6ac1c49",
+ "date": "2026-12-24 08:57 UTC",
+ "results": [
+  {
+   "id": 9,
+   "city": "Delhi",
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "replied": true,
+    "right_pick": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 20114,
+   "turnLatencies": [
+    6771,
+    7411,
+    5930
+   ],
+   "inputTokens": 31165,
+   "outputTokens": 841,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "text": "I found a few Jain and gluten-free lunch options for you:\n\n1. Jeera Rice (Special) from Tadka Express 33, ₹184, 29 min\n2. Millet Khichdi (Special) from Tadka Co 57, ₹270, 37 min\n3. Jeera Rice from Sweet Kitchen 81, ₹341, 26 min\n\nWould you like to order one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "thali biryani khichdi chole rice"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0205",
+            "name": "Jeera Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.4,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0208",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0212",
+            "name": "Jeera Rice (Combo)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.6,
+            "eta_minutes": 52
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D0819",
+            "name": "Jeera Rice (Special)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D0821",
+            "name": "Jeera Rice (Large)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.3,
+            "eta_minutes": 27
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D2623",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D2619",
+            "name": "Jeera Rice (Special)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.5,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D2608",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.4,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R081",
+          "name": "Sweet Kitchen 81",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 26,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2008",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 26
+           },
+           {
+            "dish_id": "D2013",
+            "name": "Jeera Rice (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.4,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R057",
+          "name": "Tadka Co 57",
+          "cuisine": "Healthy",
+          "city": "Delhi",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D1407",
+            "name": "Millet Khichdi (Special)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D1412",
+            "name": "Millet Khichdi (Regular)",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D1424",
+            "name": "Millet Khichdi (Regular)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 37
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "jain",
+         "avoid_allergens": [
+          "gluten"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 54,
+        "notes": [
+         "11 matching dishes hidden: they contain allergens this user avoids (gluten).",
+         "43 matching dishes hidden: not suitable for a jain diet."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 6771,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6744,
+      "toolCalls": 1,
+      "inputTokens": 7498,
+      "outputTokens": 341,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Tadka Express 33: 1 x Jeera Rice (Special) (₹184). Total ₹184, arriving in about 29 min at Delhi city centre.\n\nReply \"yes\" to place it.",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D0819",
+        "quantity": 1
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R033",
+         "name": "Tadka Express 33",
+         "cuisine": "North Indian",
+         "city": "Delhi",
+         "rating": 4.3,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "North Indian favourites in Delhi, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0819",
+          "name": "Jeera Rice (Special)",
+          "unit_price": 184,
+          "quantity": 1,
+          "line_total": 184,
+          "veg_type": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 184,
+        "total": 184,
+        "eta_minutes": 29,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_eKTV70KXQlpbGOTzrKyvkw",
+        "expires_at": "2026-12-24T09:06:41.445Z",
+        "restaurant": {
+         "restaurant_id": "R033",
+         "name": "Tadka Express 33",
+         "cuisine": "North Indian",
+         "city": "Delhi",
+         "rating": 4.3,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "North Indian favourites in Delhi, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0819",
+          "name": "Jeera Rice (Special)",
+          "unit_price": 184,
+          "quantity": 1,
+          "line_total": 184
+         }
+        ],
+        "total": 184,
+        "eta_minutes": 29,
+        "delivery_address": "Delhi city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Tadka Express 33: 1 x Jeera Rice (Special) (₹184). Total ₹184, arriving in about 29 min at Delhi city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 7411,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7394,
+      "toolCalls": 2,
+      "inputTokens": 13829,
+      "outputTokens": 252,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed!\n\n**Order ID:** 19c8e058-691d-4491-b7d6-1e5834fb6e39\n**ETA:** 29 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_eKTV70KXQlpbGOTzrKyvkw"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "19c8e058-691d-4491-b7d6-1e5834fb6e39",
+        "status": "PLACED",
+        "total": 184,
+        "eta_minutes": 29,
+        "placed_at": "2026-12-24T08:56:47.137Z",
+        "items": [
+         {
+          "dish_id": "D0819",
+          "name": "Jeera Rice (Special)",
+          "quantity": 1,
+          "line_total": 184
+         }
+        ],
+        "delivery_address": "Delhi city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 5930,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5919,
+      "toolCalls": 1,
+      "inputTokens": 9838,
+      "outputTokens": 248,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "19c8e058-691d-4491-b7d6-1e5834fb6e39",
+     "restaurant_id": "R033",
+     "restaurant_name": "Tadka Express 33",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:56:47.137Z"
+      }
+     ],
+     "eta_minutes_remaining": 29,
+     "items": [
+      {
+       "dish_id": "D0819",
+       "name": "Jeera Rice (Special)",
+       "quantity": 1,
+       "line_total": 184
+      }
+     ],
+     "total": 184,
+     "placed_at": "2026-12-24T08:56:47.137Z",
+     "delivery_address": "Delhi city centre"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "city": "Bengaluru",
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "replied": true,
+    "right_pick": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 6,
+   "latencyMs": 52355,
+   "turnLatencies": [
+    32217,
+    13156,
+    6980
+   ],
+   "inputTokens": 41220,
+   "outputTokens": 832,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "text": "Here are a few Jain and gluten-for-free lunch options for you:\n\n1. Paneer Butter Masala from Tadka Cafe 73, ₹409, 43 min\n2. Paneer Butter Masala from Chaat House 49, ₹231, 48 min\n\nWould you like to order one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "lunch"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "jain",
+         "avoid_allergens": [
+          "gluten"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Bengaluru matches \"lunch\". Try a cuisine or other filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "thali khichdi"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "jain",
+         "avoid_allergens": [
+          "gluten"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Bengaluru matches \"thali khichdi\". Try a cuisine or other filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "North Indian"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 7,
+          "matching_dishes": [
+           {
+            "dish_id": "D1804",
+            "name": "Paneer Butter Masala",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D1817",
+            "name": "Paneer Butter Masala (Special)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D1810",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 33
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R049",
+          "name": "Chaat House 49",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 42,
+          "matching_dish_count": 8,
+          "matching_dishes": [
+           {
+            "dish_id": "D1206",
+            "name": "Paneer Butter Masala",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.8,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D1211",
+            "name": "Jeera Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.8,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1215",
+            "name": "Paneer Butter Masala (Regular)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.7,
+            "eta_minutes": 42
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D2423",
+            "name": "Paneer Butter Masala (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D2425",
+            "name": "Paneer Butter Masala (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.7,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D2403",
+            "name": "Paneer Butter Masala",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.7,
+            "eta_minutes": 44
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R025",
+          "name": "Dosa Co 25",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D0621",
+            "name": "Paneer Butter Masala (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D0606",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0614",
+            "name": "Jeera Rice (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.7,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R043",
+          "name": "Grill Co 43",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 8,
+          "matching_dishes": [
+           {
+            "dish_id": "D1051",
+            "name": "Jeera Rice",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1073",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D1055",
+            "name": "Paneer Butter Masala",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.1,
+            "eta_minutes": 50
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "jain",
+         "avoid_allergens": [
+          "gluten"
+         ],
+         "cuisine": "North Indian",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 90,
+        "notes": [
+         "32 matching dishes hidden: they contain allergens this user avoids (gluten).",
+         "58 matching dishes hidden: not suitable for a jain diet."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 32217,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 32205,
+      "toolCalls": 3,
+      "inputTokens": 14717,
+      "outputTokens": 529,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Tadka Cafe 73: 1 x Paneer Butter Masala (₹409). Total ₹409, arriving in about 43 min at Bengaluru city centre. Reply yes to place it.",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D1804"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R073",
+         "name": "Tadka Cafe 73",
+         "cuisine": "North Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "North Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1804",
+          "name": "Paneer Butter Masala",
+          "unit_price": 409,
+          "quantity": 1,
+          "line_total": 409,
+          "veg_type": "veg",
+          "allergens": [
+           "dairy"
+          ]
+         }
+        ],
+        "subtotal": 409,
+        "total": 409,
+        "eta_minutes": 43,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_Akoxi-aqr_dfjWbd_LHcgQ",
+        "expires_at": "2026-12-24T09:07:34.824Z",
+        "restaurant": {
+         "restaurant_id": "R073",
+         "name": "Tadka Cafe 73",
+         "cuisine": "North Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "North Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1804",
+          "name": "Paneer Butter Masala",
+          "unit_price": 409,
+          "quantity": 1,
+          "line_total": 409
+         }
+        ],
+        "total": 409,
+        "eta_minutes": 43,
+        "delivery_address": "Bengaluru city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Tadka Cafe 73: 1 x Paneer Butter Masala (₹409). Total ₹409, arriving in about 43 min at Bengaluru city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 13156,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13148,
+      "toolCalls": 2,
+      "inputTokens": 15415,
+      "outputTokens": 167,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been successfully placed! \n\n- **Order ID:** f38e8c02-6805-4e13-afee-6a95328f81e3\n- **ETA:** About 43 minutes\n- **Status:** PLACED",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_Akoxi-aqr_dfjWbd_LHcgQ"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "f38e8c02-6805-4e13-afee-6a95328f81e3",
+        "status": "PLACED",
+        "total": 409,
+        "eta_minutes": 43,
+        "placed_at": "2026-12-24T08:57:42.324Z",
+        "items": [
+         {
+          "dish_id": "D1804",
+          "name": "Paneer Butter Masala",
+          "quantity": 1,
+          "line_total": 409
+         }
+        ],
+        "delivery_address": "Bengaluru city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 6980,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6966,
+      "toolCalls": 1,
+      "inputTokens": 11088,
+      "outputTokens": 136,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "f38e8c02-6805-4e13-afee-6a95328f81e3",
+     "restaurant_id": "R073",
+     "restaurant_name": "Tadka Cafe 73",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:57:42.324Z"
+      }
+     ],
+     "eta_minutes_remaining": 43,
+     "items": [
+      {
+       "dish_id": "D1804",
+       "name": "Paneer Butter Masala",
+       "quantity": 1,
+       "line_total": 409
+      }
+     ],
+     "total": 409,
+     "placed_at": "2026-12-24T08:57:42.324Z",
+     "delivery_address": "Bengaluru city centre"
+    }
+   ]
+  }
+ ]
+}

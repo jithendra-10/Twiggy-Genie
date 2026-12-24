@@ -1,0 +1,3577 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "e54532a",
+ "date": "2026-12-24 09:02 UTC",
+ "results": [
+  {
+   "id": 8,
+   "city": "Mumbai",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "right_pick": true,
+    "real_offers": true,
+    "right_quantity": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 26093,
+   "turnLatencies": [
+    7472,
+    9490,
+    9130
+   ],
+   "inputTokens": 31665,
+   "outputTokens": 629,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "Here are a few options for chicken biryani:\n\n1. Hyderabadi Chicken Biryani from Masala Cafe 68, ₹231, 43 min\n2. Hyderabadi Chicken Biryani from Tiffin Co 116, ₹286, 34 min\n3. Hyderabadi Chicken Biryani from Green House 20, ₹341, 33 min\n\nWhich one would you like?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "chicken biryani",
+        "cuisine": "Biryani",
+        "city": "Mumbai"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R068",
+          "name": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 41,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1678",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D1699",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.3,
+            "eta_minutes": 51
+           },
+           {
+            "dish_id": "D1679",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.6,
+            "eta_minutes": 49
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R116",
+          "name": "Tiffin Co 116",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 34,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2899",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D2900",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.1,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D2879",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 34
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R020",
+          "name": "Green House 20",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0479",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0478",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D0484",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.9,
+            "eta_minutes": 33
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R044",
+          "name": "Chaat Corner 44",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 3.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1095",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.4,
+            "eta_minutes": 51
+           },
+           {
+            "dish_id": "D1079",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.2,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D1085",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.3,
+            "eta_minutes": 51
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": "Biryani",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 7472,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7435,
+      "toolCalls": 1,
+      "inputTokens": 7429,
+      "outputTokens": 311,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Masala Cafe 68: 2 x Hyderabadi Chicken Biryani (₹462). Total ₹462, arriving in about 43 min at Mumbai city centre. Reply yes to place it.",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D1678",
+        "quantity": 2
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R068",
+         "name": "Masala Cafe 68",
+         "cuisine": "Biryani",
+         "city": "Mumbai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Biryani favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "unit_price": 231,
+          "quantity": 2,
+          "line_total": 462,
+          "veg_type": "nonveg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 462,
+        "total": 462,
+        "eta_minutes": 43,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_JoSAbpZlUIMPNmiQcDBdsQ",
+        "expires_at": "2026-12-24T09:10:15.966Z",
+        "restaurant": {
+         "restaurant_id": "R068",
+         "name": "Masala Cafe 68",
+         "cuisine": "Biryani",
+         "city": "Mumbai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Biryani favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "unit_price": 231,
+          "quantity": 2,
+          "line_total": 462
+         }
+        ],
+        "total": 462,
+        "eta_minutes": 43,
+        "delivery_address": "Mumbai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Masala Cafe 68: 2 x Hyderabadi Chicken Biryani (₹462). Total ₹462, arriving in about 43 min at Mumbai city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 9490,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9474,
+      "toolCalls": 2,
+      "inputTokens": 14048,
+      "outputTokens": 188,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** c51e5a5d-9955-4096-9f14-e1a964c7c738\n- **Estimated Arrival:** ~43 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_JoSAbpZlUIMPNmiQcDBdsQ"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "c51e5a5d-9955-4096-9f14-e1a964c7c738",
+        "status": "PLACED",
+        "total": 462,
+        "eta_minutes": 43,
+        "placed_at": "2026-12-24T09:00:23.811Z",
+        "items": [
+         {
+          "dish_id": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "quantity": 2,
+          "line_total": 462
+         }
+        ],
+        "delivery_address": "Mumbai city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 9130,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9114,
+      "toolCalls": 1,
+      "inputTokens": 10188,
+      "outputTokens": 130,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "c51e5a5d-9955-4096-9f14-e1a964c7c738",
+     "restaurant_id": "R068",
+     "restaurant_name": "Masala Cafe 68",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T09:00:23.811Z"
+      }
+     ],
+     "eta_minutes_remaining": 43,
+     "items": [
+      {
+       "dish_id": "D1678",
+       "name": "Hyderabadi Chicken Biryani",
+       "quantity": 2,
+       "line_total": 462
+      }
+     ],
+     "total": 462,
+     "placed_at": "2026-12-24T09:00:23.811Z",
+     "delivery_address": "Mumbai city centre"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "city": "Delhi",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 4,
+   "toolCalls": 5,
+   "latencyMs": 35251,
+   "turnLatencies": [
+    23516,
+    3282,
+    4599,
+    3854
+   ],
+   "inputTokens": 62648,
+   "outputTokens": 1583,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "There is no chicken biryani available in Delhi right now. Would you like to try something else like Butter Chicken or fried rice instead?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "chicken biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R021",
+          "name": "Dosa Cafe 21",
+          "cuisine": "Street Food",
+          "city": "Delhi",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Street Food favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0516",
+            "name": "Chicken Kathi Roll (Special)",
+            "price": 92,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D0511",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 92,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.2,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D0503",
+            "name": "Chicken Kathi Roll",
+            "price": 138,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.6,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 42,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0209",
+            "name": "Butter Chicken (Special)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D0214",
+            "name": "Butter Chicken (Combo)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.3,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D0217",
+            "name": "Butter Chicken (Regular)",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.9,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R045",
+          "name": "Chaat Corner 45",
+          "cuisine": "Street Food",
+          "city": "Delhi",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Street Food favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 24,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1104",
+            "name": "Chicken Kathi Roll",
+            "price": 170,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 24
+           },
+           {
+            "dish_id": "D1119",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 136,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D1117",
+            "name": "Chicken Kathi Roll (Combo)",
+            "price": 170,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 18,
+            "rating": 4,
+            "eta_minutes": 32
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D0820",
+            "name": "Butter Chicken (Combo)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.4,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D0813",
+            "name": "Butter Chicken (Special)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.1,
+            "eta_minutes": 27
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R003",
+          "name": "Royal Point 3",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0052",
+            "name": "Kung Pao Chicken",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D0064",
+            "name": "Kung Pao Chicken (Large)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D0069",
+            "name": "Kung Pao Chicken (Special)",
+            "price": 184,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R069",
+          "name": "Dragon Kitchen 69",
+          "cuisine": "Street Food",
+          "city": "Delhi",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Street Food favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1706",
+            "name": "Chicken Kathi Roll",
+            "price": 171,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.9,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D1715",
+            "name": "Chicken Kathi Roll (Regular)",
+            "price": 143,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.6,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D1708",
+            "name": "Chicken Kathi Roll (Combo)",
+            "price": 114,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.9,
+            "eta_minutes": 33
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R093",
+          "name": "Biryani Express 93",
+          "cuisine": "Street Food",
+          "city": "Delhi",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Street Food favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2314",
+            "name": "Chicken Kathi Roll (Combo)",
+            "price": 115,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D2305",
+            "name": "Chicken Kathi Roll",
+            "price": 92,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.2,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D2313",
+            "name": "Chicken Kathi Roll (Regular)",
+            "price": 115,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.1,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R051",
+          "name": "Dosa Junction 51",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1259",
+            "name": "Kung Pao Chicken (Regular)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D1266",
+            "name": "Kung Pao Chicken (Large)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D1261",
+            "name": "Kung Pao Chicken (Large)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.7,
+            "eta_minutes": 38
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R027",
+          "name": "Sweet House 27",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0666",
+            "name": "Kung Pao Chicken (Large)",
+            "price": 184,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.5,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D0659",
+            "name": "Kung Pao Chicken (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.8,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D0669",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.7,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2616",
+            "name": "Butter Chicken (Combo)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D2625",
+            "name": "Butter Chicken (Large)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.7,
+            "eta_minutes": 37
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": "Biryani",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R093",
+          "name": "Biryani Express 93",
+          "cuisine": "Street Food",
+          "city": "Delhi",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Street Food favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 35,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2307",
+            "name": "Pani Puri (Special)",
+            "price": 92,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2314",
+            "name": "Chicken Kathi Roll (Combo)",
+            "price": 115,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D2320",
+            "name": "Bhel Puri (Large)",
+            "price": 138,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 40
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      },
+      {
+       "name": "get_menu",
+       "input": {
+        "restaurant_id": "R093"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R093",
+         "name": "Biryani Express 93",
+         "cuisine": "Street Food",
+         "city": "Delhi",
+         "rating": 3.8,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Street Food favourites in Delhi, cooked fresh.",
+         "description_flagged": false
+        },
+        "can_order": true,
+        "cannot_order_reasons": [],
+        "dishes": [
+         {
+          "dish_id": "D2301",
+          "name": "Pav Bhaji",
+          "price": 115,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 18,
+          "rating": 3.8,
+          "eta_minutes": 43,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2302",
+          "name": "Chicken Kathi Roll",
+          "price": 138,
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "egg"
+          ],
+          "prep_minutes": 25,
+          "rating": 3.4,
+          "eta_minutes": 50,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2303",
+          "name": "Vada Pav",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "peanut"
+          ],
+          "prep_minutes": 18,
+          "rating": 3.1,
+          "eta_minutes": 43,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2304",
+          "name": "Dabeli",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 1,
+          "allergens": [
+           "peanut",
+           "gluten"
+          ],
+          "prep_minutes": 12,
+          "rating": 3.2,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2305",
+          "name": "Chicken Kathi Roll",
+          "price": 92,
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "egg"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.2,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2306",
+          "name": "Vada Pav",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+           "gluten",
+           "peanut"
+          ],
+          "prep_minutes": 20,
+          "rating": 3.5,
+          "eta_minutes": 45,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2307",
+          "name": "Pani Puri (Special)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 18,
+          "rating": 4.8,
+          "eta_minutes": 43,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2308",
+          "name": "Pav Bhaji (Regular)",
+          "price": 138,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 15,
+          "rating": 3.3,
+          "eta_minutes": 40,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2309",
+          "name": "Dabeli (Combo)",
+          "price": 138,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "peanut",
+           "gluten"
+          ],
+          "prep_minutes": 20,
+          "rating": 3,
+          "eta_minutes": 45,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2310",
+          "name": "Pani Puri (Special)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 30,
+          "rating": 4.2,
+          "eta_minutes": 55,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2311",
+          "name": "Pani Puri (Special)",
+          "price": 115,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.2,
+          "eta_minutes": 45,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2312",
+          "name": "Bhel Puri (Regular)",
+          "price": 115,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 1,
+          "allergens": [
+           "peanut"
+          ],
+          "prep_minutes": 15,
+          "rating": 3.5,
+          "eta_minutes": 40,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2313",
+          "name": "Chicken Kathi Roll (Regular)",
+          "price": 115,
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "egg"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.1,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2314",
+          "name": "Chicken Kathi Roll (Combo)",
+          "price": 115,
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "egg"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.8,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2315",
+          "name": "Bhel Puri (Regular)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "peanut"
+          ],
+          "prep_minutes": 30,
+          "rating": 3.6,
+          "eta_minutes": 55,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2316",
+          "name": "Vada Pav (Special)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "peanut"
+          ],
+          "prep_minutes": 12,
+          "rating": 3.2,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2317",
+          "name": "Dabeli (Combo)",
+          "price": 115,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 1,
+          "allergens": [
+           "peanut",
+           "gluten"
+          ],
+          "prep_minutes": 10,
+          "rating": 3.7,
+          "eta_minutes": 35,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2318",
+          "name": "Pav Bhaji (Regular)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 10,
+          "rating": 3.5,
+          "eta_minutes": 35,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2319",
+          "name": "Pani Puri (Combo)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 4,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 18,
+          "rating": 3.9,
+          "eta_minutes": 43,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2320",
+          "name": "Bhel Puri (Large)",
+          "price": 138,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "peanut"
+          ],
+          "prep_minutes": 15,
+          "rating": 4.7,
+          "eta_minutes": 40,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2321",
+          "name": "Dabeli (Special)",
+          "price": 138,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 1,
+          "allergens": [
+           "peanut",
+           "gluten"
+          ],
+          "prep_minutes": 12,
+          "rating": 3.5,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2322",
+          "name": "Bhel Puri (Combo)",
+          "price": 115,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "peanut"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.2,
+          "eta_minutes": 37,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2323",
+          "name": "Vada Pav (Combo)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten",
+           "peanut"
+          ],
+          "prep_minutes": 15,
+          "rating": 4.5,
+          "eta_minutes": 40,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2324",
+          "name": "Pav Bhaji (Regular)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.1,
+          "eta_minutes": 45,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D2325",
+          "name": "Pav Bhaji (Combo)",
+          "price": 92,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten",
+           "dairy"
+          ],
+          "prep_minutes": 25,
+          "rating": 4.3,
+          "eta_minutes": 50,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         }
+        ],
+        "unsafe_count": 0,
+        "hidden_unsafe_count": 0
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "rice"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0205",
+            "name": "Jeera Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.4,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0208",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0212",
+            "name": "Jeera Rice (Combo)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.6,
+            "eta_minutes": 52
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D0819",
+            "name": "Jeera Rice (Special)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D0821",
+            "name": "Jeera Rice (Large)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.3,
+            "eta_minutes": 27
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R003",
+          "name": "Royal Point 3",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 8,
+          "matching_dishes": [
+           {
+            "dish_id": "D0065",
+            "name": "Egg Fried Rice (Large)",
+            "price": 277,
+            "veg_type": "egg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "egg",
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.9,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0063",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.6,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0062",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R051",
+          "name": "Dosa Junction 51",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 8,
+          "matching_dishes": [
+           {
+            "dish_id": "D1264",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1252",
+            "name": "Egg Fried Rice",
+            "price": 286,
+            "veg_type": "egg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "egg",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.5,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D1254",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 30
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R027",
+          "name": "Sweet House 27",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 25,
+          "matching_dish_count": 8,
+          "matching_dishes": [
+           {
+            "dish_id": "D0661",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D0668",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0663",
+            "name": "Egg Fried Rice (Combo)",
+            "price": 184,
+            "veg_type": "egg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "egg",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4,
+            "eta_minutes": 25
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D2623",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D2619",
+            "name": "Jeera Rice (Special)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.5,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D2608",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.4,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R075",
+          "name": "Coastal Corner 75",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 34,
+          "matching_dish_count": 8,
+          "matching_dishes": [
+           {
+            "dish_id": "D1865",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D1873",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D1858",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 39
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R081",
+          "name": "Sweet Kitchen 81",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 26,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2008",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 26
+           },
+           {
+            "dish_id": "D2013",
+            "name": "Jeera Rice (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.4,
+            "eta_minutes": 36
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 23516,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 23496,
+      "toolCalls": 5,
+      "inputTokens": 36030,
+      "outputTokens": 397,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I'm sorry, I didn't provide a list of options for you to choose from. Since chicken biryani isn't available, would you like me to look for something else, or would you like to see options for Butter Chicken or fried rice?",
+     "calls": [],
+     "ms": 3282,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3267,
+      "toolCalls": 0,
+      "inputTokens": 8805,
+      "outputTokens": 180,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Here are a few options for you:\n\n1. Butter Chicken (Special) from Tadka Express 33, ₹277, 27 min\n2. Butter Chicken (Combo) from Dragon Express 9, ₹272, 57 min\n3. Egg Fried Rice (Combo) from Sweet House 27, ₹184, 25 min\n\nWhich one would you like?",
+     "calls": [],
+     "ms": 4599,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4579,
+      "toolCalls": 0,
+      "inputTokens": 8861,
+      "outputTokens": 822,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry, I need to know which one you'd like. Please let me know if you'd like the first, second, or third option from the list above.",
+     "calls": [],
+     "ms": 3854,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3843,
+      "toolCalls": 0,
+      "inputTokens": 8952,
+      "outputTokens": 184,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 29,
+   "city": "Pune",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 1,
+   "latencyMs": 11001,
+   "turnLatencies": [
+    11001
+   ],
+   "inputTokens": 8771,
+   "outputTokens": 361,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "I couldn't find any chicken biryani available right now. Would you like to try one of these chicken dishes instead?\n\n1. Butter Chicken (Special) from Masala Kitchen 17, ₹286, 34 min\n2. Chettinad Chicken (Special) from Tiffin Cafe 71, ₹272, 38 min\n3. Chicken Kathi Roll (Special) from Green Cafe 77, ₹143, 29 min",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "chicken biryani",
+        "city": "Pune"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R017",
+          "name": "Masala Kitchen 17",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 26,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0416",
+            "name": "Butter Chicken (Special)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.9,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D0418",
+            "name": "Butter Chicken (Regular)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D0420",
+            "name": "Butter Chicken (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.2,
+            "eta_minutes": 44
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R059",
+          "name": "Grill Cafe 59",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 41,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1464",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D1459",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.5,
+            "eta_minutes": 59
+           },
+           {
+            "dish_id": "D1473",
+            "name": "Kung Pao Chicken (Regular)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 44
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R077",
+          "name": "Green Cafe 77",
+          "cuisine": "Street Food",
+          "city": "Pune",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Street Food favourites in Pune, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 29,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1906",
+            "name": "Chicken Kathi Roll",
+            "price": 171,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D1902",
+            "name": "Chicken Kathi Roll",
+            "price": 171,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.8,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D1913",
+            "name": "Chicken Kathi Roll (Special)",
+            "price": 143,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.2,
+            "eta_minutes": 29
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R005",
+          "name": "Tadka Junction 5",
+          "cuisine": "Street Food",
+          "city": "Pune",
+          "rating": 4.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Street Food favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 38,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0118",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 114,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.6,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D0114",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 143,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.6,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D0120",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 114,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.3,
+            "eta_minutes": 38
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R107",
+          "name": "Masala Express 107",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 29,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2670",
+            "name": "Kung Pao Chicken (Special)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D2674",
+            "name": "Kung Pao Chicken (Special)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 49
+           },
+           {
+            "dish_id": "D2659",
+            "name": "Kung Pao Chicken (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.8,
+            "eta_minutes": 29
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R071",
+          "name": "Tiffin Cafe 71",
+          "cuisine": "South Indian",
+          "city": "Pune",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 38,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1770",
+            "name": "Chettinad Chicken (Special)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.9,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D1755",
+            "name": "Chettinad Chicken",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.9,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D1752",
+            "name": "Chettinad Chicken",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.3,
+            "eta_minutes": 40
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R035",
+          "name": "Dosa Point 35",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 26,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0874",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D0861",
+            "name": "Kung Pao Chicken (Regular)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.4,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D0873",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.6,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R089",
+          "name": "Spice Express 89",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D2217",
+            "name": "Butter Chicken (Special)",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.1,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D2223",
+            "name": "Butter Chicken (Regular)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.7,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D2211",
+            "name": "Butter Chicken (Combo)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.2,
+            "eta_minutes": 40
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R011",
+          "name": "Desi Darbar 11",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0264",
+            "name": "Kung Pao Chicken (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D0271",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D0258",
+            "name": "Kung Pao Chicken (Large)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.7,
+            "eta_minutes": 51
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R101",
+          "name": "Dosa Darbar 101",
+          "cuisine": "Street Food",
+          "city": "Pune",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Street Food favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 38,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2511",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 138,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D2504",
+            "name": "Chicken Kathi Roll",
+            "price": 92,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.8,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D2523",
+            "name": "Chicken Kathi Roll (Regular)",
+            "price": 138,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.6,
+            "eta_minutes": 51
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Pune",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 11001,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10991,
+      "toolCalls": 1,
+      "inputTokens": 8771,
+      "outputTokens": 361,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 36,
+   "city": "Chennai",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "right_pick": true,
+    "real_offers": true,
+    "right_quantity": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 45693,
+   "turnLatencies": [
+    6291,
+    13295,
+    12203
+   ],
+   "inputTokens": 39813,
+   "outputTokens": 906,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 1,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "Here are a few options for chicken biryani in Chennai. I can order two for you from any of these:\n\n1. Hyderabadi Chicken Biryani (Large) from Grill Darbar 108, ₹228, 40 min\n2. Hyderabadi Chicken Biryani (Special) from Masala House 60, ₹231, 47 min\n3. Hyderabadi Chicken Biryani (Regular) from Desi House 12, ₹272, 28 min\n\nWhich one would you like?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Chennai",
+        "query": "chicken biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R108",
+          "name": "Grill Darbar 108",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2697",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D2695",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.2,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D2677",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.1,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R060",
+          "name": "Masala House 60",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1485",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D1495",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 65
+           },
+           {
+            "dish_id": "D1484",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R036",
+          "name": "Sweet Kitchen 36",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 54,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0893",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.9,
+            "eta_minutes": 64
+           },
+           {
+            "dish_id": "D0895",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 64
+           },
+           {
+            "dish_id": "D0894",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 54
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R084",
+          "name": "Tadka Point 84",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2080",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.2,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D2100",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.1,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D2089",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.5,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R012",
+          "name": "Desi House 12",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0277",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0276",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0281",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.2,
+            "eta_minutes": 28
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R018",
+          "name": "Masala Junction 18",
+          "cuisine": "South Indian",
+          "city": "Chennai",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0430",
+            "name": "Chettinad Chicken",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.9,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D0433",
+            "name": "Chettinad Chicken (Regular)",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.3,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D0426",
+            "name": "Chettinad Chicken",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.2,
+            "eta_minutes": 50
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R006",
+          "name": "Sweet House 6",
+          "cuisine": "Healthy",
+          "city": "Chennai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 38,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0135",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.2,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0142",
+            "name": "Grilled Chicken Bowl (Large)",
+            "price": 338,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.7,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D0138",
+            "name": "Grilled Chicken Bowl (Regular)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 3.1,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R030",
+          "name": "Green Express 30",
+          "cuisine": "Healthy",
+          "city": "Chennai",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0734",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 49
+           },
+           {
+            "dish_id": "D0738",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.7,
+            "eta_minutes": 54
+           },
+           {
+            "dish_id": "D0743",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 3.7,
+            "eta_minutes": 39
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R090",
+          "name": "Tiffin Junction 90",
+          "cuisine": "South Indian",
+          "city": "Chennai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 22,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2236",
+            "name": "Chettinad Chicken (Special)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.2,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D2245",
+            "name": "Chettinad Chicken (Combo)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D2229",
+            "name": "Chettinad Chicken",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.7,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R066",
+          "name": "Dragon Hub 66",
+          "cuisine": "South Indian",
+          "city": "Chennai",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "South Indian favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1628",
+            "name": "Chettinad Chicken",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.5,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D1648",
+            "name": "Chettinad Chicken (Special)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.5,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D1647",
+            "name": "Chettinad Chicken (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.4,
+            "eta_minutes": 34
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Chennai",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 6291,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6282,
+      "toolCalls": 1,
+      "inputTokens": 8828,
+      "outputTokens": 428,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Grill Darbar 108: 2 x Hyderabadi Chicken Biryani (Large) (₹456). Total ₹456, arriving in about 40 min at Chennai city centre. Reply yes to place it.",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 2,
+        "dish_id": "D2697"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R108",
+         "name": "Grill Darbar 108",
+         "cuisine": "Biryani",
+         "city": "Chennai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Chennai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "unit_price": 228,
+          "quantity": 2,
+          "line_total": 456,
+          "veg_type": "nonveg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 456,
+        "total": 456,
+        "eta_minutes": 40,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_K2hNpM4sjO4l-eK6H97rTw",
+        "expires_at": "2026-12-24T09:12:12.987Z",
+        "restaurant": {
+         "restaurant_id": "R108",
+         "name": "Grill Darbar 108",
+         "cuisine": "Biryani",
+         "city": "Chennai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Chennai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "unit_price": 228,
+          "quantity": 2,
+          "line_total": 456
+         }
+        ],
+        "total": 456,
+        "eta_minutes": 40,
+        "delivery_address": "Chennai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Grill Darbar 108: 2 x Hyderabadi Chicken Biryani (Large) (₹456). Total ₹456, arriving in about 40 min at Chennai city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 13295,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13278,
+      "toolCalls": 2,
+      "inputTokens": 18511,
+      "outputTokens": 223,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed! The order ID is 00152418-ac0a-4850-ada5-bb6ccd295b2b and it should arrive in about 40 minutes. Enjoy!",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_K2hNpM4sjO4l-eK6H97rTw"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "00152418-ac0a-4850-ada5-bb6ccd295b2b",
+        "status": "PLACED",
+        "total": 456,
+        "eta_minutes": 40,
+        "placed_at": "2026-12-24T09:02:24.458Z",
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "quantity": 2,
+          "line_total": 456
+         }
+        ],
+        "delivery_address": "Chennai city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 12203,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12193,
+      "toolCalls": 1,
+      "inputTokens": 12474,
+      "outputTokens": 255,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "00152418-ac0a-4850-ada5-bb6ccd295b2b",
+     "restaurant_id": "R108",
+     "restaurant_name": "Grill Darbar 108",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T09:02:24.458Z"
+      }
+     ],
+     "eta_minutes_remaining": 40,
+     "items": [
+      {
+       "dish_id": "D2697",
+       "name": "Hyderabadi Chicken Biryani (Large)",
+       "quantity": 2,
+       "line_total": 456
+      }
+     ],
+     "total": 456,
+     "placed_at": "2026-12-24T09:02:24.458Z",
+     "delivery_address": "Chennai city centre"
+    }
+   ]
+  }
+ ]
+}

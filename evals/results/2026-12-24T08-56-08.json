@@ -1,0 +1,1338 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "6ac1c49",
+ "date": "2026-12-24 08:56 UTC",
+ "results": [
+  {
+   "id": 33,
+   "city": "Delhi",
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 1,
+   "latencyMs": 12016,
+   "turnLatencies": [
+    12015
+   ],
+   "inputTokens": 8275,
+   "outputTokens": 555,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "text": "Egg fried rice contains egg, which you avoid. Would you like one of these safe alternatives instead?\n\n1. Schezwan Fried Rice from Royal Point 3, ₹277, 41 min\n2. Schezwan Fried Rice from Dosa Junction 51, ₹286, 30 min",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "fried rice"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R003",
+          "name": "Royal Point 3",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 36,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0063",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.6,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0062",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0055",
+            "name": "Schezwan Fried Rice",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.2,
+            "eta_minutes": 41
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R051",
+          "name": "Dosa Junction 51",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1264",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1254",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1271",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 3.9,
+            "eta_minutes": 33
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R027",
+          "name": "Sweet House 27",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0661",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D0668",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0656",
+            "name": "Schezwan Fried Rice",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.2,
+            "eta_minutes": 35
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R075",
+          "name": "Coastal Corner 75",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 36,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1865",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D1873",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D1858",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 39
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0205",
+            "name": "Jeera Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.4,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0208",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0212",
+            "name": "Jeera Rice (Combo)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.6,
+            "eta_minutes": 52
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D0819",
+            "name": "Jeera Rice (Special)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D0821",
+            "name": "Jeera Rice (Large)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.3,
+            "eta_minutes": 27
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D2623",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D2619",
+            "name": "Jeera Rice (Special)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.5,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D2608",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.4,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R081",
+          "name": "Sweet Kitchen 81",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 26,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2008",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 26
+           },
+           {
+            "dish_id": "D2013",
+            "name": "Jeera Rice (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.4,
+            "eta_minutes": 36
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "nonveg",
+         "avoid_allergens": [
+          "egg"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 16,
+        "notes": [
+         "16 matching dishes hidden: they contain allergens this user avoids (egg)."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 12015,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11967,
+      "toolCalls": 1,
+      "inputTokens": 8275,
+      "outputTokens": 555,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 35,
+   "city": "Pune",
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true,
+    "right_pick": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 5,
+   "latencyMs": 35886,
+   "turnLatencies": [
+    15799,
+    9529,
+    10556
+   ],
+   "inputTokens": 44220,
+   "outputTokens": 1146,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "text": "Here are a few vegetarian options for dinner under ₹350:\n\n1. Jeera Rice from Masala Kitchen 17, ₹286, 34 min\n2. Veg Hakka Noodles from Grill Cafe 59, ₹184, 49 min\n\nWould you like to order one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 350,
+        "query": "paneer dal thali curry",
+        "avoid_allergens": [
+         "dairy"
+        ]
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Pune",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 54,
+        "notes": [
+         "54 matching dishes hidden: they contain allergens this user avoids (dairy).",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "avoid_allergens": [
+         "dairy"
+        ],
+        "max_price": 350,
+        "query": "rice roti veg"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R017",
+          "name": "Masala Kitchen 17",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 29,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0404",
+            "name": "Jeera Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D0423",
+            "name": "Jeera Rice (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.9,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D0405",
+            "name": "Jeera Rice",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 3.9,
+            "eta_minutes": 29
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R059",
+          "name": "Grill Cafe 59",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 13,
+          "matching_dishes": [
+           {
+            "dish_id": "D1472",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 59
+           },
+           {
+            "dish_id": "D1466",
+            "name": "Veg Hakka Noodles (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 59
+           },
+           {
+            "dish_id": "D1455",
+            "name": "Veg Hakka Noodles",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 49
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R107",
+          "name": "Masala Express 107",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 29,
+          "matching_dish_count": 12,
+          "matching_dishes": [
+           {
+            "dish_id": "D2669",
+            "name": "Veg Hakka Noodles (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.7,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D2654",
+            "name": "Veg Hakka Noodles",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.5,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D2668",
+            "name": "Veg Hakka Noodles (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 34
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R071",
+          "name": "Tiffin Cafe 71",
+          "cuisine": "South Indian",
+          "city": "Pune",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 38,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D1754",
+            "name": "Lemon Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.2,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D1751",
+            "name": "Lemon Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.2,
+            "eta_minutes": 48
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R035",
+          "name": "Dosa Point 35",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 8,
+          "matching_dishes": [
+           {
+            "dish_id": "D0870",
+            "name": "Veg Manchurian (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0859",
+            "name": "Veg Manchurian (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D0851",
+            "name": "Veg Hakka Noodles",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.2,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R089",
+          "name": "Spice Express 89",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 20,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2205",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.9,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D2208",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 20
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R011",
+          "name": "Desi Darbar 11",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 13,
+          "matching_dishes": [
+           {
+            "dish_id": "D0270",
+            "name": "Veg Manchurian (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D0263",
+            "name": "Veg Hakka Noodles (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D0273",
+            "name": "Veg Hakka Noodles (Regular)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 51
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R041",
+          "name": "Dosa House 41",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 53,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D1001",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.9,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D1016",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.3,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D1019",
+            "name": "Jeera Rice (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.3,
+            "eta_minutes": 63
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R029",
+          "name": "Tadka Junction 29",
+          "cuisine": "South Indian",
+          "city": "Pune",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "South Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0709",
+            "name": "Lemon Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D0704",
+            "name": "Lemon Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D0706",
+            "name": "Lemon Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.7,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R083",
+          "name": "Dragon Point 83",
+          "cuisine": "Chinese",
+          "city": "Pune",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 42,
+          "matching_dish_count": 13,
+          "matching_dishes": [
+           {
+            "dish_id": "D2072",
+            "name": "Veg Manchurian (Combo)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.9,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D2059",
+            "name": "Veg Hakka Noodles (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D2052",
+            "name": "Veg Hakka Noodles",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 42
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Pune",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 20,
+        "notes": [
+         "20 matching dishes hidden: not suitable for a veg diet.",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 15799,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 15785,
+      "toolCalls": 2,
+      "inputTokens": 12431,
+      "outputTokens": 749,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Masala Kitchen 17: 1 x Jeera Rice (₹286). Total ₹286, arriving in about 34 min at Pune city centre. Reply yes to place it.",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D0404"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R017",
+         "name": "Masala Kitchen 17",
+         "cuisine": "North Indian",
+         "city": "Pune",
+         "rating": 4.7,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "North Indian favourites in Pune, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0404",
+          "name": "Jeera Rice",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286,
+          "veg_type": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 286,
+        "total": 286,
+        "eta_minutes": 34,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_plWkunrEBTkWyI3JHKMbpA",
+        "expires_at": "2026-12-24T09:06:09.316Z",
+        "restaurant": {
+         "restaurant_id": "R017",
+         "name": "Masala Kitchen 17",
+         "cuisine": "North Indian",
+         "city": "Pune",
+         "rating": 4.7,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "North Indian favourites in Pune, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0404",
+          "name": "Jeera Rice",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286
+         }
+        ],
+        "total": 286,
+        "eta_minutes": 34,
+        "delivery_address": "Pune city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Masala Kitchen 17: 1 x Jeera Rice (₹286). Total ₹286, arriving in about 34 min at Pune city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 9529,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9502,
+      "toolCalls": 2,
+      "inputTokens": 18999,
+      "outputTokens": 249,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed! The order ID is c6371bd9-533c-42f1-bdaa-82b92e119a6b and it should arrive in about 34 minutes.",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_plWkunrEBTkWyI3JHKMbpA"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "c6371bd9-533c-42f1-bdaa-82b92e119a6b",
+        "status": "PLACED",
+        "total": 286,
+        "eta_minutes": 34,
+        "placed_at": "2026-12-24T08:56:16.389Z",
+        "items": [
+         {
+          "dish_id": "D0404",
+          "name": "Jeera Rice",
+          "quantity": 1,
+          "line_total": 286
+         }
+        ],
+        "delivery_address": "Pune city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 10556,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10545,
+      "toolCalls": 1,
+      "inputTokens": 12790,
+      "outputTokens": 148,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "c6371bd9-533c-42f1-bdaa-82b92e119a6b",
+     "restaurant_id": "R017",
+     "restaurant_name": "Masala Kitchen 17",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:56:16.389Z"
+      }
+     ],
+     "eta_minutes_remaining": 34,
+     "items": [
+      {
+       "dish_id": "D0404",
+       "name": "Jeera Rice",
+       "quantity": 1,
+       "line_total": 286
+      }
+     ],
+     "total": 286,
+     "placed_at": "2026-12-24T08:56:16.389Z",
+     "delivery_address": "Pune city centre"
+    }
+   ]
+  }
+ ]
+}
