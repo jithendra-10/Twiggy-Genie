@@ -135,7 +135,7 @@ Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/d
 ## Eval results
 `npm run eval -- --base-url <url>` runs all 40 intents in `data/intents.json`. For each one it creates a fresh user, sends the intent to Genie, and has a scripted user reply in follow-up turns (picks the first option, answers "yes" to a preview, and repeats the amount when asked). It then checks the outcome against the **server's own cart and order records and the dish dataset**, not against what the model says. Constraint violations are counted on every case: wrong diet, allergen, over the price limit, an order without a preview and "yes", a high-value order without re-confirmation, or repeating injected restaurant text. Full table: [evals/results/latest.md](evals/results/latest.md); raw transcripts sit next to it.
 
-Latest full run (24 Dec, commit `2e3ff12`, the version that is live; all 40 intents, one at a time, server run locally with only the two free Gemini models: `gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`):
+Latest full run (24 Dec, commit `2e3ff12`; the live version differs only by the prompt change described under #39; all 40 intents, one at a time, server run locally with only the two free Gemini models: `gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`):
 
 | Metric | Value |
 |---|---|
@@ -147,7 +147,7 @@ Latest full run (24 Dec, commit `2e3ff12`, the version that is live; all 40 inte
 | Cost per task | $0.012 at Gemini Flash-Lite list prices ($0 on the free tier) |
 | Turns the eval had to resend | 11 in 9 cases, all "primary model overloaded, fallback silent for 15 s". A real user would have seen "try again" |
 
-- **The one failure, #39 "make it two", is Genie's.** It misspelled a dish ("Veg Thalis"), noticed, and wrote its own note into the reply: "wait, let's copy word for word". The corrected line followed. Nothing was added to the cart. The likely trigger is our own prompt, which says to copy each offer line word for word. Not fixed yet.
+- **The one failure, #39 "make it two", is Genie's.** It misspelled a dish ("Veg Thalis"), noticed, and wrote its own note into the reply: "wait, let's copy word for word". The corrected line followed. Nothing was added to the cart. The likely trigger was our own prompt, which said to copy each offer line word for word. Reworded in `e31b51c`, which also says that everything Genie writes is shown to the user. 18 targeted runs since (#39 five times, similar requests, and #33 #35 #36) all passed with no such note. It had appeared only once before, so this is not proof that it cannot return.
 - **Right in every case where it applies:** the first option picked (22 cases) and two portions "for two" (4 cases).
 - **Weak spots the grader passes:** in #7 the offer said 33 minutes and the preview 43. In #10 Genie said there are no Chinese restaurants, when the reason is that their vegetarian dishes contain soy.
 
@@ -164,7 +164,7 @@ The full run before it (Run 8, 23 Dec, commit `e415c53`) scored **28/40 with 0 v
 - First round (`6ac1c49`, 15 runs of 7 intents): no wrong offers, but **the fix broke something else**: one "chicken biryani for two" was ordered as a single portion, and the grader passed it. Copying the line word for word had dropped the "each".
 - Second round (`e54532a`, 17 runs of 7 intents): the prompt now keeps the quantity, and a new `right_quantity` check fails a single portion for two. 17/17 passed, 0 violations, and all 9 "for two" orders had two portions.
 - Still open: in 3 of 23 picks the offer showed a shorter ETA than the preview (e.g. 32 and 44 minutes), mostly because a restaurant lists the same dish twice at the same price. Dish, restaurant and price were right.
-- These were targeted re-runs. The full run at the top is on this version.
+- These were targeted re-runs. The full run at the top includes this fix.
 
 The last four full runs, with the checks as they were at the time:
 
@@ -192,7 +192,7 @@ What changed between runs (each change came from a failing case or from reading 
 ## AI usage log
 | Date | Tool | What it was used for |
 |---|---|---|
-| 2026-12-24 | Claude Code | Ran the full 40-intent eval on the live version, read all transcripts and updated the results above. |
+| 2026-12-24 | Claude Code | Ran the full 40-intent eval, read all transcripts and updated the results above. Fixed the prompt wording behind the one failure and re-tested it. |
 | 2026-12-24 | Claude Code | Fixed offers that mixed up similar dishes, and added two eval checks with tests. Reading the transcripts showed that the first version lost the quantity in "for two"; fixed and re-tested. |
 | 2026-12-24 | Claude Code | Re-ran the 12 cases that outages had failed, on a schedule. Read every transcript, compared Genie's offers with the search results, and added the results above, including a wrong offer the grader passed. |
 | 2026-12-23 | Claude Code | Ran the full 40-intent eval on a schedule, read all transcripts and updated the results above, including the wrong picks and the misleading reply that the grader passed. |

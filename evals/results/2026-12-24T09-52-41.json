@@ -1,0 +1,67 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "e31b51c",
+ "date": "2026-12-24 09:52 UTC",
+ "results": [
+  {
+   "id": 39,
+   "city": "Delhi",
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 1,
+   "latencyMs": 4754,
+   "turnLatencies": [
+    4753
+   ],
+   "inputTokens": 6489,
+   "outputTokens": 25,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "make it two",
+     "text": "Your cart is currently empty. What would you like to order two of?",
+     "calls": [
+      {
+       "name": "view_cart",
+       "input": {},
+       "ok": true,
+       "data": {
+        "restaurant": null,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "eta_minutes": null,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 4753,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4714,
+      "toolCalls": 1,
+      "inputTokens": 6489,
+      "outputTokens": 25,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}

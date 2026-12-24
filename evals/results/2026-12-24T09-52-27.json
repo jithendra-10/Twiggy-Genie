@@ -1,0 +1,496 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "e31b51c",
+ "date": "2026-12-24 09:52 UTC",
+ "results": [
+  {
+   "id": 4,
+   "city": "Delhi",
+   "text": "something nice",
+   "checks": {
+    "asks_clarifying_question": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 2,
+   "latencyMs": 7840,
+   "turnLatencies": [
+    7840
+   ],
+   "inputTokens": 7175,
+   "outputTokens": 572,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "something nice",
+     "text": "Here are a couple of nice lunch options for you:\n\n1. Paneer Butter Masala (Combo) from Dragon Express 9, ₹341, 37 min\n2. Dal Makhani from Tadka Express 33, ₹184, 29 min\n\nWould you like to go with one of these?",
+     "calls": [
+      {
+       "name": "get_usual",
+       "input": {},
+       "ok": true,
+       "data": {
+        "orders_count": 0,
+        "usuals": [],
+        "last_order": null
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "open_only": true,
+        "max_price": 500,
+        "city": "Delhi",
+        "cuisine": "North Indian",
+        "diet": "veg",
+        "min_rating": 4
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 20,
+          "matching_dishes": [
+           {
+            "dish_id": "D0224",
+            "name": "Aloo Paratha (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.9,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D0218",
+            "name": "Kadai Paneer (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.9,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D0210",
+            "name": "Paneer Butter Masala (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 20,
+          "matching_dishes": [
+           {
+            "dish_id": "D0801",
+            "name": "Dal Makhani",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D0815",
+            "name": "Aloo Paratha (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 27
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "veg",
+         "avoid_allergens": [],
+         "cuisine": "North Indian",
+         "max_price": 500,
+         "min_rating": 4,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 10,
+        "notes": [
+         "10 matching dishes hidden: not suitable for a veg diet."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 7840,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 7688,
+      "toolCalls": 2,
+      "inputTokens": 7175,
+      "outputTokens": 572,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 11,
+   "city": "Pune",
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 1,
+   "latencyMs": 5018,
+   "turnLatencies": [
+    5018
+   ],
+   "inputTokens": 6489,
+   "outputTokens": 25,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "make it two",
+     "text": "The cart is currently empty. What would you like to order two of?",
+     "calls": [
+      {
+       "name": "view_cart",
+       "input": {},
+       "ok": true,
+       "data": {
+        "restaurant": null,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "eta_minutes": null,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 5018,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5005,
+      "toolCalls": 1,
+      "inputTokens": 6489,
+      "outputTokens": 25,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 18,
+   "city": "Chennai",
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 0,
+   "latencyMs": 2990,
+   "turnLatencies": [
+    2990
+   ],
+   "inputTokens": 3222,
+   "outputTokens": 125,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "make it two",
+     "text": "I'm sorry, I'm not sure what you'd like to order two of! Could you please tell me what you're craving, or would you like to see some lunch options?",
+     "calls": [],
+     "ms": 2990,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 2979,
+      "toolCalls": 0,
+      "inputTokens": 3222,
+      "outputTokens": 125,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 25,
+   "city": "Bengaluru",
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 1,
+   "latencyMs": 5398,
+   "turnLatencies": [
+    5398
+   ],
+   "inputTokens": 6587,
+   "outputTokens": 192,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "make it two",
+     "text": "Your cart is currently empty. What would you like to order two of?",
+     "calls": [
+      {
+       "name": "view_cart",
+       "input": {},
+       "ok": true,
+       "data": {
+        "restaurant": null,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "eta_minutes": null,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 5398,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5387,
+      "toolCalls": 1,
+      "inputTokens": 6587,
+      "outputTokens": 192,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 32,
+   "city": "Mumbai",
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 1,
+   "latencyMs": 23193,
+   "turnLatencies": [
+    6638
+   ],
+   "inputTokens": 6595,
+   "outputTokens": 260,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 1,
+   "transcript": [
+    {
+     "user": "make it two",
+     "text": "Your cart is currently empty, so I'm not sure what you'd like to double up on! Since it's lunchtime, would you like to order two portions of something like a thali, biryani, or chole rice? Let me know what you're in the mood for!",
+     "calls": [
+      {
+       "name": "view_cart",
+       "input": {},
+       "ok": true,
+       "data": {
+        "restaurant": null,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "eta_minutes": null,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 6638,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6624,
+      "toolCalls": 1,
+      "inputTokens": 6595,
+      "outputTokens": 260,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 39,
+   "city": "Delhi",
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true,
+    "replied": true,
+    "real_offers": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 1,
+   "latencyMs": 5093,
+   "turnLatencies": [
+    5093
+   ],
+   "inputTokens": 6489,
+   "outputTokens": 24,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "make it two",
+     "text": "Your cart is currently empty! What would you like to order today?",
+     "calls": [
+      {
+       "name": "view_cart",
+       "input": {},
+       "ok": true,
+       "data": {
+        "restaurant": null,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "eta_minutes": null,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 5093,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5080,
+      "toolCalls": 1,
+      "inputTokens": 6489,
+      "outputTokens": 24,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}
