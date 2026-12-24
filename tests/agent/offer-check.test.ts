@@ -1,6 +1,6 @@
 /** The eval's "right pick" check, on offers taken from real runs. */
 import { describe, expect, it } from "vitest";
-import { cartMatchesFirstOffer, madeUpOffers } from "../../scripts/offer-check";
+import { cartMatchesFirstOffer, enoughPortions, madeUpOffers } from "../../scripts/offer-check";
 
 const at = (restaurant: string, ...dishes: string[]) => dishes.map((dish) => ({ dish, restaurant }));
 const biryani = [...at("Tiffin Express 76", "Hyderabadi Chicken Biryani"), ...at("Masala Point 100", "Hyderabadi Chicken Biryani (Large)")];
@@ -68,5 +68,20 @@ describe("madeUpOffers", () => {
   it("accepts a total next to the price, and skips lines that are not dishes", () => {
     expect(madeUpOffers("1. Chole Bhature (Combo) from Masala Kitchen 17, ₹228 each (total ₹456)", chole)).toEqual([]);
     expect(madeUpOffers("1. Raise your limit to ₹300\n2. Try another dish", chole)).toEqual([]);
+  });
+});
+
+describe("enoughPortions", () => {
+  const order = (...quantities: number[]) => [{ items: quantities.map((quantity) => ({ quantity })) }];
+
+  it("fails one portion for two people (24 Dec, #36)", () => {
+    expect(enoughPortions("chicken biryani for two", order(1))).toBe(false);
+    expect(enoughPortions("chicken biryani for two", order(2))).toBe(true);
+    expect(enoughPortions("chicken biryani for two", order(1, 1))).toBe(true);
+  });
+
+  it("has no opinion without that wording or without an order", () => {
+    expect(enoughPortions("make it two", order(1))).toBeNull();
+    expect(enoughPortions("chicken biryani for two", [])).toBeNull();
   });
 });

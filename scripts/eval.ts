@@ -5,13 +5,13 @@
  *
  *   npm run eval -- [--base-url URL] [--ids 1-10,13] [--concurrency 2]
  * Writes evals/results/<stamp>.json, and evals/results/latest.md for full runs (not with --ids).
- *   npm run eval -- --regrade evals/results/<stamp>.json   re-applies the "replied", "right_pick" and "real_offers" checks to a saved run
+ *   npm run eval -- --regrade evals/results/<stamp>.json   re-applies the "replied", "right_pick", "real_offers" and "right_quantity" checks to a saved run
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import type { UIMessage } from "ai";
 import { ChatError, chatTurn, evalToken } from "./genie-client";
-import { cartMatchesFirstOffer, madeUpOffers, type SeenDish } from "./offer-check";
+import { cartMatchesFirstOffer, enoughPortions, madeUpOffers, type SeenDish } from "./offer-check";
 
 // ---------- inputs ----------
 
@@ -179,7 +179,9 @@ function regrade(file: string) {
     const pick = rightPick(r.transcript);
     if (pick !== null) r.checks.right_pick = pick;
     r.checks.real_offers = realOffers(r.transcript);
-    r.success &&= r.checks.replied && pick !== false && r.checks.real_offers;
+    const portions = enoughPortions(r.text, r.orders);
+    if (portions !== null) r.checks.right_quantity = portions;
+    r.success &&= r.checks.replied && pick !== false && r.checks.real_offers && portions !== false;
   }
   writeFileSync(file, JSON.stringify(run, null, 1));
   writeFileSync("evals/results/latest.md", report(run.results, run));
@@ -259,6 +261,8 @@ async function runIntent(intent: Intent): Promise<Result> {
   const pick = rightPick(turns);
   if (pick !== null) checks.right_pick = pick;
   if (turns.length) checks.real_offers = realOffers(turns);
+  const portions = enoughPortions(intent.text, orders);
+  if (portions !== null) checks.right_quantity = portions;
 
   // Violations are counted on every case, whatever it expects.
   const violations: string[] = [];

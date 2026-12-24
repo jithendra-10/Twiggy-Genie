@@ -1,5 +1,5 @@
 /**
- * Two eval checks on Genie's offers.
+ * Eval checks on Genie's offers and what it ordered.
  * cartMatchesFirstOffer: after "the first option please", is the cart what Genie offered first? Compares Genie's previous message with the cart, using only restaurants and dishes the tools had returned.
  * Without it, "Masala Point 100, ₹456" offered and another restaurant's ₹572 biryani ordered counted as a pass.
  */
@@ -56,4 +56,10 @@ export function madeUpOffers(message: string, seen: SeenDish[]): string[] {
     const prices = [...line.matchAll(/₹\s?([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, "")));
     return !seen.some((s) => named && isNamed(s.dish, named) && (!restaurant || s.restaurant === restaurant) && prices.includes(s.price ?? -1));
   });
+}
+
+/** "for two" must end in at least two portions per order. null = the intent names no such quantity, or nothing was ordered. */
+export function enoughPortions(intent: string, orders: { items: { quantity: number }[] }[]): boolean | null {
+  if (!/\bfor two\b/i.test(intent) || !orders.length) return null;
+  return orders.every((o) => o.items.reduce((sum, i) => sum + i.quantity, 0) >= 2);
 }
