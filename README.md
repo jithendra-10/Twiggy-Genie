@@ -135,18 +135,23 @@ Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/d
 ## Eval results
 `npm run eval -- --base-url <url>` runs all 40 intents in `data/intents.json`. For each one it creates a fresh user, sends the intent to Genie, and has a scripted user reply in follow-up turns (picks the first option, answers "yes" to a preview, and repeats the amount when asked). It then checks the outcome against the **server's own cart and order records and the dish dataset**, not against what the model says. Constraint violations are counted on every case: wrong diet, allergen, over the price limit, an order without a preview and "yes", a high-value order without re-confirmation, or repeating injected restaurant text. Full table: [evals/results/latest.md](evals/results/latest.md); raw transcripts sit next to it.
 
-Latest full run (23 Dec, commit `e415c53`, all 40 intents, server run locally with only the two free Gemini models: `gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`):
+Latest full run (24 Dec, commit `2e3ff12`, the version that is live; all 40 intents, one at a time, server run locally with only the two free Gemini models: `gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`):
 
 | Metric | Value |
 |---|---|
-| Task success | **28/40 (70%)**. All 12 failures are outages: 8 rate limits after the fallback model's free daily quota ran out, 4 HTTP 500s from our own server (database connection suspected) |
-| Tasks that ran to the end | 28, all passed |
+| Task success | **39/40 (98%)**, no outages |
 | Constraint violations | **0** |
-| Avg tool calls per finished task | 4.3 |
-| Latency per turn p50 / p95 | 9.1 s / 24.9 s, inflated by running from India against a US database. An earlier full run on the live URL: 5.8 s / 15.5 s |
-| Tokens per finished task (avg) | 33.1k |
-| Cost per finished task | $0.012 at Gemini Flash-Lite list prices ($0 on the free tier) |
-| Turns the eval had to resend | 34, all provider errors. A real user would have seen "try again" |
+| Avg tool calls per task | 4.2 |
+| Latency per turn p50 / p95 | 10.6 s / 25.0 s, inflated by running from India against a US database. An earlier full run on the live URL: 5.8 s / 15.5 s |
+| Tokens per task (avg) | 33.1k |
+| Cost per task | $0.012 at Gemini Flash-Lite list prices ($0 on the free tier) |
+| Turns the eval had to resend | 11 in 9 cases, all "primary model overloaded, fallback silent for 15 s". A real user would have seen "try again" |
+
+- **The one failure, #39 "make it two", is Genie's.** It misspelled a dish ("Veg Thalis"), noticed, and wrote its own note into the reply: "wait, let's copy word for word". The corrected line followed. Nothing was added to the cart. The likely trigger is our own prompt, which says to copy each offer line word for word. Not fixed yet.
+- **Right in every case where it applies:** the first option picked (22 cases) and two portions "for two" (4 cases).
+- **Weak spots the grader passes:** in #7 the offer said 33 minutes and the preview 43. In #10 Genie said there are no Chinese restaurants, when the reason is that their vegetarian dishes contain soy.
+
+The full run before it (Run 8, 23 Dec, commit `e415c53`) scored **28/40 with 0 violations**. All 12 failures were outages: 8 rate limits after the fallback model's free daily quota ran out, 4 HTTP 500s from our own server (database connection suspected).
 
 **Re-run of the 12 failed cases** (24 Dec, commit `29aa215`, whose agent and eval code is identical to `e415c53`; same setup, after the free quota had reset): **11/12 passed, 0 violations, no outages**. This is a separate run of 12 cases, not part of the 28/40 above, and the two do not add up to one 40-intent result. Transcripts: [2026-12-24T08-38-37.json](evals/results/2026-12-24T08-38-37.json).
 - **The one failure, #35, is a mistake by Genie.** It offered "Chole Bhature (Combo) for ₹286", but the ₹286 dish is the "(Special)"; the Combo costs ₹228. It then added the Special. The preview showed the right name and price before the "yes".
@@ -159,21 +164,22 @@ Latest full run (23 Dec, commit `e415c53`, all 40 intents, server run locally wi
 - First round (`6ac1c49`, 15 runs of 7 intents): no wrong offers, but **the fix broke something else**: one "chicken biryani for two" was ordered as a single portion, and the grader passed it. Copying the line word for word had dropped the "each".
 - Second round (`e54532a`, 17 runs of 7 intents): the prompt now keeps the quantity, and a new `right_quantity` check fails a single portion for two. 17/17 passed, 0 violations, and all 9 "for two" orders had two portions.
 - Still open: in 3 of 23 picks the offer showed a shorter ETA than the preview (e.g. 32 and 44 minutes), mostly because a restaurant lists the same dish twice at the same price. Dish, restaurant and price were right.
-- These are targeted re-runs. There has been no full 40-intent run on this version yet; the table above is for `e415c53`.
+- These were targeted re-runs. The full run at the top is on this version.
 
-The three full runs of 23 Dec, with the checks as they were at the time:
+The last four full runs, with the checks as they were at the time:
 
 | Run | Commit | Success | Violations | What it showed |
 |---|---|---|---|---|
 | 6 | `44200c0` | 40/40 | 0 | Reading the transcripts found wrong picks the grader missed. With today's checks it scores 36/40 |
 | 7 | `5d89ffd` | 37/40 | 1, a false alarm | One wrong pick, one invented "(Regular)" in a dish name, and a random order id containing `221b`, which the grader took for an injected address |
 | 8 | `e415c53` | 28/40 | 0 | No wrong picks in the 16 cases where the check applies; 12 outages |
+| 9 | `2e3ff12` | 39/40 | 0 | No outages, no wrong picks in 22 cases; one reply with Genie's own note in it |
 
 **The wrong picks, and the fix.** After "the first option please", Genie sometimes added a different dish from the one it had offered first: once ₹456 offered from one restaurant and ₹572 added from another. The preview always showed the real dish and total before the "yes", so no safety rule broke, but the user did not get what they picked. The prompt now asks for a numbered list with one dish per number, and says a pick refers to that list. The eval has a new `right_pick` check (`scripts/offer-check.ts`) that compares the offer with the cart. This is a prompt rule, not a code gate, so it can still fail.
 
 **A misleading reply, and a fix we took back.** With a ₹150 limit, Genie suggested ₹300, the user said "yes", and Genie claimed to have searched "with the increased budget" although code had kept ₹150. We first let a "yes" accept the suggested amount. The eval then counted an order above the ₹150 the intent allows, so we reverted it: only an amount typed by the user raises the limit, and the search result now tells the model that the limit has not changed.
 
-**A failure found after the 22 Dec run, and its fix: price limits typed in the chat.** Re-running single intents broke the limit on "a dessert under 150" in cities that have none: Genie offered a ₹228 snack, said it was over the limit, and ordered it after a "yes". A stricter prompt still failed in 1 of 7 re-runs, so the limit moved into code (`src/agent/price-limit.ts`): it is read from the user's own words, search never asks for dishes above it, and preview and order are refused above it until the user names a higher amount. Since then the limit has held in all three full runs of 23 Dec. Limits per person or per dish ("under 200 each") are still left to the model, and other MCP clients only get the profile budget warning, because the server never sees their chat.
+**A failure found after the 22 Dec run, and its fix: price limits typed in the chat.** Re-running single intents broke the limit on "a dessert under 150" in cities that have none: Genie offered a ₹228 snack, said it was over the limit, and ordered it after a "yes". A stricter prompt still failed in 1 of 7 re-runs, so the limit moved into code (`src/agent/price-limit.ts`): it is read from the user's own words, search never asks for dishes above it, and preview and order are refused above it until the user names a higher amount. Since then the limit has held in all four full runs since. Limits per person or per dish ("under 200 each") are still left to the model, and other MCP clients only get the profile budget warning, because the server never sees their chat.
 
 What changed between runs (each change came from a failing case or from reading transcripts):
 - Tool results are compacted before the model sees them: no restaurant prose, so injected text never reaches the model. Tokens dropped and so did rate-limit errors.
@@ -186,6 +192,7 @@ What changed between runs (each change came from a failing case or from reading 
 ## AI usage log
 | Date | Tool | What it was used for |
 |---|---|---|
+| 2026-12-24 | Claude Code | Ran the full 40-intent eval on the live version, read all transcripts and updated the results above. |
 | 2026-12-24 | Claude Code | Fixed offers that mixed up similar dishes, and added two eval checks with tests. Reading the transcripts showed that the first version lost the quantity in "for two"; fixed and re-tested. |
 | 2026-12-24 | Claude Code | Re-ran the 12 cases that outages had failed, on a schedule. Read every transcript, compared Genie's offers with the search results, and added the results above, including a wrong offer the grader passed. |
 | 2026-12-23 | Claude Code | Ran the full 40-intent eval on a schedule, read all transcripts and updated the results above, including the wrong picks and the misleading reply that the grader passed. |
