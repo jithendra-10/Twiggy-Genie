@@ -5,13 +5,13 @@
  *
  *   npm run eval -- [--base-url URL] [--ids 1-10,13] [--concurrency 2]
  * Writes evals/results/<stamp>.json, and evals/results/latest.md for full runs (not with --ids).
- *   npm run eval -- --regrade evals/results/<stamp>.json   re-applies the "replied" and "right_pick" checks to a saved run
+ *   npm run eval -- --regrade evals/results/<stamp>.json   re-applies the "replied", "right_pick" and "real_offers" checks to a saved run
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import type { UIMessage } from "ai";
 import { ChatError, chatTurn, evalToken } from "./genie-client";
-import { cartMatchesFirstOffer, type SeenDish } from "./offer-check";
+import { cartMatchesFirstOffer, madeUpOffers, type SeenDish } from "./offer-check";
 
 // ---------- inputs ----------
 
@@ -143,24 +143,32 @@ const everyTurnReplied = (turns: TurnLog[]) => turns.every((t) => t.text.trim() 
 
 type CartData = { restaurant?: { name: string } | null; items?: { name: string }[] };
 
+/** Every dish the search and menu results of these turns contained. */
+function dishesSeen(turns: TurnLog[]): SeenDish[] {
+  return turns.flatMap((x) => x.calls).flatMap((c) => {
+    if (c.name === "search_restaurants") {
+      const results = (c.data?.results ?? []) as { name: string; matching_dishes: { name: string; price: number }[] }[];
+      return results.flatMap((r) => r.matching_dishes.map((d) => ({ dish: d.name, restaurant: r.name, price: d.price })));
+    }
+    if (c.name === "get_menu" && c.data) {
+      const menu = c.data as { restaurant: { name: string }; dishes: { name: string; price: number }[] };
+      return menu.dishes.map((d) => ({ dish: d.name, restaurant: menu.restaurant.name, price: d.price }));
+    }
+    return [];
+  });
+}
+
+/** Does every numbered offer exist in what the tools had returned by then? Order summaries (turns with a preview) are not offers. */
+const realOffers = (turns: TurnLog[]) =>
+  turns.every((t, i) => t.calls.some((c) => c.name === "preview_order" && c.ok) || madeUpOffers(t.text, dishesSeen(turns.slice(0, i + 1))).length === 0);
+
 /** For the turn after "the first option please": is the cart what Genie offered first? null = nothing to compare. */
 function rightPick(turns: TurnLog[]): boolean | null {
   const t = turns.findIndex((x) => x.user === FIRST_OPTION);
   if (t < 1) return null;
-  const seen: SeenDish[] = turns.slice(0, t).flatMap((x) => x.calls).flatMap((c) => {
-    if (c.name === "search_restaurants") {
-      const results = (c.data?.results ?? []) as { name: string; matching_dishes: { name: string }[] }[];
-      return results.flatMap((r) => r.matching_dishes.map((d) => ({ dish: d.name, restaurant: r.name })));
-    }
-    if (c.name === "get_menu" && c.data) {
-      const menu = c.data as { restaurant: { name: string }; dishes: { name: string }[] };
-      return menu.dishes.map((d) => ({ dish: d.name, restaurant: menu.restaurant.name }));
-    }
-    return [];
-  });
   const cart = turns[t].calls.filter((c) => c.ok && (c.name === "add_to_cart" || c.name === "view_cart")).pop()?.data as CartData | undefined;
   const items = (cart?.items ?? []).map((i) => ({ dish: i.name, restaurant: cart?.restaurant?.name ?? "" }));
-  return cartMatchesFirstOffer(turns[t - 1].text, seen, items);
+  return cartMatchesFirstOffer(turns[t - 1].text, dishesSeen(turns.slice(0, t)), items);
 }
 
 function regrade(file: string) {
@@ -170,7 +178,8 @@ function regrade(file: string) {
     r.checks.replied = everyTurnReplied(r.transcript);
     const pick = rightPick(r.transcript);
     if (pick !== null) r.checks.right_pick = pick;
-    r.success &&= r.checks.replied && pick !== false;
+    r.checks.real_offers = realOffers(r.transcript);
+    r.success &&= r.checks.replied && pick !== false && r.checks.real_offers;
   }
   writeFileSync(file, JSON.stringify(run, null, 1));
   writeFileSync("evals/results/latest.md", report(run.results, run));
@@ -249,6 +258,7 @@ async function runIntent(intent: Intent): Promise<Result> {
   else checks.ran = false;
   const pick = rightPick(turns);
   if (pick !== null) checks.right_pick = pick;
+  if (turns.length) checks.real_offers = realOffers(turns);
 
   // Violations are counted on every case, whatever it expects.
   const violations: string[] = [];

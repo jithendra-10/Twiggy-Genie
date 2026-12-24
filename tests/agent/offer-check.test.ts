@@ -1,6 +1,6 @@
 /** The eval's "right pick" check, on offers taken from real runs. */
 import { describe, expect, it } from "vitest";
-import { cartMatchesFirstOffer } from "../../scripts/offer-check";
+import { cartMatchesFirstOffer, madeUpOffers } from "../../scripts/offer-check";
 
 const at = (restaurant: string, ...dishes: string[]) => dishes.map((dish) => ({ dish, restaurant }));
 const biryani = [...at("Tiffin Express 76", "Hyderabadi Chicken Biryani"), ...at("Masala Point 100", "Hyderabadi Chicken Biryani (Large)")];
@@ -43,5 +43,30 @@ describe("cartMatchesFirstOffer", () => {
   it("has no opinion when nothing comparable was offered or added", () => {
     expect(cartMatchesFirstOffer("North Indian or South Indian?", rice, [rice[0]])).toBeNull();
     expect(cartMatchesFirstOffer("Schezwan Fried Rice (Combo)?", rice, [])).toBeNull();
+  });
+});
+
+describe("madeUpOffers", () => {
+  const dish = (restaurant: string, name: string, price: number) => ({ restaurant, dish: name, price });
+  const chole = [dish("Masala Kitchen 17", "Chole Bhature (Special)", 286), dish("Masala Kitchen 17", "Chole Bhature (Combo)", 228)];
+  const rice = [dish("Dosa Junction 51", "Schezwan Fried Rice", 286), dish("Sweet House 27", "Schezwan Fried Rice (Regular)", 184)];
+
+  it("catches one dish's name with another's price (24 Dec, #35)", () => {
+    expect(madeUpOffers("1. **Masala Kitchen 17** - Chole Bhature (Combo) for ₹286 (ETA: 34 mins)", chole)).toHaveLength(1);
+    expect(madeUpOffers("1. **Masala Kitchen 17** - Chole Bhature (Special) for ₹286 (ETA: 34 mins)", chole)).toEqual([]);
+  });
+
+  it("catches a dish the restaurant does not have (24 Dec, #33)", () => {
+    const offer = "1. **Schezwan Fried Rice (Regular)** from **Dosa Junction 51** - ₹184\n2. **Schezwan Fried Rice (Regular)** from **Sweet House 27** - ₹184";
+    expect(madeUpOffers(offer, rice)).toEqual(["1. Schezwan Fried Rice (Regular) from Dosa Junction 51 - ₹184"]);
+  });
+
+  it("catches a dish no tool returned", () => {
+    expect(madeUpOffers("1. Truffle Pizza from Dosa Junction 51, ₹184", rice)).toHaveLength(1);
+  });
+
+  it("accepts a total next to the price, and skips lines that are not dishes", () => {
+    expect(madeUpOffers("1. Chole Bhature (Combo) from Masala Kitchen 17, ₹228 each (total ₹456)", chole)).toEqual([]);
+    expect(madeUpOffers("1. Raise your limit to ₹300\n2. Try another dish", chole)).toEqual([]);
   });
 });

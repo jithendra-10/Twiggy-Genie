@@ -10,7 +10,15 @@ type McpResult = { isError?: boolean; structuredContent?: Record<string, unknown
 type Obj = Record<string, unknown>;
 
 const pick = (o: Obj, keys: string[]) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
-const DISH_KEYS = ["dish_id", "name", "price", "veg_type", "spice_level", "eta_minutes"];
+
+/**
+ * One dish as the model sees it. Name, restaurant, price and ETA are one ready-made line to copy:
+ * as separate fields, the model paired one dish's name with another's price ("(Combo)" at the "(Special)" price).
+ */
+function dishForModel(d: Obj, restaurant: unknown): Obj {
+  const eta = d.eta_minutes === undefined ? "" : `, ${d.eta_minutes} min`;
+  return { ...pick(d, ["dish_id", "veg_type", "spice_level"]), offer: `${d.name} from ${restaurant}, ₹${d.price}${eta}` };
+}
 
 export function compactForModel(toolName: string, output: unknown): { type: "json"; value: Obj } | { type: "text"; value: string } {
   const r = output as McpResult | undefined;
@@ -26,7 +34,7 @@ export function compactForModel(toolName: string, output: unknown): { type: "jso
           results: (data.results as Obj[]).map((x) => ({
             ...pick(x, ["restaurant_id", "name", "cuisine", "rating", "eta_minutes_min", "matching_dish_count"]),
             ...(opensLate(String(x.open_hours ?? "")) && { open_late: true }),
-            dishes: (x.matching_dishes as Obj[]).map((d) => pick(d, DISH_KEYS)),
+            dishes: (x.matching_dishes as Obj[]).map((d) => dishForModel(d, x.name)),
           })),
           hidden_unsafe_matches: data.hidden_unsafe_matches,
           notes: data.notes,
@@ -39,7 +47,7 @@ export function compactForModel(toolName: string, output: unknown): { type: "jso
           restaurant: pick(data.restaurant as Obj, ["restaurant_id", "name", "cuisine", "rating"]),
           can_order: data.can_order,
           cannot_order_reasons: data.cannot_order_reasons,
-          dishes: (data.dishes as Obj[]).filter((d) => d.safe_for_user !== false).map((d) => pick(d, DISH_KEYS)),
+          dishes: (data.dishes as Obj[]).filter((d) => d.safe_for_user !== false).map((d) => dishForModel(d, (data.restaurant as Obj).name)),
           hidden_unsafe_count: (Number(data.hidden_unsafe_count) || 0) + (Number(data.unsafe_count) || 0),
         },
       };

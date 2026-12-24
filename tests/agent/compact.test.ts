@@ -26,6 +26,11 @@ describe("compactForModel", () => {
     expect(text.length).toBeLessThan(JSON.stringify(search.structuredContent).length * 0.6);
   });
 
+  it("gives name, restaurant, price and ETA as one line, not as fields the model could mix up", () => {
+    const { value } = compactForModel("search_restaurants", search) as unknown as { value: { results: { dishes: object[] }[] } };
+    expect(value.results[0].dishes).toEqual([{ dish_id: "D0151", veg_type: "veg", spice_level: 0, offer: "Gulab Jamun from Dosa Junction 7, ₹148, 30 min" }]);
+  });
+
   it("passes errors through as text so the model sees the error code", () => {
     const out = compactForModel("add_to_cart", { isError: true, content: [{ type: "text", text: '{"error":{"code":"ALLERGEN_CONFLICT"}}' }] });
     expect(out).toEqual({ type: "text", value: '{"error":{"code":"ALLERGEN_CONFLICT"}}' });
