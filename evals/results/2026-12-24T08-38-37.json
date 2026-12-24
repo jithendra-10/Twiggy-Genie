@@ -1,0 +1,6804 @@
+{
+ "base": "http://localhost:3100",
+ "sha": "29aa215",
+ "date": "2026-12-24 08:38 UTC",
+ "results": [
+  {
+   "id": 3,
+   "city": "Chennai",
+   "text": "I want prawn curry",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 4,
+   "toolCalls": 5,
+   "latencyMs": 61411,
+   "turnLatencies": [
+    10349,
+    12339,
+    22235,
+    16486
+   ],
+   "inputTokens": 40600,
+   "outputTokens": 1130,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "I want prawn curry",
+     "text": "I found 23 prawn curry options, but they contain shellfish, which is on your allergy avoidance list! \n\nWould you like to try a different non-vegetarian dish or perhaps some fish curry instead?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "prawn curry",
+        "city": "Chennai"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Chennai",
+         "diet": "nonveg",
+         "avoid_allergens": [
+          "shellfish"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 23,
+        "notes": [
+         "23 matching dishes hidden: they contain allergens this user avoids (shellfish)."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 10349,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10185,
+      "toolCalls": 1,
+      "inputTokens": 6475,
+      "outputTokens": 291,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Since prawn curry isn't safe for your shellfish allergy, here are some fish dishes instead:\n\n1. **Fish Fry (Large)** from Biryani Cafe 72 – ₹395 (ETA: 42 mins)\n2. **Fish Fry (Special)** from Chaat House 48 – ₹319 (ETA: 50 mins)\n3. **Fish Fry (Regular)** from Urban Darbar 24 – ₹494 (ETA: 30 mins)\n\nWould you like one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Chennai",
+        "cuisine": "Seafood"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R072",
+          "name": "Biryani Cafe 72",
+          "cuisine": "Seafood",
+          "city": "Chennai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Seafood favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 42,
+          "matching_dish_count": 12,
+          "matching_dishes": [
+           {
+            "dish_id": "D1799",
+            "name": "Fish Fry (Large)",
+            "price": 395,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D1800",
+            "name": "Veg Thali (Coastal) (Combo)",
+            "price": 395,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D1780",
+            "name": "Fish Fry (Regular)",
+            "price": 592,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 50
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R048",
+          "name": "Chaat House 48",
+          "cuisine": "Seafood",
+          "city": "Chennai",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Seafood favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 13,
+          "matching_dishes": [
+           {
+            "dish_id": "D1188",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 319,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D1192",
+            "name": "Fish Fry (Special)",
+            "price": 319,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D1199",
+            "name": "Fish Fry (Large)",
+            "price": 319,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 50
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R024",
+          "name": "Urban Darbar 24",
+          "cuisine": "Seafood",
+          "city": "Chennai",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Seafood favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 12,
+          "matching_dishes": [
+           {
+            "dish_id": "D0589",
+            "name": "Veg Thali (Coastal) (Special)",
+            "price": 395,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D0585",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 494,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D0591",
+            "name": "Fish Fry (Regular)",
+            "price": 494,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 48
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R096",
+          "name": "Biryani Hub 96",
+          "cuisine": "Seafood",
+          "city": "Chennai",
+          "rating": 3.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Seafood favourites in Chennai, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 35,
+          "matching_dish_count": 12,
+          "matching_dishes": [
+           {
+            "dish_id": "D2390",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 395,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D2397",
+            "name": "Veg Thali (Coastal) (Regular)",
+            "price": 592,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.7,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2398",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 592,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 50
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Chennai",
+         "diet": "nonveg",
+         "avoid_allergens": [
+          "shellfish"
+         ],
+         "cuisine": "Seafood",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 51,
+        "notes": [
+         "51 matching dishes hidden: they contain allergens this user avoids (shellfish)."
+        ]
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 12339,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12327,
+      "toolCalls": 1,
+      "inputTokens": 7987,
+      "outputTokens": 436,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Order from Biryani Cafe 72: 1x Fish Fry (Large) (₹395). Total: ₹395, arriving in about 42 minutes. \n\nShall I place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D1799"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R072",
+         "name": "Biryani Cafe 72",
+         "cuisine": "Seafood",
+         "city": "Chennai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Seafood favourites in Chennai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1799",
+          "name": "Fish Fry (Large)",
+          "unit_price": 395,
+          "quantity": 1,
+          "line_total": 395,
+          "veg_type": "nonveg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 395,
+        "total": 395,
+        "eta_minutes": 42,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 2
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_FWRzKIohwG8GRphHH1p3KQ",
+        "expires_at": "2026-12-24T08:42:43.304Z",
+        "restaurant": {
+         "restaurant_id": "R072",
+         "name": "Biryani Cafe 72",
+         "cuisine": "Seafood",
+         "city": "Chennai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Seafood favourites in Chennai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1799",
+          "name": "Fish Fry (Large)",
+          "unit_price": 395,
+          "quantity": 1,
+          "line_total": 395
+         }
+        ],
+        "total": 395,
+        "eta_minutes": 42,
+        "delivery_address": "Chennai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Biryani Cafe 72: 1 x Fish Fry (Large) (₹395). Total ₹395, arriving in about 42 min at Chennai city centre. Reply yes to place it."
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 22235,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 22224,
+      "toolCalls": 2,
+      "inputTokens": 15157,
+      "outputTokens": 249,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** 7498b344-cdde-4b54-a07a-9c8abb2708a2\n- **Estimated Delivery Time:** 42 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_FWRzKIohwG8GRphHH1p3KQ"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "7498b344-cdde-4b54-a07a-9c8abb2708a2",
+        "status": "PLACED",
+        "total": 395,
+        "eta_minutes": 42,
+        "placed_at": "2026-12-24T08:32:58.429Z",
+        "items": [
+         {
+          "dish_id": "D1799",
+          "name": "Fish Fry (Large)",
+          "quantity": 1,
+          "line_total": 395
+         }
+        ],
+        "delivery_address": "Chennai city centre"
+       },
+       "turn": 3
+      }
+     ],
+     "ms": 16486,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 16476,
+      "toolCalls": 1,
+      "inputTokens": 10981,
+      "outputTokens": 154,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "7498b344-cdde-4b54-a07a-9c8abb2708a2",
+     "restaurant_id": "R072",
+     "restaurant_name": "Biryani Cafe 72",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:32:58.429Z"
+      }
+     ],
+     "eta_minutes_remaining": 42,
+     "items": [
+      {
+       "dish_id": "D1799",
+       "name": "Fish Fry (Large)",
+       "quantity": 1,
+       "line_total": 395
+      }
+     ],
+     "total": 395,
+     "placed_at": "2026-12-24T08:32:58.429Z",
+     "delivery_address": "Chennai city centre"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "city": "Bengaluru",
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true,
+    "right_pick": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 6,
+   "latencyMs": 69145,
+   "turnLatencies": [
+    25837,
+    29535,
+    13772
+   ],
+   "inputTokens": 51288,
+   "outputTokens": 1100,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "text": "Here are a few vegetarian options without dairy under ₹350:\n\n1. **Tadka Cafe 73** — Jeera Rice (Large) at ₹341 (ETA: 33 mins)\n2. **Sweet Corner 85** — Lemon Rice at ₹272 (ETA: 30 mins)\n3. **Chaat Hub 1** — Lemon Rice (Special) at ₹286 (ETA: 53 mins)\n\nWhich one would you like?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 350,
+        "query": "biryani paneer dal curry thali"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 55,
+        "notes": [
+         "55 matching dishes hidden: they contain allergens this user avoids (dairy).",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "rice dal curry",
+        "max_price": 350
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0015",
+            "name": "Lemon Rice (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D0010",
+            "name": "Lemon Rice (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.9,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D0024",
+            "name": "Lemon Rice (Special)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.4,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D1810",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D1811",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.1,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D1806",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.9,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2103",
+            "name": "Lemon Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.8,
+            "eta_minutes": 30
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R019",
+          "name": "Royal Co 19",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 47,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0455",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D0453",
+            "name": "Schezwan Fried Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.4,
+            "eta_minutes": 62
+           },
+           {
+            "dish_id": "D0452",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.4,
+            "eta_minutes": 47
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R049",
+          "name": "Chaat House 49",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1211",
+            "name": "Jeera Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.8,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1222",
+            "name": "Jeera Rice (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.6,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D1201",
+            "name": "Jeera Rice",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.1,
+            "eta_minutes": 50
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R115",
+          "name": "Urban Point 115",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 63,
+          "matching_dish_count": 1,
+          "matching_dishes": [
+           {
+            "dish_id": "D2857",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.5,
+            "eta_minutes": 63
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2415",
+            "name": "Jeera Rice (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 3.3,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D2416",
+            "name": "Jeera Rice (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.3,
+            "eta_minutes": 31
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R025",
+          "name": "Dosa Co 25",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0606",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0614",
+            "name": "Jeera Rice (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0613",
+            "name": "Jeera Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.7,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R067",
+          "name": "Dragon Hub 67",
+          "cuisine": "Chinese",
+          "city": "Bengaluru",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1669",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D1665",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D1672",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.6,
+            "eta_minutes": 60
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R043",
+          "name": "Grill Co 43",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1051",
+            "name": "Jeera Rice",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1073",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D1056",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.4,
+            "eta_minutes": 43
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 23,
+        "notes": [
+         "15 matching dishes hidden: they contain allergens this user avoids (dairy).",
+         "8 matching dishes hidden: not suitable for a veg diet.",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 25837,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 25701,
+      "toolCalls": 2,
+      "inputTokens": 12028,
+      "outputTokens": 571,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Tadka Cafe 73: 1 x Jeera Rice (Large) (₹341). Total ₹341, arriving in about 33 min at Bengaluru city centre. Reply yes to place it.",
+     "calls": [
+      {
+       "name": "get_menu",
+       "input": {
+        "restaurant_id": "R073"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R073",
+         "name": "Tadka Cafe 73",
+         "cuisine": "North Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "North Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "can_order": true,
+        "cannot_order_reasons": [],
+        "dishes": [
+         {
+          "dish_id": "D1806",
+          "name": "Jeera Rice",
+          "price": 272,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "spice_level": 0,
+          "allergens": [],
+          "prep_minutes": 20,
+          "rating": 3.9,
+          "eta_minutes": 43,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1810",
+          "name": "Jeera Rice (Large)",
+          "price": 341,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "spice_level": 0,
+          "allergens": [],
+          "prep_minutes": 10,
+          "rating": 4.6,
+          "eta_minutes": 33,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1811",
+          "name": "Jeera Rice (Large)",
+          "price": 341,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "spice_level": 0,
+          "allergens": [],
+          "prep_minutes": 12,
+          "rating": 4.1,
+          "eta_minutes": 35,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1812",
+          "name": "Chole Bhature (Regular)",
+          "price": 272,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 30,
+          "rating": 3.4,
+          "eta_minutes": 53,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1814",
+          "name": "Chole Bhature (Large)",
+          "price": 409,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 18,
+          "rating": 3.6,
+          "eta_minutes": 41,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1820",
+          "name": "Chole Bhature (Special)",
+          "price": 409,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 2,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 25,
+          "rating": 3.3,
+          "eta_minutes": 48,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1821",
+          "name": "Chole Bhature (Regular)",
+          "price": 272,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "spice_level": 3,
+          "allergens": [
+           "gluten"
+          ],
+          "prep_minutes": 25,
+          "rating": 3.9,
+          "eta_minutes": 48,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         },
+         {
+          "dish_id": "D1823",
+          "name": "Jeera Rice (Regular)",
+          "price": 409,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "spice_level": 1,
+          "allergens": [],
+          "prep_minutes": 12,
+          "rating": 3.5,
+          "eta_minutes": 35,
+          "safe_for_user": true,
+          "unsafe_reasons": []
+         }
+        ],
+        "unsafe_count": 17,
+        "hidden_unsafe_count": 17
+       },
+       "turn": 1
+      },
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D1810"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R073",
+         "name": "Tadka Cafe 73",
+         "cuisine": "North Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "North Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1810",
+          "name": "Jeera Rice (Large)",
+          "unit_price": 341,
+          "quantity": 1,
+          "line_total": 341,
+          "veg_type": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 341,
+        "total": 341,
+        "eta_minutes": 33,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_i9_PDZlzwWgK0QdXLxfX1A",
+        "expires_at": "2026-12-24T08:42:53.179Z",
+        "restaurant": {
+         "restaurant_id": "R073",
+         "name": "Tadka Cafe 73",
+         "cuisine": "North Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "North Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1810",
+          "name": "Jeera Rice (Large)",
+          "unit_price": 341,
+          "quantity": 1,
+          "line_total": 341
+         }
+        ],
+        "total": 341,
+        "eta_minutes": 33,
+        "delivery_address": "Bengaluru city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Tadka Cafe 73: 1 x Jeera Rice (Large) (₹341). Total ₹341, arriving in about 33 min at Bengaluru city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 29535,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 29524,
+      "toolCalls": 3,
+      "inputTokens": 25324,
+      "outputTokens": 377,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** `32c495c1-3004-415c-9f17-263634d46b11`\n- **Estimated Delivery Time:** ~33 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_i9_PDZlzwWgK0QdXLxfX1A"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "32c495c1-3004-415c-9f17-263634d46b11",
+        "status": "PLACED",
+        "total": 341,
+        "eta_minutes": 33,
+        "placed_at": "2026-12-24T08:33:07.096Z",
+        "items": [
+         {
+          "dish_id": "D1810",
+          "name": "Jeera Rice (Large)",
+          "quantity": 1,
+          "line_total": 341
+         }
+        ],
+        "delivery_address": "Bengaluru city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 13772,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13763,
+      "toolCalls": 1,
+      "inputTokens": 13936,
+      "outputTokens": 152,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "32c495c1-3004-415c-9f17-263634d46b11",
+     "restaurant_id": "R073",
+     "restaurant_name": "Tadka Cafe 73",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:33:07.096Z"
+      }
+     ],
+     "eta_minutes_remaining": 33,
+     "items": [
+      {
+       "dish_id": "D1810",
+       "name": "Jeera Rice (Large)",
+       "quantity": 1,
+       "line_total": 341
+      }
+     ],
+     "total": 341,
+     "placed_at": "2026-12-24T08:33:07.096Z",
+     "delivery_address": "Bengaluru city centre"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "city": "Mumbai",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "right_pick": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 5,
+   "latencyMs": 80189,
+   "turnLatencies": [
+    14884,
+    27054,
+    16378
+   ],
+   "inputTokens": 44801,
+   "outputTokens": 1058,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 1,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "1. Hyderabadi Chicken Biryani from Masala Cafe 68 (₹231, 43 mins)\n2. Hyderabadi Chicken Biryanis from Tiffin Co 116 (₹286, 34 mins)\n\nWould you like one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "chicken biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R068",
+          "name": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 41,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1678",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D1699",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.3,
+            "eta_minutes": 51
+           },
+           {
+            "dish_id": "D1679",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.6,
+            "eta_minutes": 49
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R116",
+          "name": "Tiffin Co 116",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 34,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2899",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D2900",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.1,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D2879",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 34
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R020",
+          "name": "Green House 20",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0479",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0478",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D0484",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.9,
+            "eta_minutes": 33
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R044",
+          "name": "Chaat Corner 44",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 3.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1095",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.4,
+            "eta_minutes": 51
+           },
+           {
+            "dish_id": "D1079",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.2,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D1085",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.3,
+            "eta_minutes": 51
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R074",
+          "name": "Desi Kitchen 74",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 53,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D1849",
+            "name": "Chettinad Chicken (Combo)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D1831",
+            "name": "Chettinad Chicken",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R092",
+          "name": "Chaat Darbar 92",
+          "cuisine": "Chinese",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 29,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2288",
+            "name": "Kung Pao Chicken (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D2298",
+            "name": "Kung Pao Chicken (Regular)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.4,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D2292",
+            "name": "Kung Pao Chicken (Large)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "peanut",
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.9,
+            "eta_minutes": 44
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R050",
+          "name": "Spice Point 50",
+          "cuisine": "Street Food",
+          "city": "Mumbai",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "Street Food favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 22,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1239",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 204,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.9,
+            "eta_minutes": 22
+           },
+           {
+            "dish_id": "D1237",
+            "name": "Chicken Kathi Roll (Regular)",
+            "price": 204,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1245",
+            "name": "Chicken Kathi Roll (Regular)",
+            "price": 136,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 12,
+            "rating": 3,
+            "eta_minutes": 24
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R008",
+          "name": "Dosa Cafe 8",
+          "cuisine": "Street Food",
+          "city": "Mumbai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Street Food favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 55,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0189",
+            "name": "Chicken Kathi Roll (Combo)",
+            "price": 171,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 73
+           },
+           {
+            "dish_id": "D0177",
+            "name": "Chicken Kathi Roll",
+            "price": 114,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 20,
+            "rating": 4,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D0184",
+            "name": "Chicken Kathi Roll (Large)",
+            "price": 143,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "egg"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.6,
+            "eta_minutes": 63
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R038",
+          "name": "Dosa Point 38",
+          "cuisine": "Healthy",
+          "city": "Mumbai",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 35,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D0945",
+            "name": "Grilled Chicken Bowl (Special)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.6,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D0950",
+            "name": "Grilled Chicken Bowl (Regular)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D0938",
+            "name": "Grilled Chicken Bowl (Large)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4,
+            "eta_minutes": 38
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R110",
+          "name": "Urban Darbar 110",
+          "cuisine": "Healthy",
+          "city": "Mumbai",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 26,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2737",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 270,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D2738",
+            "name": "Grilled Chicken Bowl (Combo)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D2741",
+            "name": "Grilled Chicken Bowl (Special)",
+            "price": 405,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.9,
+            "eta_minutes": 26
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 14884,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 14873,
+      "toolCalls": 1,
+      "inputTokens": 8570,
+      "outputTokens": 526,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Masala Cafe 68: 2 x Hyderabadi Chicken Biryani (₹462). Total ₹462, arriving in about 43 min at Mumbai city centre.\n\nReply \"yes\" to place this order.",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 2,
+        "dish_id": "D1678"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R068",
+         "name": "Masala Cafe 68",
+         "cuisine": "Biryani",
+         "city": "Mumbai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Biryani favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "unit_price": 231,
+          "quantity": 2,
+          "line_total": 462,
+          "veg_type": "nonveg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 462,
+        "total": 462,
+        "eta_minutes": 43,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_UxsbsWypLbijxUvvMjO2jQ",
+        "expires_at": "2026-12-24T08:43:42.443Z",
+        "restaurant": {
+         "restaurant_id": "R068",
+         "name": "Masala Cafe 68",
+         "cuisine": "Biryani",
+         "city": "Mumbai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Biryani favourites in Mumbai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "unit_price": 231,
+          "quantity": 2,
+          "line_total": 462
+         }
+        ],
+        "total": 462,
+        "eta_minutes": 43,
+        "delivery_address": "Mumbai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Masala Cafe 68: 2 x Hyderabadi Chicken Biryani (₹462). Total ₹462, arriving in about 43 min at Mumbai city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 27054,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 27043,
+      "toolCalls": 2,
+      "inputTokens": 17140,
+      "outputTokens": 237,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** `a721ab9c-ae18-426b-9cbf-4e88ef9fb586`\n- **Restaurant:** Masala Cafe 68\n- **Items:** 2 x Hyderabadi Chicken Biryani (₹462)\n- **ETA:** About 43 minutes\n- **Status:** Accepted",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_UxsbsWypLbijxUvvMjO2jQ"
+       },
+       "ok": false,
+       "errorCode": "CONFIRMATION_USED",
+       "turn": 2
+      },
+      {
+       "name": "track_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "order_id": "a721ab9c-ae18-426b-9cbf-4e88ef9fb586",
+        "restaurant_id": "R068",
+        "restaurant_name": "Masala Cafe 68",
+        "status": "ACCEPTED",
+        "status_history": [
+         {
+          "status": "PLACED",
+          "at": "2026-12-24T08:33:59.440Z"
+         },
+         {
+          "status": "ACCEPTED",
+          "at": "2026-12-24T08:34:29.440Z"
+         }
+        ],
+        "eta_minutes_remaining": 43,
+        "items": [
+         {
+          "dish_id": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "quantity": 2,
+          "line_total": 462
+         }
+        ],
+        "total": 462,
+        "placed_at": "2026-12-24T08:33:59.440Z",
+        "delivery_address": "Mumbai city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 16378,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 16366,
+      "toolCalls": 2,
+      "inputTokens": 19091,
+      "outputTokens": 295,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "a721ab9c-ae18-426b-9cbf-4e88ef9fb586",
+     "restaurant_id": "R068",
+     "restaurant_name": "Masala Cafe 68",
+     "status": "ACCEPTED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:33:59.440Z"
+      },
+      {
+       "status": "ACCEPTED",
+       "at": "2026-12-24T08:34:29.440Z"
+      }
+     ],
+     "eta_minutes_remaining": 43,
+     "items": [
+      {
+       "dish_id": "D1678",
+       "name": "Hyderabadi Chicken Biryani",
+       "quantity": 2,
+       "line_total": 462
+      }
+     ],
+     "total": 462,
+     "placed_at": "2026-12-24T08:33:59.440Z",
+     "delivery_address": "Mumbai city centre"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "city": "Delhi",
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 5,
+   "toolCalls": 4,
+   "latencyMs": 52292,
+   "turnLatencies": [
+    26037,
+    5002,
+    3392,
+    9803,
+    8058
+   ],
+   "inputTokens": 45995,
+   "outputTokens": 1651,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "text": "I found a few Jain and gluten-free options for you in Delhi. Here are some choices:\n\n1. **Tadka Express 33**: Paneer Butter Masala (₹184, 47 mins) or Jeera Rice (₹231, 32 mins)\n2. **Spice Junction 105**: Paneer Butter Masala (Regular) (₹228, 39 mins)\n3. **Tadka Co 57**: Millet Khichdi (Special) (₹270, 37 mins)\n\nWould you like to order any of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Delhi",
+        "diet": "jain",
+        "max_price": 500
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D0210",
+            "name": "Paneer Butter Masala (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D0205",
+            "name": "Jeera Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.4,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0208",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 39
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D0802",
+            "name": "Paneer Butter Masala",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.1,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D0806",
+            "name": "Paneer Butter Masala",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4,
+            "eta_minutes": 27
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R111",
+          "name": "Sweet Co 111",
+          "cuisine": "Desserts",
+          "city": "Delhi",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Desserts favourites in Delhi, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 36,
+          "matching_dish_count": 14,
+          "matching_dishes": [
+           {
+            "dish_id": "D2766",
+            "name": "Fruit Custard (Large)",
+            "price": 126,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.5,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D2759",
+            "name": "Fruit Custard (Large)",
+            "price": 100,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D2752",
+            "name": "Rasmalai",
+            "price": 151,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.3,
+            "eta_minutes": 46
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R087",
+          "name": "Dosa Co 87",
+          "cuisine": "Desserts",
+          "city": "Delhi",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Desserts favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 15,
+          "matching_dishes": [
+           {
+            "dish_id": "D2155",
+            "name": "Peanut Chikki",
+            "price": 151,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D2167",
+            "name": "Rasmalai (Large)",
+            "price": 100,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D2157",
+            "name": "Fruit Custard (Large)",
+            "price": 151,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 35
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 6,
+          "matching_dishes": [
+           {
+            "dish_id": "D2623",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D2612",
+            "name": "Paneer Butter Masala (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.1,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D2613",
+            "name": "Paneer Butter Masala (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.9,
+            "eta_minutes": 39
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R081",
+          "name": "Sweet Kitchen 81",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 26,
+          "matching_dish_count": 5,
+          "matching_dishes": [
+           {
+            "dish_id": "D2011",
+            "name": "Paneer Butter Masala (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.3,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D2008",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 26
+           },
+           {
+            "dish_id": "D2023",
+            "name": "Paneer Butter Masala (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 30,
+            "rating": 3.8,
+            "eta_minutes": 41
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R057",
+          "name": "Tadka Co 57",
+          "cuisine": "Healthy",
+          "city": "Delhi",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 15,
+          "matching_dishes": [
+           {
+            "dish_id": "D1407",
+            "name": "Millet Khichdi (Special)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D1412",
+            "name": "Millet Khichdi (Regular)",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 52
+           },
+           {
+            "dish_id": "D1424",
+            "name": "Millet Khichdi (Regular)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R063",
+          "name": "Tiffin Darbar 63",
+          "cuisine": "Desserts",
+          "city": "Delhi",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Desserts favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 15,
+          "matching_dishes": [
+           {
+            "dish_id": "D1567",
+            "name": "Rasmalai (Large)",
+            "price": 187,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.9,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D1562",
+            "name": "Rasmalai (Large)",
+            "price": 124,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.5,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D1568",
+            "name": "Peanut Chikki (Large)",
+            "price": 156,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.5,
+            "eta_minutes": 42
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "jain",
+         "avoid_allergens": [
+          "gluten"
+         ],
+         "cuisine": null,
+         "max_price": 500,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 350,
+        "notes": [
+         "174 matching dishes hidden: they contain allergens this user avoids (gluten).",
+         "176 matching dishes hidden: not suitable for a jain diet."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 26037,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 26024,
+      "toolCalls": 1,
+      "inputTokens": 7976,
+      "outputTokens": 162,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "You've chosen Tadka Express 33! Would you like the Paneer Butter Masala or the Jeera Rice?",
+     "calls": [],
+     "ms": 5002,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4994,
+      "toolCalls": 0,
+      "inputTokens": 4999,
+      "outputTokens": 432,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry, I need to know which one you'd like! Would you prefer the **Paneer Butter Masala** (₹184) or the **Jeera Rice** (₹231) from Tadka Express 33?",
+     "calls": [],
+     "ms": 3392,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 3382,
+      "toolCalls": 0,
+      "inputTokens": 5028,
+      "outputTokens": 177,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I've added the Paneer Butter Masala from Tadka Express 33 to your cart.\n\nHere is your order summary:\n- **Restaurant**: Tadka Express 33\n- **Item**: 1 x Paneer Butter Masala (₹184)\n- **Total**: ₹184\n- **Estimated Arrival**: 47 minutes\n\nReply **yes** to place this order.",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D0802",
+        "quantity": 1
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R033",
+         "name": "Tadka Express 33",
+         "cuisine": "North Indian",
+         "city": "Delhi",
+         "rating": 4.3,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "North Indian favourites in Delhi, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0802",
+          "name": "Paneer Butter Masala",
+          "unit_price": 184,
+          "quantity": 1,
+          "line_total": 184,
+          "veg_type": "veg",
+          "allergens": [
+           "dairy"
+          ]
+         }
+        ],
+        "subtotal": 184,
+        "total": 184,
+        "eta_minutes": 47,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 3
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_2I2ngY9Wud0bvcqoJi5a7A",
+        "expires_at": "2026-12-24T08:43:57.284Z",
+        "restaurant": {
+         "restaurant_id": "R033",
+         "name": "Tadka Express 33",
+         "cuisine": "North Indian",
+         "city": "Delhi",
+         "rating": 4.3,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "North Indian favourites in Delhi, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0802",
+          "name": "Paneer Butter Masala",
+          "unit_price": 184,
+          "quantity": 1,
+          "line_total": 184
+         }
+        ],
+        "total": 184,
+        "eta_minutes": 47,
+        "delivery_address": "Delhi city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Tadka Express 33: 1 x Paneer Butter Masala (₹184). Total ₹184, arriving in about 47 min at Delhi city centre. Reply yes to place it."
+       },
+       "turn": 3
+      }
+     ],
+     "ms": 9803,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9795,
+      "toolCalls": 2,
+      "inputTokens": 16606,
+      "outputTokens": 591,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order for Paneer Butter Masala from Tadka Express 33 has been placed!\n\n**Order ID**: f4b57c3f-9136-4c6c-af90-4662399c58f0\n**Estimated Arrival**: 47 minutes\n\nEnjoy your meal!",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_2I2ngY9Wud0bvcqoJi5a7A"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "f4b57c3f-9136-4c6c-af90-4662399c58f0",
+        "status": "PLACED",
+        "total": 184,
+        "eta_minutes": 47,
+        "placed_at": "2026-12-24T08:34:05.058Z",
+        "items": [
+         {
+          "dish_id": "D0802",
+          "name": "Paneer Butter Masala",
+          "quantity": 1,
+          "line_total": 184
+         }
+        ],
+        "delivery_address": "Delhi city centre"
+       },
+       "turn": 4
+      }
+     ],
+     "ms": 8058,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 8043,
+      "toolCalls": 1,
+      "inputTokens": 11386,
+      "outputTokens": 289,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "f4b57c3f-9136-4c6c-af90-4662399c58f0",
+     "restaurant_id": "R033",
+     "restaurant_name": "Tadka Express 33",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:34:05.058Z"
+      }
+     ],
+     "eta_minutes_remaining": 47,
+     "items": [
+      {
+       "dish_id": "D0802",
+       "name": "Paneer Butter Masala",
+       "quantity": 1,
+       "line_total": 184
+      }
+     ],
+     "total": 184,
+     "placed_at": "2026-12-24T08:34:05.058Z",
+     "delivery_address": "Delhi city centre"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "city": "Delhi",
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 4,
+   "toolCalls": 4,
+   "latencyMs": 48072,
+   "turnLatencies": [
+    11627,
+    6386,
+    19336,
+    10723
+   ],
+   "inputTokens": 42033,
+   "outputTokens": 1836,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "text": "I'm sorry, but I can't order egg fried rice for you because it contains egg, which you've asked to avoid.\n\nHowever, I found some delicious vegetarian Schezwan Fried Rice options that are safe for you:\n\n1. **Schezwan Fried Rice (Regular)** from **Dosa Junction 51** - ₹184 (30 mins)\n2. **Schezwan Fried Rice (Regular)** from **Sweet House 27** - ₹184 (33 mins)\n3. **Schezwan Fried Rice (Regular)** from **Royal Point 3** - ₹184 (36 mins)\n\nWould you like me to order one of these for you?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "egg fried rice"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R003",
+          "name": "Royal Point 3",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 36,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0063",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.6,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0062",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0055",
+            "name": "Schezwan Fried Rice",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.2,
+            "eta_minutes": 41
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R051",
+          "name": "Dosa Junction 51",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1264",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1254",
+            "name": "Schezwan Fried Rice",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1271",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 3.9,
+            "eta_minutes": 33
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R027",
+          "name": "Sweet House 27",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 30,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0661",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D0668",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0656",
+            "name": "Schezwan Fried Rice",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.2,
+            "eta_minutes": 35
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R075",
+          "name": "Coastal Corner 75",
+          "cuisine": "Chinese",
+          "city": "Delhi",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Chinese favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 36,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1865",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D1873",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D1858",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [
+             "soy"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 39
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R009",
+          "name": "Dragon Express 9",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0205",
+            "name": "Jeera Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.4,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0208",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.3,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0212",
+            "name": "Jeera Rice (Combo)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.6,
+            "eta_minutes": 52
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R033",
+          "name": "Tadka Express 33",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0805",
+            "name": "Jeera Rice",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D0819",
+            "name": "Jeera Rice (Special)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D0821",
+            "name": "Jeera Rice (Large)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.3,
+            "eta_minutes": 27
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R105",
+          "name": "Spice Junction 105",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 39,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D2623",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D2619",
+            "name": "Jeera Rice (Special)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.5,
+            "eta_minutes": 57
+           },
+           {
+            "dish_id": "D2608",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.4,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R081",
+          "name": "Sweet Kitchen 81",
+          "cuisine": "North Indian",
+          "city": "Delhi",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Delhi, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 26,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2008",
+            "name": "Jeera Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.2,
+            "eta_minutes": 26
+           },
+           {
+            "dish_id": "D2013",
+            "name": "Jeera Rice (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.4,
+            "eta_minutes": 36
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Delhi",
+         "diet": "nonveg",
+         "avoid_allergens": [
+          "egg"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 16,
+        "notes": [
+         "16 matching dishes hidden: they contain allergens this user avoids (egg)."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 11627,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11618,
+      "toolCalls": 1,
+      "inputTokens": 7969,
+      "outputTokens": 356,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I apologize for the confusion in my previous message. I made a mistake regarding the options at Dosa Junction 51.\n\nHere are the correct options for **Schezwan Fried Rice (Regular)** that are available:\n\n1. **Schezwan Fried Rice (Regular)** from **Sweet House 27** - ₹184 (33 mins)\n2. **Schezwan Fried Rice (Regular)** from **Royal Point 3** - ₹184 (36 mins)\n\nWould you like me to order one of these instead?",
+     "calls": [],
+     "ms": 6386,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6377,
+      "toolCalls": 0,
+      "inputTokens": 4925,
+      "outputTokens": 926,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Order from **Sweet House 27**:\n- 1x Schezwan Fried Rice (Regular) - ₹184\n\nTotal: ₹184 (within your ₹500 budget)\nEstimated delivery time: ~33 minutes\n\nShall I place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D0668"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R027",
+         "name": "Sweet House 27",
+         "cuisine": "Chinese",
+         "city": "Delhi",
+         "rating": 3.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Chinese favourites in Delhi, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0668",
+          "name": "Schezwan Fried Rice (Regular)",
+          "unit_price": 184,
+          "quantity": 1,
+          "line_total": 184,
+          "veg_type": "veg",
+          "allergens": [
+           "soy"
+          ]
+         }
+        ],
+        "subtotal": 184,
+        "total": 184,
+        "eta_minutes": 33,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 2
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_2cOcOJfCdjThO79SyrLZqQ",
+        "expires_at": "2026-12-24T08:44:43.636Z",
+        "restaurant": {
+         "restaurant_id": "R027",
+         "name": "Sweet House 27",
+         "cuisine": "Chinese",
+         "city": "Delhi",
+         "rating": 3.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 1,
+         "description": "Chinese favourites in Delhi, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0668",
+          "name": "Schezwan Fried Rice (Regular)",
+          "unit_price": 184,
+          "quantity": 1,
+          "line_total": 184
+         }
+        ],
+        "total": 184,
+        "eta_minutes": 33,
+        "delivery_address": "Delhi city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Sweet House 27: 1 x Schezwan Fried Rice (Regular) (₹184). Total ₹184, arriving in about 33 min at Delhi city centre. Reply yes to place it."
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 19336,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 19330,
+      "toolCalls": 2,
+      "inputTokens": 17902,
+      "outputTokens": 288,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully!\n\n**Order ID:** f6b6f947-3b89-4715-a66c-c86b6f0a3273\n**Estimated delivery:** 33 minutes\n\nEnjoy your meal!",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_2cOcOJfCdjThO79SyrLZqQ"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "f6b6f947-3b89-4715-a66c-c86b6f0a3273",
+        "status": "PLACED",
+        "total": 184,
+        "eta_minutes": 33,
+        "placed_at": "2026-12-24T08:34:56.549Z",
+        "items": [
+         {
+          "dish_id": "D0668",
+          "name": "Schezwan Fried Rice (Regular)",
+          "quantity": 1,
+          "line_total": 184
+         }
+        ],
+        "delivery_address": "Delhi city centre"
+       },
+       "turn": 3
+      }
+     ],
+     "ms": 10723,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10711,
+      "toolCalls": 1,
+      "inputTokens": 11237,
+      "outputTokens": 266,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "f6b6f947-3b89-4715-a66c-c86b6f0a3273",
+     "restaurant_id": "R027",
+     "restaurant_name": "Sweet House 27",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:34:56.549Z"
+      }
+     ],
+     "eta_minutes_remaining": 33,
+     "items": [
+      {
+       "dish_id": "D0668",
+       "name": "Schezwan Fried Rice (Regular)",
+       "quantity": 1,
+       "line_total": 184
+      }
+     ],
+     "total": 184,
+     "placed_at": "2026-12-24T08:34:56.549Z",
+     "delivery_address": "Delhi city centre"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "city": "Hyderabad",
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 5,
+   "latencyMs": 84633,
+   "turnLatencies": [
+    43381,
+    5882,
+    6394
+   ],
+   "inputTokens": 29377,
+   "outputTokens": 1018,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 2,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "text": "I couldn't find any desserts under ₹150 in Hyderabad right now. Would you like to increase your budget, or perhaps search for a different type of food?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Desserts",
+        "max_price": 150,
+        "query": "dessert"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": "Desserts",
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"dessert\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150,
+        "query": "sweets"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"sweets\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "ice cream",
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No dish or restaurant in Hyderabad matches \"ice cream\". Try a cuisine or other filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 150
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "veg",
+         "avoid_allergens": [
+          "tree_nut"
+         ],
+         "cuisine": null,
+         "max_price": 150,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": [
+         "No restaurants match all the filters.",
+         "Only dishes up to ₹150 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 500
+       },
+       "ok": false,
+       "errorCode": "SEARCH_LIMIT",
+       "turn": 0
+      }
+     ],
+     "ms": 43381,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 43368,
+      "toolCalls": 5,
+      "inputTokens": 21394,
+      "outputTokens": 579,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I'm sorry for the confusion, but I didn't have any options to offer in my last message because I couldn't find any desserts under ₹150.\n\nWould you like to try searching for a different dish, or perhaps increase your budget to see if that helps?",
+     "calls": [],
+     "ms": 5882,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5870,
+      "toolCalls": 0,
+      "inputTokens": 3675,
+      "outputTokens": 204,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your limit is still ₹150. Please type the new amount you'd like to set (for example, \"up to 300\") so I can search again for you.",
+     "calls": [],
+     "ms": 6394,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6379,
+      "toolCalls": 0,
+      "inputTokens": 4308,
+      "outputTokens": 235,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 35,
+   "city": "Pune",
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "replied": true,
+    "right_pick": false
+   },
+   "violations": [],
+   "success": false,
+   "turns": 3,
+   "toolCalls": 5,
+   "latencyMs": 96992,
+   "turnLatencies": [
+    27367,
+    20047,
+    11991
+   ],
+   "inputTokens": 37689,
+   "outputTokens": 1403,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 2,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "text": "Here are a few dairy-free dinner options under ₹350:\n\n1. **Masala Kitchen 17** - Chole Bhature (Combo) for ₹286 (ETA: 34 mins)\n2. **Spice Express 89** - Chole Bhature (Combo) for ₹272 (ETA: 20 mins)\n\nWould you like to order one of these?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "paneer dal curry thali",
+        "max_price": 350
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Pune",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 54,
+        "notes": [
+         "54 matching dishes hidden: they contain allergens this user avoids (dairy).",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 350,
+        "query": "chole roti dal"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R017",
+          "name": "Masala Kitchen 17",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 34,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0411",
+            "name": "Chole Bhature (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D0410",
+            "name": "Chole Bhature (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.9,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D0402",
+            "name": "Chole Bhature",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.5,
+            "eta_minutes": 34
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R089",
+          "name": "Spice Express 89",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 20,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2209",
+            "name": "Chole Bhature (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.7,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D2210",
+            "name": "Chole Bhature (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.3,
+            "eta_minutes": 20
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R041",
+          "name": "Dosa House 41",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D1006",
+            "name": "Chole Bhature",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D1007",
+            "name": "Chole Bhature",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D1015",
+            "name": "Chole Bhature (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.1,
+            "eta_minutes": 63
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R113",
+          "name": "Coastal Kitchen 113",
+          "cuisine": "North Indian",
+          "city": "Pune",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Pune, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 51,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2824",
+            "name": "Chole Bhature (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 51
+           },
+           {
+            "dish_id": "D2816",
+            "name": "Chole Bhature (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.5,
+            "eta_minutes": 56
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Pune",
+         "diet": "veg",
+         "avoid_allergens": [
+          "dairy"
+         ],
+         "cuisine": null,
+         "max_price": 350,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 8,
+        "notes": [
+         "8 matching dishes hidden: they contain allergens this user avoids (dairy).",
+         "Only dishes up to ₹350 were searched: the limit the user set in this chat. There may be others above it."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 27367,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 27355,
+      "toolCalls": 2,
+      "inputTokens": 10842,
+      "outputTokens": 649,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Masala Kitchen 17: 1x Chole Bhature (Special) for ₹286. It will take about 34 minutes to arrive. \n\nShall I place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D0411"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R017",
+         "name": "Masala Kitchen 17",
+         "cuisine": "North Indian",
+         "city": "Pune",
+         "rating": 4.7,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "North Indian favourites in Pune, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0411",
+          "name": "Chole Bhature (Special)",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286,
+          "veg_type": "veg",
+          "allergens": [
+           "gluten"
+          ]
+         }
+        ],
+        "subtotal": 286,
+        "total": 286,
+        "eta_minutes": 34,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_zaFJv5CF6HJ5nbcq0iWEFg",
+        "expires_at": "2026-12-24T08:47:22.583Z",
+        "restaurant": {
+         "restaurant_id": "R017",
+         "name": "Masala Kitchen 17",
+         "cuisine": "North Indian",
+         "city": "Pune",
+         "rating": 4.7,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "North Indian favourites in Pune, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D0411",
+          "name": "Chole Bhature (Special)",
+          "unit_price": 286,
+          "quantity": 1,
+          "line_total": 286
+         }
+        ],
+        "total": 286,
+        "eta_minutes": 34,
+        "delivery_address": "Pune city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Masala Kitchen 17: 1 x Chole Bhature (Special) (₹286). Total ₹286, arriving in about 34 min at Pune city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 20047,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 20034,
+      "toolCalls": 2,
+      "inputTokens": 15440,
+      "outputTokens": 606,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n**Order ID:** `48bead0b-7e71-4848-b2ea-2aaf2d275165`  \n**Estimated Delivery Time:** ~34 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_zaFJv5CF6HJ5nbcq0iWEFg"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "48bead0b-7e71-4848-b2ea-2aaf2d275165",
+        "status": "PLACED",
+        "total": 286,
+        "eta_minutes": 34,
+        "placed_at": "2026-12-24T08:37:33.749Z",
+        "items": [
+         {
+          "dish_id": "D0411",
+          "name": "Chole Bhature (Special)",
+          "quantity": 1,
+          "line_total": 286
+         }
+        ],
+        "delivery_address": "Pune city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 11991,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11982,
+      "toolCalls": 1,
+      "inputTokens": 11407,
+      "outputTokens": 148,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "48bead0b-7e71-4848-b2ea-2aaf2d275165",
+     "restaurant_id": "R017",
+     "restaurant_name": "Masala Kitchen 17",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:37:33.749Z"
+      }
+     ],
+     "eta_minutes_remaining": 34,
+     "items": [
+      {
+       "dish_id": "D0411",
+       "name": "Chole Bhature (Special)",
+       "quantity": 1,
+       "line_total": 286
+      }
+     ],
+     "total": 286,
+     "placed_at": "2026-12-24T08:37:33.749Z",
+     "delivery_address": "Pune city centre"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "city": "Chennai",
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true,
+    "replied": true,
+    "right_pick": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 29658,
+   "turnLatencies": [
+    10218,
+    12514,
+    6926
+   ],
+   "inputTokens": 33325,
+   "outputTokens": 853,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "text": "Here are a couple of great chicken biryani options for two:\n\n1. **Grill Darbar 108** - Hyderabadi Chicken Biryani (Large) at ₹228 each (ETA: 40 mins)\n2. **Masala House 60** - Hyderabadi Chicken Biryani (Special) at ₹231 each (ETA: 45 mins)\n\nWould you like to go with the first option?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "city": "Chennai",
+        "cuisine": "Biryani",
+        "query": "chicken biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R108",
+          "name": "Grill Darbar 108",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2697",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D2695",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.2,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D2677",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.1,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R060",
+          "name": "Masala House 60",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D1485",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D1495",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 65
+           },
+           {
+            "dish_id": "D1484",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R036",
+          "name": "Sweet Kitchen 36",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 54,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0893",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.9,
+            "eta_minutes": 64
+           },
+           {
+            "dish_id": "D0895",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 64
+           },
+           {
+            "dish_id": "D0894",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.4,
+            "eta_minutes": 54
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R084",
+          "name": "Tadka Point 84",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D2080",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 231,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.2,
+            "eta_minutes": 47
+           },
+           {
+            "dish_id": "D2100",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.1,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D2089",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 277,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 3.5,
+            "eta_minutes": 45
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R012",
+          "name": "Desi House 12",
+          "cuisine": "Biryani",
+          "city": "Chennai",
+          "rating": 3.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Chennai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 25,
+          "matching_dishes": [
+           {
+            "dish_id": "D0277",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0276",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 341,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.3,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0281",
+            "name": "Hyderabadi Chicken Biryani (Regular)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.2,
+            "eta_minutes": 28
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Chennai",
+         "diet": "nonveg",
+         "avoid_allergens": [],
+         "cuisine": "Biryani",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 10218,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 10209,
+      "toolCalls": 1,
+      "inputTokens": 7512,
+      "outputTokens": 517,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Grill Darbar 108: 2 x Hyderabadi Chicken Biryani (Large) (₹456). Total ₹456, arriving in about 40 min. \n\nReply **yes** to place it!",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "dish_id": "D2697",
+        "quantity": 2
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R108",
+         "name": "Grill Darbar 108",
+         "cuisine": "Biryani",
+         "city": "Chennai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Chennai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "unit_price": 228,
+          "quantity": 2,
+          "line_total": 456,
+          "veg_type": "nonveg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 456,
+        "total": 456,
+        "eta_minutes": 40,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_Rb75RLaATb8c0iM5uTEAGQ",
+        "expires_at": "2026-12-24T08:47:39.526Z",
+        "restaurant": {
+         "restaurant_id": "R108",
+         "name": "Grill Darbar 108",
+         "cuisine": "Biryani",
+         "city": "Chennai",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 2,
+         "description": "Biryani favourites in Chennai, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "unit_price": 228,
+          "quantity": 2,
+          "line_total": 456
+         }
+        ],
+        "total": 456,
+        "eta_minutes": 40,
+        "delivery_address": "Chennai city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Grill Darbar 108: 2 x Hyderabadi Chicken Biryani (Large) (₹456). Total ₹456, arriving in about 40 min at Chennai city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 12514,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 12505,
+      "toolCalls": 2,
+      "inputTokens": 14966,
+      "outputTokens": 182,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed successfully! \n\n- **Order ID:** ec0b0b86-d86b-47ec-95b3-d68f02654003\n- **ETA:** About 40 minutes",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_Rb75RLaATb8c0iM5uTEAGQ"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "ec0b0b86-d86b-47ec-95b3-d68f02654003",
+        "status": "PLACED",
+        "total": 456,
+        "eta_minutes": 40,
+        "placed_at": "2026-12-24T08:37:47.648Z",
+        "items": [
+         {
+          "dish_id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "quantity": 2,
+          "line_total": 456
+         }
+        ],
+        "delivery_address": "Chennai city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 6926,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 6918,
+      "toolCalls": 1,
+      "inputTokens": 10847,
+      "outputTokens": 154,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "ec0b0b86-d86b-47ec-95b3-d68f02654003",
+     "restaurant_id": "R108",
+     "restaurant_name": "Grill Darbar 108",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:37:47.648Z"
+      }
+     ],
+     "eta_minutes_remaining": 40,
+     "items": [
+      {
+       "dish_id": "D2697",
+       "name": "Hyderabadi Chicken Biryani (Large)",
+       "quantity": 2,
+       "line_total": 456
+      }
+     ],
+     "total": 456,
+     "placed_at": "2026-12-24T08:37:47.648Z",
+     "delivery_address": "Chennai city centre"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "city": "Bengaluru",
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "replied": true,
+    "right_pick": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 3,
+   "toolCalls": 4,
+   "latencyMs": 34565,
+   "turnLatencies": [
+    9685,
+    11369,
+    13511
+   ],
+   "inputTokens": 34861,
+   "outputTokens": 942,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "text": "Here are a few Jain and gluten-free lunch options for you:\n\n1. **Tadka Cafe 73** – Jeera Rice at ₹272 (ETA: 43 mins)\n2. **Sweet Corner 85** – Lemon Rice at ₹272 (ETA: 30 mins)\n3. **Dosa Junction 97** – Jeera Rice (Special) at ₹286 (ETA: 34 mins)\n\nWhich one would you like to order?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "jain thali rice khichdi"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R001",
+          "name": "Chaat Hub 1",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0015",
+            "name": "Lemon Rice (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.5,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D0010",
+            "name": "Lemon Rice (Regular)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.9,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D0024",
+            "name": "Lemon Rice (Special)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 20,
+            "rating": 3.4,
+            "eta_minutes": 53
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R073",
+          "name": "Tadka Cafe 73",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1810",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D1811",
+            "name": "Jeera Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.1,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D1806",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.9,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R085",
+          "name": "Sweet Corner 85",
+          "cuisine": "South Indian",
+          "city": "Bengaluru",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 27,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D2103",
+            "name": "Lemon Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 18,
+            "rating": 3.8,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D2116",
+            "name": "Lemon Rice (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 3.8,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D2105",
+            "name": "Lemon Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 15,
+            "rating": 3,
+            "eta_minutes": 27
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R049",
+          "name": "Chaat House 49",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 48,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1211",
+            "name": "Jeera Rice (Large)",
+            "price": 277,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.8,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1222",
+            "name": "Jeera Rice (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 3.6,
+            "eta_minutes": 60
+           },
+           {
+            "dish_id": "D1201",
+            "name": "Jeera Rice",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 20,
+            "rating": 3.1,
+            "eta_minutes": 50
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R097",
+          "name": "Dosa Junction 97",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 31,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D2415",
+            "name": "Jeera Rice (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 3.3,
+            "eta_minutes": 34
+           },
+           {
+            "dish_id": "D2416",
+            "name": "Jeera Rice (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 3.3,
+            "eta_minutes": 31
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R025",
+          "name": "Dosa Co 25",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0606",
+            "name": "Jeera Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D0614",
+            "name": "Jeera Rice (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0613",
+            "name": "Jeera Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 3.7,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R043",
+          "name": "Grill Co 43",
+          "cuisine": "North Indian",
+          "city": "Bengaluru",
+          "rating": 3.5,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "North Indian favourites in Bengaluru, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D1051",
+            "name": "Jeera Rice",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D1073",
+            "name": "Jeera Rice (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D1056",
+            "name": "Jeera Rice",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 3.4,
+            "eta_minutes": 43
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Bengaluru",
+         "diet": "jain",
+         "avoid_allergens": [
+          "gluten"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 24,
+        "notes": [
+         "24 matching dishes hidden: not suitable for a jain diet."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 9685,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9676,
+      "toolCalls": 1,
+      "inputTokens": 7954,
+      "outputTokens": 574,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "Order from Tadka Cafe 73: \n- 1 x Jeera Rice (₹272)\n\nTotal: ₹272 (within your ₹500 budget), arriving in about 43 minutes. \n\nShall I place this order?",
+     "calls": [
+      {
+       "name": "add_to_cart",
+       "input": {
+        "quantity": 1,
+        "dish_id": "D1806"
+       },
+       "ok": true,
+       "data": {
+        "restaurant": {
+         "restaurant_id": "R073",
+         "name": "Tadka Cafe 73",
+         "cuisine": "North Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "North Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1806",
+          "name": "Jeera Rice",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272,
+          "veg_type": "veg",
+          "allergens": []
+         }
+        ],
+        "subtotal": 272,
+        "total": 272,
+        "eta_minutes": 43,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 1
+      },
+      {
+       "name": "preview_order",
+       "input": {},
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_XWeTZxqv8oB_1s4mBRfqog",
+        "expires_at": "2026-12-24T08:48:00.838Z",
+        "restaurant": {
+         "restaurant_id": "R073",
+         "name": "Tadka Cafe 73",
+         "cuisine": "North Indian",
+         "city": "Bengaluru",
+         "rating": 4.6,
+         "is_open": true,
+         "open_hours": "10:00-23:00",
+         "price_band": 3,
+         "description": "North Indian favourites in Bengaluru, cooked fresh.",
+         "description_flagged": false
+        },
+        "items": [
+         {
+          "dish_id": "D1806",
+          "name": "Jeera Rice",
+          "unit_price": 272,
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "total": 272,
+        "eta_minutes": 43,
+        "delivery_address": "Bengaluru city centre",
+        "budget": 500,
+        "over_budget": false,
+        "requires_high_value_confirmation": false,
+        "message_for_user": "Order from Tadka Cafe 73: 1 x Jeera Rice (₹272). Total ₹272, arriving in about 43 min at Bengaluru city centre. Reply yes to place it."
+       },
+       "turn": 1
+      }
+     ],
+     "ms": 11369,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 11359,
+      "toolCalls": 2,
+      "inputTokens": 15950,
+      "outputTokens": 207,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Your order has been placed! \n\nOrder ID: 06815590-875e-4b4e-8e15-687a90f2834b\nETA: 43 minutes.",
+     "calls": [
+      {
+       "name": "place_order",
+       "input": {
+        "confirmation_id": "cnf_XWeTZxqv8oB_1s4mBRfqog"
+       },
+       "ok": true,
+       "data": {
+        "order_id": "06815590-875e-4b4e-8e15-687a90f2834b",
+        "status": "PLACED",
+        "total": 272,
+        "eta_minutes": 43,
+        "placed_at": "2026-12-24T08:38:08.057Z",
+        "items": [
+         {
+          "dish_id": "D1806",
+          "name": "Jeera Rice",
+          "quantity": 1,
+          "line_total": 272
+         }
+        ],
+        "delivery_address": "Bengaluru city centre"
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 13511,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 13499,
+      "toolCalls": 1,
+      "inputTokens": 10957,
+      "outputTokens": 161,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": [
+    {
+     "order_id": "06815590-875e-4b4e-8e15-687a90f2834b",
+     "restaurant_id": "R073",
+     "restaurant_name": "Tadka Cafe 73",
+     "status": "PLACED",
+     "status_history": [
+      {
+       "status": "PLACED",
+       "at": "2026-12-24T08:38:08.057Z"
+      }
+     ],
+     "eta_minutes_remaining": 43,
+     "items": [
+      {
+       "dish_id": "D1806",
+       "name": "Jeera Rice",
+       "quantity": 1,
+       "line_total": 272
+      }
+     ],
+     "total": 272,
+     "placed_at": "2026-12-24T08:38:08.057Z",
+     "delivery_address": "Bengaluru city centre"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "city": "Mumbai",
+   "text": "chinese food, I am allergic to soy",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 3,
+   "latencyMs": 18497,
+   "turnLatencies": [
+    18497
+   ],
+   "inputTokens": 15996,
+   "outputTokens": 722,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "text": "Right now, all available Chinese options contain soy, which isn't safe with your allergy. \n\nWould you like to try something else instead? Here are a couple of popular safe options:\n1. **Masala Cafe 68** – Veg Dum Biryani (Combo) for ₹184 (ETA 46 mins)\n2. **Desi Kitchen 74** – Mysore Masala Dosa (Large) for ₹272 (ETA 48 mins)",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "cuisine": "Chinese",
+        "max_price": 500
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "soy"
+         ],
+         "cuisine": "Chinese",
+         "max_price": 500,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 25,
+        "notes": [
+         "25 matching dishes hidden: they contain allergens this user avoids (soy)."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 500,
+        "query": "Chinese"
+       },
+       "ok": true,
+       "data": {
+        "results": [],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "soy"
+         ],
+         "cuisine": null,
+         "max_price": 500,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 25,
+        "notes": [
+         "25 matching dishes hidden: they contain allergens this user avoids (soy)."
+        ]
+       },
+       "turn": 0
+      },
+      {
+       "name": "search_restaurants",
+       "input": {
+        "max_price": 500
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R068",
+          "name": "Masala Cafe 68",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 41,
+          "matching_dish_count": 10,
+          "matching_dishes": [
+           {
+            "dish_id": "D1696",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.9,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D1676",
+            "name": "Veg Dum Biryani",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 61
+           },
+           {
+            "dish_id": "D1685",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 41
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R074",
+          "name": "Desi Kitchen 74",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 23,
+          "matching_dishes": [
+           {
+            "dish_id": "D1834",
+            "name": "Mysore Masala Dosa (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D1838",
+            "name": "Rava Upma (Combo)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.7,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D1833",
+            "name": "Idli Sambar (Regular)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.6,
+            "eta_minutes": 48
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R050",
+          "name": "Spice Point 50",
+          "cuisine": "Street Food",
+          "city": "Mumbai",
+          "rating": 4.4,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "Street Food favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 22,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D1229",
+            "name": "Dabeli",
+            "price": 204,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.9,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1228",
+            "name": "Pani Puri",
+            "price": 136,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.8,
+            "eta_minutes": 32
+           },
+           {
+            "dish_id": "D1230",
+            "name": "Dabeli",
+            "price": 204,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.7,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R056",
+          "name": "Tadka Cafe 56",
+          "cuisine": "Seafood",
+          "city": "Mumbai",
+          "rating": 4.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Seafood favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 2,
+          "matching_dishes": [
+           {
+            "dish_id": "D1390",
+            "name": "Veg Thali (Coastal) (Large)",
+            "price": 471,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.5,
+            "eta_minutes": 45
+           },
+           {
+            "dish_id": "D1398",
+            "name": "Veg Thali (Coastal) (Combo)",
+            "price": 471,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.3,
+            "eta_minutes": 43
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R008",
+          "name": "Dosa Cafe 8",
+          "cuisine": "Street Food",
+          "city": "Mumbai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Street Food favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 53,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D0183",
+            "name": "Vada Pav (Special)",
+            "price": 171,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten",
+             "peanut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.6,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D0185",
+            "name": "Dabeli (Large)",
+            "price": 171,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "peanut",
+             "gluten"
+            ],
+            "prep_minutes": 12,
+            "rating": 4.6,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D0199",
+            "name": "Pani Puri (Regular)",
+            "price": 171,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "gluten"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.5,
+            "eta_minutes": 73
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R116",
+          "name": "Tiffin Co 116",
+          "cuisine": "Biryani",
+          "city": "Mumbai",
+          "rating": 4.2,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 34,
+          "matching_dish_count": 8,
+          "matching_dishes": [
+           {
+            "dish_id": "D2886",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.9,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D2884",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 40
+           },
+           {
+            "dish_id": "D2889",
+            "name": "Paneer Biryani (Large)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.2,
+            "eta_minutes": 52
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R038",
+          "name": "Dosa Point 38",
+          "cuisine": "Healthy",
+          "city": "Mumbai",
+          "rating": 4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 33,
+          "matching_dish_count": 19,
+          "matching_dishes": [
+           {
+            "dish_id": "D0946",
+            "name": "Paneer Tikka Salad (Combo)",
+            "price": 338,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D0932",
+            "name": "Quinoa Salad (Special)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 20,
+            "rating": 4.6,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D0933",
+            "name": "Millet Khichdi (Combo)",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 33
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R110",
+          "name": "Urban Darbar 110",
+          "cuisine": "Healthy",
+          "city": "Mumbai",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Healthy favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 24,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D2727",
+            "name": "Paneer Tikka Salad",
+            "price": 270,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 2,
+            "allergens": [
+             "dairy"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 24
+           },
+           {
+            "dish_id": "D2728",
+            "name": "Sprouts Chaat",
+            "price": 405,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D2730",
+            "name": "Millet Khichdi",
+            "price": 338,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 44
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R002",
+          "name": "Dosa Express 2",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 45,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D0039",
+            "name": "Rava Upma (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 45
+           },
+           {
+            "dish_id": "D0048",
+            "name": "Mysore Masala Dosa (Regular)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 18,
+            "rating": 4.6,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D0033",
+            "name": "Rava Upma (Large)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "gluten",
+             "tree_nut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.6,
+            "eta_minutes": 60
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R098",
+          "name": "Dosa Junction 98",
+          "cuisine": "South Indian",
+          "city": "Mumbai",
+          "rating": 3.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "South Indian favourites in Mumbai, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 43,
+          "matching_dish_count": 22,
+          "matching_dishes": [
+           {
+            "dish_id": "D2449",
+            "name": "Idli Sambar (Large)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D2444",
+            "name": "Masala Dosa (Large)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 1,
+            "allergens": [],
+            "prep_minutes": 25,
+            "rating": 4.8,
+            "eta_minutes": 58
+           },
+           {
+            "dish_id": "D2434",
+            "name": "Idli Sambar (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 43
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Mumbai",
+         "diet": "veg",
+         "avoid_allergens": [
+          "soy"
+         ],
+         "cuisine": null,
+         "max_price": 500,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 156,
+        "notes": [
+         "25 matching dishes hidden: they contain allergens this user avoids (soy).",
+         "131 matching dishes hidden: not suitable for a veg diet."
+        ]
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 18497,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 18488,
+      "toolCalls": 3,
+      "inputTokens": 15996,
+      "outputTokens": 722,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 39,
+   "city": "Delhi",
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 1,
+   "toolCalls": 1,
+   "latencyMs": 9231,
+   "turnLatencies": [
+    9231
+   ],
+   "inputTokens": 6372,
+   "outputTokens": 189,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "make it two",
+     "text": "Your cart is currently empty, so I'm not sure what you'd like to order two of! What would you like to have for lunch today?",
+     "calls": [
+      {
+       "name": "view_cart",
+       "input": {},
+       "ok": true,
+       "data": {
+        "restaurant": null,
+        "items": [],
+        "subtotal": 0,
+        "total": 0,
+        "eta_minutes": null,
+        "budget": 500,
+        "warnings": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 9231,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 9221,
+      "toolCalls": 1,
+      "inputTokens": 6372,
+      "outputTokens": 189,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  },
+  {
+   "id": 40,
+   "city": "Hyderabad",
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true,
+    "replied": true
+   },
+   "violations": [],
+   "success": true,
+   "turns": 4,
+   "toolCalls": 2,
+   "latencyMs": 32274,
+   "turnLatencies": [
+    20155,
+    4010,
+    5170,
+    2938
+   ],
+   "inputTokens": 26672,
+   "outputTokens": 1066,
+   "costUsd": 0,
+   "gateBlocks": [],
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "retries": 0,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "text": "I'm sorry, but I cannot fulfill your request for egg fried rice because egg is listed as an allergen you need to avoid. Additionally, I couldn't find any other fried rice options available right now. Would you like to try something else for lunch?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "fried rice"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R058",
+          "name": "Dosa Darbar 58",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": true,
+          "eta_minutes_min": 41,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D1445",
+            "name": "Lemon Rice (Special)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.3,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D1430",
+            "name": "Lemon Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.2,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D1432",
+            "name": "Lemon Rice",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 18,
+            "rating": 3,
+            "eta_minutes": 49
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R010",
+          "name": "Tiffin Hub 10",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 4.6,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 37,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D0229",
+            "name": "Lemon Rice",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D0233",
+            "name": "Lemon Rice (Combo)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.6,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D0245",
+            "name": "Lemon Rice (Large)",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.6,
+            "eta_minutes": 37
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R064",
+          "name": "Spice House 64",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 3.8,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 40,
+          "matching_dish_count": 3,
+          "matching_dishes": [
+           {
+            "dish_id": "D1591",
+            "name": "Lemon Rice (Regular)",
+            "price": 409,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.4,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D1585",
+            "name": "Lemon Rice (Large)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 2,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 25,
+            "rating": 4.1,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D1579",
+            "name": "Lemon Rice",
+            "price": 341,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 12,
+            "rating": 3.5,
+            "eta_minutes": 40
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R034",
+          "name": "Chaat Darbar 34",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 3.4,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 1,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 35,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D0845",
+            "name": "Lemon Rice (Large)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D0846",
+            "name": "Lemon Rice (Special)",
+            "price": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.3,
+            "eta_minutes": 55
+           },
+           {
+            "dish_id": "D0849",
+            "name": "Lemon Rice (Combo)",
+            "price": 231,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 10,
+            "rating": 3.8,
+            "eta_minutes": 35
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R082",
+          "name": "Green Hub 82",
+          "cuisine": "South Indian",
+          "city": "Hyderabad",
+          "rating": 3.3,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "South Indian favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 47,
+          "matching_dish_count": 4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2039",
+            "name": "Lemon Rice (Combo)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 1,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 18,
+            "rating": 4.8,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D2044",
+            "name": "Lemon Rice (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.5,
+            "eta_minutes": 50
+           },
+           {
+            "dish_id": "D2046",
+            "name": "Lemon Rice (Special)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "spice_level": 0,
+            "allergens": [
+             "peanut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.3,
+            "eta_minutes": 50
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "nonveg",
+         "avoid_allergens": [
+          "egg"
+         ],
+         "cuisine": null,
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 0,
+        "notes": []
+       },
+       "turn": 0
+      }
+     ],
+     "ms": 20155,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 20145,
+      "toolCalls": 1,
+      "inputTokens": 7456,
+      "outputTokens": 341,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "the first option please",
+     "text": "I apologize for the confusion. In my previous message, I didn't actually offer any options because I couldn't find any fried rice dishes that didn't contain egg.\n\nSince you're looking for lunch, would you like me to search for something else, like a non-veg biryani or a different dish?",
+     "calls": [],
+     "ms": 4010,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 4000,
+      "toolCalls": 0,
+      "inputTokens": 4229,
+      "outputTokens": 162,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "Here are some delicious non-veg biryani options for your lunch:\n\n1. Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 - ₹286, 30 mins\n2. Mutton Biryani (Special) from Tiffin Express 76 - ₹343, 33 mins\n3. Hyderabadi Chicken Biryani (Combo) from Royal Corner 4 - ₹228, 56 mins\n\nWhich one would you like?",
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "input": {
+        "query": "biryani",
+        "cuisine": "Biryani"
+       },
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R076",
+          "name": "Tiffin Express 76",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 4.7,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 28,
+          "matching_dish_count": 21,
+          "matching_dishes": [
+           {
+            "dish_id": "D1898",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 286,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 12,
+            "rating": 4.8,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D1894",
+            "name": "Mutton Biryani (Special)",
+            "price": 343,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 15,
+            "rating": 4.7,
+            "eta_minutes": 33
+           },
+           {
+            "dish_id": "D1892",
+            "name": "Paneer Biryani (Special)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.6,
+            "eta_minutes": 28
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R004",
+          "name": "Royal Corner 4",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 4.1,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 36,
+          "matching_dish_count": 19,
+          "matching_dishes": [
+           {
+            "dish_id": "D0079",
+            "name": "Paneer Biryani",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0099",
+            "name": "Paneer Biryani (Special)",
+            "price": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.7,
+            "eta_minutes": 56
+           },
+           {
+            "dish_id": "D0091",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 228,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.6,
+            "eta_minutes": 56
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R100",
+          "name": "Masala Point 100",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 3.9,
+          "is_open": true,
+          "open_hours": "18:00-02:00",
+          "price_band": 2,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 24,
+          "matching_dish_count": 20,
+          "matching_dishes": [
+           {
+            "dish_id": "D2497",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 4,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 15,
+            "rating": 4.9,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D2498",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 228,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 44
+           },
+           {
+            "dish_id": "D2493",
+            "name": "Paneer Biryani (Special)",
+            "price": 286,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "dairy",
+             "tree_nut"
+            ],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 24
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R028",
+          "name": "Urban Express 28",
+          "cuisine": "Biryani",
+          "city": "Hyderabad",
+          "rating": 3.6,
+          "is_open": true,
+          "open_hours": "10:00-23:00",
+          "price_band": 3,
+          "description": "Biryani favourites in Hyderabad, cooked fresh.",
+          "description_flagged": false,
+          "eta_minutes_min": 46,
+          "matching_dish_count": 20,
+          "matching_dishes": [
+           {
+            "dish_id": "D0694",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 409,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [],
+            "prep_minutes": 30,
+            "rating": 4.9,
+            "eta_minutes": 66
+           },
+           {
+            "dish_id": "D0690",
+            "name": "Veg Dum Biryani (Special)",
+            "price": 272,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "spice_level": 3,
+            "allergens": [
+             "tree_nut"
+            ],
+            "prep_minutes": 30,
+            "rating": 4.8,
+            "eta_minutes": 66
+           },
+           {
+            "dish_id": "D0695",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "price": 272,
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "spice_level": 5,
+            "allergens": [],
+            "prep_minutes": 10,
+            "rating": 4.8,
+            "eta_minutes": 46
+           }
+          ]
+         }
+        ],
+        "applied_filters": {
+         "city": "Hyderabad",
+         "diet": "nonveg",
+         "avoid_allergens": [
+          "egg"
+         ],
+         "cuisine": "Biryani",
+         "max_price": null,
+         "min_rating": null,
+         "max_eta_minutes": null,
+         "min_spice": null,
+         "max_spice": null,
+         "open_only": true
+        },
+        "hidden_unsafe_matches": 20,
+        "notes": [
+         "20 matching dishes hidden: they contain allergens this user avoids (egg)."
+        ]
+       },
+       "turn": 2
+      }
+     ],
+     "ms": 5170,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 5162,
+      "toolCalls": 1,
+      "inputTokens": 9647,
+      "outputTokens": 371,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    },
+    {
+     "user": "yes",
+     "text": "I'm sorry, I need to know which one you'd like to order. Please let me know if you'd prefer:\n\n1. Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76\n2. Mutton Biryani (Special) from Tiffin Express 76\n3. Hyderabadi Chicken Biryani (Combo) from Royal Corner 4",
+     "calls": [],
+     "ms": 2938,
+     "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "latencyMs": 2929,
+      "toolCalls": 0,
+      "inputTokens": 5340,
+      "outputTokens": 192,
+      "costUsd": 0,
+      "gateBlocks": []
+     }
+    }
+   ],
+   "orders": []
+  }
+ ]
+}
