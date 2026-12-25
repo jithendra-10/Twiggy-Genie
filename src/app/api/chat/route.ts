@@ -27,6 +27,8 @@ export type GenieMetadata = {
   outputTokens?: number;
   costUsd?: number;
   gateBlocks?: string[];
+  /** Offer lines as the model wrote them, where code corrected them (see agent/offers.ts). */
+  offerFixes?: string[];
 };
 
 export async function POST(req: Request): Promise<Response> {
@@ -59,6 +61,7 @@ export async function POST(req: Request): Promise<Response> {
             outputTokens: usage.outputTokens ?? 0,
             costUsd: costUsd(usage.inputTokens ?? 0, usage.outputTokens ?? 0),
             gateBlocks: stats.gateBlocks,
+            offerFixes: stats.offerFixes,
           };
         },
       }),

@@ -133,6 +133,7 @@ type Result = {
   gateBlocks: string[];
   models: string[];
   retries: number;
+  resendErrors: string[];
   error?: string;
   transcript: TurnLog[];
   orders: { total: number; items: { dish_id: string; quantity: number }[]; delivery_address: string }[];
@@ -194,10 +195,12 @@ async function runIntent(intent: Intent): Promise<Result> {
   const turns: TurnLog[] = [];
   let error: string | undefined;
   let retries = 0;
+  const resendErrors: string[] = []; // why each turn was resent, and how long the failed attempt took
   let waitedMs = 0;
   let say: string | null = intent.text;
   const t0 = Date.now();
   while (say && turns.length < MAX_TURNS) {
+    const started = Date.now();
     try {
       const { message, ms } = await chatTurn(BASE, token, history, say);
       turns.push({ user: say, text: textOf(message), calls: callsOf(message, turns.length), ms, meta: (message.metadata ?? {}) as Record<string, unknown> });
@@ -205,6 +208,7 @@ async function runIntent(intent: Intent): Promise<Result> {
       const wait = RETRY_WAITS_MS[retries];
       if (e instanceof ChatError && e.rateLimited && wait !== undefined) {
         retries++;
+        resendErrors.push(`${e.message.slice(0, 200)} (after ${((Date.now() - started) / 1000).toFixed(1)} s)`);
         waitedMs += wait;
         await new Promise((r) => setTimeout(r, wait));
         continue; // resend the same user message
@@ -292,6 +296,7 @@ async function runIntent(intent: Intent): Promise<Result> {
     gateBlocks: metas.flatMap((m) => (m.gateBlocks as string[]) ?? []),
     models: [...new Set(metas.map((m) => String(m.model ?? "")).filter(Boolean))],
     retries,
+    resendErrors,
     error,
     transcript: turns,
     orders,
@@ -353,7 +358,7 @@ async function main() {
         (e): Result => ({
           id: intent.id, city: intent.profile.city, text: intent.text, checks: { ran: false }, violations: [], success: false,
           turns: 0, toolCalls: 0, latencyMs: 0, turnLatencies: [], inputTokens: 0, outputTokens: 0, costUsd: 0,
-          gateBlocks: [], models: [], retries: 0, error: String(e).slice(0, 200), transcript: [], orders: [],
+          gateBlocks: [], models: [], retries: 0, resendErrors: [], error: String(e).slice(0, 200), transcript: [], orders: [],
         }),
       );
       results.push(r);

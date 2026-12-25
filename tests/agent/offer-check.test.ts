@@ -33,6 +33,13 @@ describe("cartMatchesFirstOffer", () => {
     expect(cartMatchesFirstOffer(offer, seen, [seen[0]])).toBe(true);
   });
 
+  it("reads names written with no-break spaces (Run 10, #5)", () => {
+    const seen = at("Masala Kitchen 17", "Paneer Butter Masala", "Kadai Paneer (Special)");
+    const offer = "such as Paneer\u202fButter\u202fMasala or Kadai\u202fPaneer?";
+    expect(cartMatchesFirstOffer(offer, seen, [seen[1]])).toBe(false);
+    expect(cartMatchesFirstOffer(offer, seen, [seen[0]])).toBe(true);
+  });
+
   it("does not confuse similar names", () => {
     const seen = [...at("Chaat Hub 1", "Masala Dosa"), ...at("Chaat Hub 12", "Mysore Masala Dosa")];
     const offer = "1. Chaat Hub 12: Mysore Masala Dosa\n2. Chaat Hub 1: Masala Dosa";

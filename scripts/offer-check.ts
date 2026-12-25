@@ -9,6 +9,9 @@ const VARIANT = /\s*\(([^()]*)\)$/;
 const baseName = (dish: string) => (/\((Regular|Large|Combo|Special)\)$/i.test(dish) ? dish.replace(VARIANT, "") : dish);
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/** Text as we compare it: no bold marks, and plain spaces and hyphens (Groq writes no-break ones inside dish names). */
+const plain = (s: string) => s.replace(/[*_`]/g, "").replace(/[\u00a0\u202f]/g, " ").replace(/\u2011/g, "-");
+
 /** Where `name` first appears, or -1. "Chaat Hub 1" is not found in "Chaat Hub 12". */
 const position = (text: string, name: string) => text.search(new RegExp(`${escape(name)}(?!\\d)`, "i"));
 
@@ -34,7 +37,7 @@ const isNamed = (dish: string, { base, variant }: { base: string; variant?: stri
 /** True, false, or null when the offer names nothing we can compare (e.g. "North Indian or South Indian?"). */
 export function cartMatchesFirstOffer(offer: string, seen: SeenDish[], cart: SeenDish[]): boolean | null {
   if (!cart.length) return null;
-  const text = offer.replace(/[*_`]/g, "");
+  const text = plain(offer);
   const restaurant = firstNamed(text, seen.map((s) => s.restaurant));
   if (restaurant && cart.some((c) => c.restaurant !== restaurant)) return false;
   const named = namedDish(text, seen);
@@ -48,7 +51,7 @@ export function cartMatchesFirstOffer(offer: string, seen: SeenDish[], cart: See
  * E.g. "Chole Bhature (Combo) ₹286" when ₹286 is the (Special). Lines that name no known dish or restaurant are skipped.
  */
 export function madeUpOffers(message: string, seen: SeenDish[]): string[] {
-  const lines = message.replace(/[*_`]/g, "").split("\n").filter((l) => /^\s*\d+[.)]\s/.test(l) && l.includes("₹"));
+  const lines = plain(message).split("\n").filter((l) => /^\s*\d+[.)]\s/.test(l) && l.includes("₹"));
   return lines.filter((line) => {
     const restaurant = firstNamed(line, seen.map((s) => s.restaurant));
     const named = namedDish(line, seen);

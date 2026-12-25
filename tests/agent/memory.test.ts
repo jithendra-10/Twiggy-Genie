@@ -30,7 +30,7 @@ describe("get_usual", () => {
     const messages: ChatMessage[] = [
       { role: "user", parts: [{ type: "text", text: "yes, order my usual" }] },
     ];
-    const tools = gateTools({ search_restaurants: {}, preview_order: {}, place_order: { execute: place }, cancel_order: {} } as unknown as ToolSet, messages, { toolCalls: 0, gateBlocks: [], models: [] });
+    const tools = gateTools({ search_restaurants: {}, preview_order: {}, place_order: { execute: place }, cancel_order: {} } as unknown as ToolSet, messages, { toolCalls: 0, gateBlocks: [], models: [], offerFixes: [] });
     expect(await run(tools.place_order)).toMatchObject({ isError: true });
     expect(place).not.toHaveBeenCalled();
   });

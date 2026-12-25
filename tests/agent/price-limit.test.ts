@@ -70,7 +70,7 @@ describe("tools under a stated limit", () => {
   const setup = (messages: ChatMessage[], total: number) => {
     const ok = (data: object) => vi.fn(async (args: unknown) => ({ args, structuredContent: data }));
     const raw = { search_restaurants: ok({ results: [] }), preview_order: ok({ confirmation_id: "cnf_a", total }), place_order: ok({ order_id: "x" }), cancel_order: ok({}) };
-    const stats = { toolCalls: 0, gateBlocks: [] as string[], models: [] };
+    const stats = { toolCalls: 0, gateBlocks: [] as string[], models: [], offerFixes: [] };
     const tools = gateTools(Object.fromEntries(Object.entries(raw).map(([k, execute]) => [k, { execute }])) as unknown as ToolSet, messages, stats);
     const run = (name: string, args = {}) => (tools[name] as unknown as { execute: (a: unknown, o: unknown) => Promise<unknown> }).execute(args, {});
     return { raw, stats, run };

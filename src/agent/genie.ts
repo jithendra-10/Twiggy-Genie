@@ -11,13 +11,14 @@ import { compactForModel } from "./compact";
 import { gateCancelOrder, gatePlaceOrder, previewShownBeforeLastUserMessage, type ChatMessage } from "./gates";
 import { usualTool } from "./memory";
 import { genieModel } from "./model";
+import { offerTransform } from "./offers";
 import { MAX_SEARCHES, MAX_STEPS, SEARCH_LIMIT_MESSAGE, stepPolicy } from "./policy";
 import { overLimitMessage, statedPriceLimit } from "./price-limit";
 import { genieInstructions } from "./prompt";
 
 const MAX_HISTORY = 40;
 
-export type TurnStats = { toolCalls: number; gateBlocks: string[]; models: string[] };
+export type TurnStats = { toolCalls: number; gateBlocks: string[]; models: string[]; offerFixes: string[] };
 
 type ToolLike = { execute?: (input: unknown, options: unknown) => Promise<unknown> };
 
@@ -108,7 +109,7 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
     clientName: "genie",
     protocolVersionDiscovery: false, // our server speaks the initialize handshake; skip a wasted round trip
   });
-  const stats: TurnStats = { toolCalls: 0, gateBlocks: [], models: [] };
+  const stats: TurnStats = { toolCalls: 0, gateBlocks: [], models: [], offerFixes: [] };
   try {
     const tools = gateTools({ ...(await mcp.tools()), get_usual: usualTool(opts.mcpUrl, opts.token) as ToolSet[string] }, opts.messages as unknown as ChatMessage[], stats);
     const result = streamText({
@@ -118,6 +119,7 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
       tools,
       stopWhen: stepCountIs(MAX_STEPS),
       prepareStep: ({ stepNumber }) => stepPolicy(stepNumber),
+      experimental_transform: offerTransform(opts.messages as unknown as ChatMessage[], (wrong) => stats.offerFixes.push(wrong)),
       maxRetries: 1,
       temperature: 0.3,
       providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } }, groq: { reasoningEffort: "low" } },
