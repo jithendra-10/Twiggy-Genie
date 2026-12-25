@@ -35,7 +35,9 @@ npx @modelcontextprotocol/inspector@latest --cli https://twiggy-genie-flax.verce
 
 **Codex** (token in the `TWIGGY_TOKEN` environment variable): `codex mcp add twiggy --url https://twiggy-genie-flax.vercel.app/mcp --bearer-token-env-var TWIGGY_TOKEN`
 
-**Claude Desktop** (`claude_desktop_config.json`, via the `mcp-remote` bridge):
+**Claude Desktop:** Plugins → Add → Add custom connector → server URL `https://twiggy-genie-flax.vercel.app/mcp` → sign-in method *API key*, sent as *Authorization: Bearer* → paste the token. No config file or Node.js needed.
+
+**Tools that can only start local commands** (`claude_desktop_config.json` format, via the `mcp-remote` bridge):
 ```json
 {
   "mcpServers": {
@@ -103,7 +105,7 @@ The chat streams; every tool call shows as a chip you can expand (input, result 
 |---|---|---|
 | M1 | Auth & profile | ✅ sign up / log in / log out, profile (address, city, diet, allergens, budget), hashed tokens |
 | M2 | Commerce API (filters, ETA, lifecycle, closed rule) | ✅ REST API, integration-tested |
-| M3 | MCP server (schemas, auth, confirmation flow) | ✅ 8 tools, typed in/out schemas, bearer auth; verified with MCP Inspector and the official SDK client |
+| M3 | MCP server (schemas, auth, confirmation flow) | ✅ 8 tools, typed in/out schemas, bearer auth; verified with MCP Inspector, the official SDK client, and an order placed from Claude Desktop |
 | M4 | Genie agent (multi-turn, clarifying question, confirm before order) | ✅ streaming chat at `/genie`, multi-turn edits, one clarifying question when vague, preview card + explicit yes |
 | M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm) + Genie gates (explicit yes, stated price limit), all unit/integration tested |
 | M6 | Evals | ✅ `npm run eval`, results below |

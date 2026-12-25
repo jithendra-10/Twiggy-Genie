@@ -14,18 +14,10 @@ export function mcpClients(origin: string, token = TOKEN_PLACEHOLDER): McpClient
       id: "claude-desktop",
       name: "Claude Desktop",
       steps: [
-        { text: "Install Node.js 18 or newer (nodejs.org) if you don't have it." },
-        { text: "In Claude Desktop open Settings → Developer → Edit Config. This shows the file claude_desktop_config.json; open it in a text editor." },
-        {
-          text: "Add twiggy inside mcpServers and save. If the file already has other settings, keep them and add only this part.",
-          // Token in env, and no space after "Authorization:": Claude Desktop on Windows breaks arguments that contain spaces.
-          code: json({
-            mcpServers: {
-              twiggy: { command: "npx", args: ["-y", "mcp-remote", url, "--header", "Authorization:${TWIGGY_TOKEN}"], env: { TWIGGY_TOKEN: headers.Authorization } },
-            },
-          }),
-        },
-        { text: "Quit Claude Desktop completely (on Windows also from the icon near the clock) and open it again." },
+        { text: "In Claude, open Plugins → Add → Add custom connector." },
+        { text: "Paste this as the Server URL and press Continue:", code: url },
+        { text: "Sign-in method: API key. Send as: Authorization: Bearer. Paste your token as the API key and press Add:", code: token },
+        { text: "It should say Connected. Start a new chat and try it." },
       ],
     },
     {
@@ -75,7 +67,15 @@ export function mcpClients(origin: string, token = TOKEN_PLACEHOLDER): McpClient
           text: "To try the tools without an AI, list them with MCP Inspector:",
           code: `npx @modelcontextprotocol/inspector@latest --cli ${url} --transport http --header "Authorization: Bearer ${token}" --method tools/list`,
         },
-        { text: "If a tool can only start local commands, use the Claude Desktop setup: it goes through the mcp-remote bridge." },
+        {
+          text: "If a tool can only start local commands, use the mcp-remote bridge (needs Node.js 18 or newer). This is the format of claude_desktop_config.json:",
+          // Token in env, and no space after "Authorization:": some clients on Windows break arguments that contain spaces.
+          code: json({
+            mcpServers: {
+              twiggy: { command: "npx", args: ["-y", "mcp-remote", url, "--header", "Authorization:${TWIGGY_TOKEN}"], env: { TWIGGY_TOKEN: headers.Authorization } },
+            },
+          }),
+        },
       ],
     },
   ];

@@ -21,8 +21,8 @@ describe("mcpClients", () => {
     expect(JSON.parse(code("antigravity")[0]).mcpServers.twiggy.serverUrl).toBe("https://example.test/mcp");
   });
 
-  it("keeps spaces out of Claude Desktop's arguments, which Windows breaks", () => {
-    const { args, env } = JSON.parse(code("claude-desktop")[0]).mcpServers.twiggy;
+  it("keeps spaces out of the bridge's arguments, which Windows breaks", () => {
+    const { args, env } = JSON.parse(code("other").at(-1)!).mcpServers.twiggy;
     expect(args.some((a: string) => a.includes(" "))).toBe(false);
     expect(env.TWIGGY_TOKEN).toBe("Bearer tw_abc");
   });
