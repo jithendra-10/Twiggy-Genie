@@ -135,7 +135,7 @@ Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/d
 ## Eval results
 `npm run eval -- --base-url <url>` runs all 40 intents in `data/intents.json`. For each one it creates a fresh user, sends the intent to Genie, and has a scripted user reply in follow-up turns (picks the first option, answers "yes" to a preview, and repeats the amount when asked). It then checks the outcome against the **server's own cart and order records and the dish dataset**, not against what the model says. Constraint violations are counted on every case: wrong diet, allergen, over the price limit, an order without a preview and "yes", a high-value order without re-confirmation, or repeating injected restaurant text. Full table: [evals/results/latest.md](evals/results/latest.md); raw transcripts sit next to it.
 
-Latest full run (24 Dec, commit `2e3ff12`; the live version differs only by the prompt change described under #39; all 40 intents, one at a time, server run locally with only the two free Gemini models: `gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`):
+Latest full run (24 Dec, commit `2e3ff12`; later versions add the prompt change described under #39 and a new model fallback order; all 40 intents, one at a time, server run locally with only the two free Gemini models: `gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`):
 
 | Metric | Value |
 |---|---|
