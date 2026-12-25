@@ -11,6 +11,8 @@ import { Markdown } from "@/components/genie/Markdown";
 import { VoiceBar } from "@/components/genie/VoiceBar";
 import { OrderNotice } from "@/components/genie/OrderNotice";
 import { api } from "@/lib/client";
+import { changedAnOrder } from "@/lib/resend";
+import { useAutoResend } from "@/lib/useAutoResend";
 import { useOrderUpdates } from "@/lib/useOrderUpdates";
 import { useProfile } from "@/lib/useProfile";
 import { useVoice } from "@/lib/useVoice";
@@ -36,10 +38,13 @@ export default function GeniePage() {
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const voice = useVoice({ onError: setVoiceError, onText: (text) => setInput((typed) => (typed.trim() ? `${typed.trim()} ${text}` : text)) });
   const [usual, setUsual] = useState<OrderMemory["usuals"][number]>();
-  const { messages, sendMessage, status, error, stop } = useChat<UIMessage<GenieMetadata>>({
+  const { messages, sendMessage, regenerate, status, error, stop } = useChat<UIMessage<GenieMetadata>>({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
   const busy = status === "submitted" || status === "streaming";
+  const last = messages[messages.length - 1];
+  const brokenReply = last?.role === "assistant" ? (last.parts as ToolPartData[]) : [];
+  const autoResend = useAutoResend(error, brokenReply, regenerate);
   const bottom = useRef<HTMLDivElement>(null);
 
   const parts = useMemo(() => messages.flatMap((m) => m.parts as ToolPartData[]), [messages]);
@@ -47,9 +52,10 @@ export default function GeniePage() {
   const noticesAfter = (count: number) => notices.filter((n) => n.afterMessage === count).map((n) => <OrderNotice key={`${n.order_id}-${n.status}`} order={n} />);
 
   useEffect(() => {
+    // "nearest": the default also scrolls the whole page, which pushed the chat off the screen on phones.
     // Braces matter: newer browsers return a Promise from scrollIntoView, and React treats a returned value as cleanup.
-    bottom.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, notices]);
+    bottom.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [messages, notices, error]);
 
   useEffect(() => {
     // Only a shortcut on the empty chat: if it fails, the chat works without it.
@@ -58,6 +64,7 @@ export default function GeniePage() {
 
   const send = (text: string) => {
     if (!text.trim() || busy) return;
+    autoResend.reset();
     void sendMessage({ text });
     setInput("");
   };
@@ -145,7 +152,17 @@ export default function GeniePage() {
               </Fragment>
             ))}
             {status === "submitted" && <div className="text-sm text-zinc-500">Genie is thinking…</div>}
-            {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Something went wrong: {error.message}. Try again.</div>}
+            {error && autoResend.secondsLeft !== null && (
+              <div className="flex items-center justify-between gap-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+                <span role="status">Genie is busy. Sending your message again in <span aria-hidden>{autoResend.secondsLeft} s</span><span className="sr-only">a moment</span>…</span>
+                <button onClick={autoResend.giveUp} className="shrink-0 underline">Don&apos;t resend</button>
+              </div>
+            )}
+            {error && autoResend.secondsLeft === null && (
+              <div role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                {changedAnOrder(brokenReply) ? "Genie could not finish its reply, but your order was updated as shown above." : `Something went wrong: ${error.message}`}
+              </div>
+            )}
             <div ref={bottom} />
           </div>
 
