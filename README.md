@@ -18,6 +18,8 @@ curl -X POST https://twiggy-genie-flax.vercel.app/api/eval/token \
 Logged-in users can also create a token under **Profile & MCP** (`/settings`).
 
 ## Connect an MCP client
+Easiest: log in and open **Profile & MCP** (`/settings`). It creates a token and shows copy-ready steps for Claude Desktop, Claude Code, Cursor, Codex, Antigravity and other tools.
+
 **MCP Inspector:** `npx @modelcontextprotocol/inspector@latest` → transport *Streamable HTTP* → URL `https://twiggy-genie-flax.vercel.app/mcp` → header `Authorization: Bearer <token>`. Or from the command line:
 ```bash
 npx @modelcontextprotocol/inspector@latest --cli https://twiggy-genie-flax.vercel.app/mcp --transport http \
@@ -28,6 +30,10 @@ npx @modelcontextprotocol/inspector@latest --cli https://twiggy-genie-flax.verce
 ```json
 { "mcpServers": { "twiggy": { "url": "https://twiggy-genie-flax.vercel.app/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
 ```
+
+**Claude Code:** `claude mcp add --scope user --transport http twiggy https://twiggy-genie-flax.vercel.app/mcp --header "Authorization: Bearer <token>"`
+
+**Codex** (token in the `TWIGGY_TOKEN` environment variable): `codex mcp add twiggy --url https://twiggy-genie-flax.vercel.app/mcp --bearer-token-env-var TWIGGY_TOKEN`
 
 **Claude Desktop** (`claude_desktop_config.json`, via the `mcp-remote` bridge):
 ```json
@@ -199,6 +205,7 @@ What changed between runs (each change came from a failing case or from reading 
 ## AI usage log
 | Date | Tool | What it was used for |
 |---|---|---|
+| 2026-12-25 | Claude Code | Added setup steps for each MCP client to the settings page. Ran the Claude Desktop, Claude Code and Codex setups from the command line against the live server or their own config. |
 | 2026-12-25 | Claude Code | Added the chat's automatic resend with tests, checked in the browser with faked "busy" answers. That check also showed the page scrolling the chat off the screen on phones; fixed. |
 | 2026-12-25 | Claude Code | Traced "try again" errors on the live site to the fallback chain. Removed the paid AICredits provider, and the chain now retries the first model before showing an error. |
 | 2026-12-24 | Claude Code | Ran the full 40-intent eval, read all transcripts and updated the results above. Fixed the prompt wording behind the one failure and re-tested it. |
