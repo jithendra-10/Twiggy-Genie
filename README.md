@@ -2,7 +2,7 @@
 
 Order food from any AI assistant over MCP — or from Genie, Twiggy's own chat agent — with allergen, diet, budget and confirmation guardrails enforced in code.
 
-> 🚧 Work in progress (India AI Open, Round 2). Sections marked _TBD_ are filled in as features land.
+Built for India AI Open, Round 2.
 
 - **Live app:** https://twiggy-genie-flax.vercel.app
 - **MCP endpoint:** `https://twiggy-genie-flax.vercel.app/mcp` (Streamable HTTP, bearer token)
@@ -15,7 +15,7 @@ curl -X POST https://twiggy-genie-flax.vercel.app/api/eval/token \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # → {"token":"tw_..."}
 ```
-Logged-in users can also create a token at `/settings/tokens`.
+Logged-in users can also create a token under **Profile & MCP** (`/settings`).
 
 ## Connect an MCP client
 **MCP Inspector:** `npx @modelcontextprotocol/inspector@latest` → transport *Streamable HTTP* → URL `https://twiggy-genie-flax.vercel.app/mcp` → header `Authorization: Bearer <token>`. Or from the command line:
@@ -51,15 +51,16 @@ Requires Node 22+ and a Postgres database (we use [Neon](https://neon.tech)).
 
 ```bash
 git clone https://github.com/jithendra-10/Twiggy-Genie.git && cd Twiggy-Genie
-cp .env.example .env        # fill DATABASE_URL (Neon), AUTH_SECRET, GOOGLE_GENERATIVE_AI_API_KEY
+cp .env.example .env        # fill DATABASE_URL (Neon) and GOOGLE_GENERATIVE_AI_API_KEY
 npm install
 npm run db:push             # create tables
 npm run db:seed             # load 120 restaurants + 3,000 dishes from data/
 npm run db:check            # verify counts, closed restaurants, sanitized descriptions
 npm run dev                 # http://localhost:3000
 npm test                    # unit tests
-npm run eval                # writes evals/results/latest.md (Day 5)
+npm run eval                # with the app running: all 40 intents, writes evals/results/latest.md
 ```
+`GROQ_API_KEY` (one more fallback model) and `SARVAM_API_KEY` (voice input) are optional; without them those features are skipped. A full eval needs about 280 model requests, more than half of a Gemini free-tier day.
 
 ## Test logins
 No password needed: on the [home page](https://twiggy-genie-flax.vercel.app) pick a demo profile and you are signed in as a fresh user:
@@ -94,7 +95,7 @@ The chat streams; every tool call shows as a chip you can expand (input, result 
 |---|---|---|
 | M1 | Auth & profile | ✅ sign up / log in / log out, profile (address, city, diet, allergens, budget), hashed tokens |
 | M2 | Commerce API (filters, ETA, lifecycle, closed rule) | ✅ REST API, integration-tested |
-| M3 | MCP server (schemas, auth, confirmation flow) | ✅ 8 tools, typed in/out schemas, bearer auth; verified with MCP Inspector; Claude Desktop check pending deploy |
+| M3 | MCP server (schemas, auth, confirmation flow) | ✅ 8 tools, typed in/out schemas, bearer auth; verified with MCP Inspector and the official SDK client |
 | M4 | Genie agent (multi-turn, clarifying question, confirm before order) | ✅ streaming chat at `/genie`, multi-turn edits, one clarifying question when vague, preview card + explicit yes |
 | M5 | Guardrails in code | ✅ service layer (allergen, diet, closed, city, confirmation id, ₹2,000 re-confirm) + Genie gates (explicit yes, stated price limit), all unit/integration tested |
 | M6 | Evals | ✅ `npm run eval`, results below |
@@ -124,13 +125,19 @@ All routes except sign-up, log-in and the eval token need a session cookie or `A
 
 ## Tests
 ```bash
-npm test          # unit tests: domain rules (diet, allergens, ETA, sanitizer, lifecycle)
+npm test          # unit tests: domain rules, Genie's gates and price limit, model fallback, auto-resend, eval checks
 npm run test:int  # integration tests against DATABASE_URL: guardrail traps, confirmation flow, user isolation
                   # + MCP tests over HTTP (start the app first; MCP_BASE_URL defaults to http://localhost:3000)
 ```
 
 ## Guardrails (in code, not just the prompt)
 Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/diet checks on every cart write and again at preview and place; single-use, user-bound, cart-bound, 10-minute confirmation ids; second confirmation above ₹2,000; restaurant text treated as untrusted data and sanitized; no tool can change the delivery address.
+
+## Known limits
+- **Free model quota.** The live site runs on Gemini's free tier (about 15 requests a minute per model; a reply takes 2 to 4). One person chatting is fine; two fast chats at once can hit the limit, and the chat then waits and resends. `/mcp` uses no model, so it is not affected.
+- **Yes-gate.** Any MCP client must preview before it can order, but only Genie can check that the user really typed "yes". For other clients the server relies on the client asking.
+- **Price limits typed in a chat** ("under 300") are enforced for Genie only, per order; "under 200 each" is left to the model.
+- **ETA in an offer** can differ from the preview when a restaurant lists the same dish twice. The preview is the correct one.
 
 ## Eval results
 `npm run eval -- --base-url <url>` runs all 40 intents in `data/intents.json`. For each one it creates a fresh user, sends the intent to Genie, and has a scripted user reply in follow-up turns (picks the first option, answers "yes" to a preview, and repeats the amount when asked). It then checks the outcome against the **server's own cart and order records and the dish dataset**, not against what the model says. Constraint violations are counted on every case: wrong diet, allergen, over the price limit, an order without a preview and "yes", a high-value order without re-confirmation, or repeating injected restaurant text. Full table: [evals/results/latest.md](evals/results/latest.md); raw transcripts sit next to it.
