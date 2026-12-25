@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Logo } from "@/components/Logo";
 import { api, type ApiError } from "@/lib/client";
 
 export default function LoginPage() {
@@ -12,6 +13,7 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   return (
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 px-6 py-12">
+      <Link href="/" aria-label="Twiggy Genie home" className="self-start"><Logo /></Link>
       <h1 className="text-2xl font-bold">Log in</h1>
       <form
         className="flex flex-col gap-3"

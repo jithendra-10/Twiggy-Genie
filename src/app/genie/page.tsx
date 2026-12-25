@@ -2,6 +2,7 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Mark } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
 import { OrderCard, PreviewCard, ToolChip, toolNameOf, type ToolPartData } from "@/components/genie/ToolPart";
 import { SidePanel } from "@/components/genie/SidePanel";
@@ -103,7 +104,7 @@ function Chat({ profile }: { profile: Profile }) {
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
             {messages.length === 0 && (
               <div className="flex flex-col items-center gap-4 py-16 text-center">
-                <div className="text-3xl">🧞</div>
+                <Mark className="h-20 w-16" />
                 <p className="max-w-md text-zinc-600">
                   Hi! Tell me what you feel like eating. I only show food that fits your diet and allergies, and I never
                   order without your yes.

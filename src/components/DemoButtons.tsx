@@ -4,35 +4,42 @@ import { useState } from "react";
 import { api } from "@/lib/client";
 
 const PRESETS = [
-  { id: "veg", label: "Veg, peanut allergy", sub: "Bengaluru · ₹500" },
-  { id: "jain", label: "Jain, no dairy", sub: "Mumbai · ₹400" },
-  { id: "nonveg", label: "Non-veg, shellfish allergy", sub: "Chennai · ₹800" },
+  { id: "veg", label: "Veg, peanut allergy", sub: "Bengaluru, ₹500" },
+  { id: "jain", label: "Jain, no dairy", sub: "Mumbai, ₹400" },
+  { id: "nonveg", label: "Non-veg, shellfish allergy", sub: "Chennai, ₹800" },
 ];
 
 export function DemoButtons() {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="flex flex-col gap-2">
       {PRESETS.map((p) => (
         <button
           key={p.id}
           disabled={busy !== null}
           onClick={async () => {
             setBusy(p.id);
+            setFailed(false);
             try {
               await api("/api/auth/demo", { method: "POST", json: { preset: p.id } });
               router.push("/genie");
             } catch {
               setBusy(null);
+              setFailed(true);
             }
           }}
-          className="rounded-xl border border-orange-200 bg-orange-50 p-4 text-left transition hover:border-orange-400 disabled:opacity-60"
+          className="group flex items-center justify-between gap-3 rounded-2xl bg-brinjal px-5 py-3 text-left text-white transition-colors hover:bg-brinjal-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brinjal disabled:opacity-60"
         >
-          <div className="font-semibold text-zinc-900">{busy === p.id ? "Setting up…" : p.label}</div>
-          <div className="text-sm text-zinc-500">{p.sub}</div>
+          <span>
+            <span className="block font-semibold">{busy === p.id ? "Setting up your profile…" : p.label}</span>
+            <span className="block text-sm text-white/75">{p.sub}</span>
+          </span>
+          <span aria-hidden="true" className="text-xl text-haldi transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span>
         </button>
       ))}
+      {failed && <p role="alert" className="text-sm font-medium text-red-800">The demo profile could not be created. Check your connection and try again.</p>}
     </div>
   );
 }

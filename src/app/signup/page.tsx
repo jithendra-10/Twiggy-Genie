@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ProfileFields, type ProfileForm } from "@/components/ProfileFields";
+import { Logo } from "@/components/Logo";
 import { api, type ApiError } from "@/lib/client";
 
 export default function SignupPage() {
@@ -13,6 +14,7 @@ export default function SignupPage() {
   const [busy, setBusy] = useState(false);
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-6 py-12">
+      <Link href="/" aria-label="Twiggy Genie home" className="self-start"><Logo /></Link>
       <h1 className="text-2xl font-bold">Create your account</h1>
       <form
         className="flex flex-col gap-4"
