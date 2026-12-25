@@ -87,7 +87,7 @@ Genie at `/genie` is an MCP client of our own `/mcp`: it gets the same 8 tools a
 
 **Voice input.** The 🎤 button records up to 15 s and turns Hindi, Hinglish or English speech into text with Sarvam (`saaras:v4`). The text goes into the message box for you to check and send, never straight to Genie, because speech is sometimes misheard. The yes, cancel and price-limit checks also read Hindi script ("हाँ, order कर दो", "₹300 के अंदर"). Audio is sent to Sarvam and not stored by us. Clips are limited to 20 a day per user and 100 a day in total (`VOICE_DAILY_CLIPS`); after that, or without `SARVAM_API_KEY`, the button asks you to type.
 
-The chat streams; every tool call shows as a chip you can expand (input, result or error code), with tool count, latency and tokens per turn. The cart and order status update live in the side panel. Model chain: Gemini 3.5 Flash-Lite → Gemini 3.1 Flash-Lite → Claude Haiku 5.5 through AICredits → Groq `openai/gpt-oss-120b` (`LLM_MODEL`, `LLM_FALLBACK_MODEL`, comma-separated; the `aicredits:` and `groq:` prefixes pick the provider, and a provider without a key is skipped). The next model takes over on a rate limit, outage, account problem or empty answer, and a model that just hit its quota is skipped for a while, so turns don't pay for repeated failures.
+The chat streams; every tool call shows as a chip you can expand (input, result or error code), with tool count, latency and tokens per turn. The cart and order status update live in the side panel. Model chain: Gemini 3.5 Flash-Lite → Gemini 3.1 Flash-Lite → Groq `openai/gpt-oss-120b` → Gemini 3.5 Flash-Lite once more (`LLM_MODEL`, `LLM_FALLBACK_MODEL`, comma-separated; the `groq:` prefix picks Groq, and a provider without a key is skipped). The next model takes over on a rate limit, outage, account problem or empty answer, and a model that just hit its quota is skipped for a while, so turns don't pay for repeated failures.
 
 ## Feature status
 | Id | Feature | Status |
@@ -192,6 +192,7 @@ What changed between runs (each change came from a failing case or from reading 
 ## AI usage log
 | Date | Tool | What it was used for |
 |---|---|---|
+| 2026-12-25 | Claude Code | Traced "try again" errors on the live site to the fallback chain. Removed the paid AICredits provider, and the chain now retries the first model before showing an error. |
 | 2026-12-24 | Claude Code | Ran the full 40-intent eval, read all transcripts and updated the results above. Fixed the prompt wording behind the one failure and re-tested it. |
 | 2026-12-24 | Claude Code | Fixed offers that mixed up similar dishes, and added two eval checks with tests. Reading the transcripts showed that the first version lost the quantity in "for two"; fixed and re-tested. |
 | 2026-12-24 | Claude Code | Re-ran the 12 cases that outages had failed, on a schedule. Read every transcript, compared Genie's offers with the search results, and added the results above, including a wrong offer the grader passed. |

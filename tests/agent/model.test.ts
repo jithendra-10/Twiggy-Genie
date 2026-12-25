@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { LanguageModelV4, LanguageModelV4CallOptions, LanguageModelV4StreamPart } from "@ai-sdk/provider";
-import { isCooling, lastResort, peekForContent, shouldTryNext, startStep, withFallback } from "@/agent/model";
+import { isCooling, lastResort, modelOrder, peekForContent, shouldTryNext, startStep, withFallback } from "@/agent/model";
 
 const streamOf = (parts: LanguageModelV4StreamPart[]) =>
   new ReadableStream<LanguageModelV4StreamPart>({
@@ -108,11 +108,40 @@ describe("cooldown", () => {
 });
 
 describe("shouldTryNext", () => {
-  it("moves on when a provider is rate-limited, down, or out of credit", () => {
-    for (const statusCode of [401, 402, 403, 429, 500, 503]) expect(shouldTryNext({ statusCode })).toBe(true);
+  it("moves on when a provider is rate-limited, down, out of credit, or gets too large a request", () => {
+    for (const statusCode of [401, 402, 403, 413, 429, 500, 503]) expect(shouldTryNext({ statusCode })).toBe(true);
   });
   it("does not hide bugs in our own request", () => {
     expect(shouldTryNext({ statusCode: 400 })).toBe(false);
     expect(shouldTryNext(new Error("boom"))).toBe(false);
+  });
+});
+
+describe("modelOrder", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("tries the first model again at the end and ignores unknown providers", () => {
+    vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "x");
+    vi.stubEnv("GROQ_API_KEY", "x");
+    expect(modelOrder(["gemini-a", "gemini-b", "aicredits:anthropic/claude", "groq:c"])).toEqual(["gemini-a", "gemini-b", "groq:c", "gemini-a"]);
+  });
+
+  it("skips a provider without a key", () => {
+    vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "x");
+    vi.stubEnv("GROQ_API_KEY", "");
+    expect(modelOrder(["gemini-a", "groq:c"])).toEqual(["gemini-a"]);
+  });
+
+  it("recovers when the first model is overloaded for a moment and the last one refuses the size", async () => {
+    let calls = 0;
+    const first = model("busy-once", async () => {
+      if (++calls === 1) throw Object.assign(new Error("overloaded"), { statusCode: 503 });
+      return { stream: streamOf(hello) };
+    });
+    const tooSmall = model("too-small", async () => {
+      throw Object.assign(new Error("too large"), { statusCode: 413 });
+    });
+    const chain = withFallback(first, withFallback(tooSmall, lastResort(first)));
+    expect(await drain((await chain.doStream(options)).stream)).toEqual(hello);
   });
 });

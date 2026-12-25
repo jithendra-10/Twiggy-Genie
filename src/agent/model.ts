@@ -1,23 +1,23 @@
 /**
  * The LLM behind Genie: an ordered chain of models. If one fails before streaming starts (429/5xx, or
- * its account is out of credit), stays silent for 15 s, or ends a step with an empty answer, the next one is tried at once.
+ * a request too large for it), stays silent for 15 s, or ends a step with an empty answer, the next one is tried at once.
+ * If every model fails, the first one gets a second chance before the user sees an error.
  * Configure with LLM_MODEL and LLM_FALLBACK_MODEL (comma-separated). An id picks its provider by prefix:
- *   aicredits:anthropic/claude-haiku-5.5  paid, OpenAI-compatible gateway
- *   groq:openai/gpt-oss-120b              free, but only 8k tokens/min
- *   gemini-3.5-flash-lite                 no prefix = Google Gemini
+ *   groq:openai/gpt-oss-120b   free, but only 8k tokens/min
+ *   gemini-3.5-flash-lite      no prefix = Google Gemini
+ * Ids with any other prefix are ignored.
  */
 import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import type { LanguageModelV4, LanguageModelV4CallOptions, LanguageModelV4StreamPart, LanguageModelV4StreamResult } from "@ai-sdk/provider";
 
 export const PRIMARY_MODEL = process.env.LLM_MODEL || "gemini-3.5-flash-lite";
-export const FALLBACK_MODELS = (process.env.LLM_FALLBACK_MODEL || "gemini-3.1-flash-lite,aicredits:anthropic/claude-haiku-5.5,groq:openai/gpt-oss-120b").split(",").map((m) => m.trim()).filter(Boolean);
+export const FALLBACK_MODELS = (process.env.LLM_FALLBACK_MODEL || "gemini-3.1-flash-lite,groq:openai/gpt-oss-120b").split(",").map((m) => m.trim()).filter(Boolean);
 
-/** Errors another provider can get past: rate limits, outages, and account problems (bad key, no credit, budget spent). */
+/** Errors another provider can get past: rate limits, outages, account problems (bad key, no credit), and a request over this provider's size limit (413). */
 export function shouldTryNext(e: unknown): boolean {
   const status = (e as { statusCode?: number })?.statusCode;
-  return typeof status === "number" && ([401, 402, 403, 429].includes(status) || status >= 500);
+  return typeof status === "number" && ([401, 402, 403, 413, 429].includes(status) || status >= 500);
 }
 
 /**
@@ -142,28 +142,29 @@ export function lastResort(model: LanguageModelV4): LanguageModelV4 {
   };
 }
 
-const aicredits = createOpenAICompatible({
-  name: "aicredits",
-  baseURL: "https://aicredits.in/v1",
-  apiKey: process.env.AICREDITS_API_KEY,
-  includeUsage: true, // ask for token counts on streamed answers
-});
-
 export function modelFor(id: string): LanguageModelV4 {
-  if (id.startsWith("aicredits:")) return aicredits(id.slice("aicredits:".length));
   if (id.startsWith("groq:")) return groq(id.slice("groq:".length));
   return google(id);
 }
 
-/** A model whose provider has no API key configured is left out of the chain. */
+/** A model whose provider is unknown or has no API key configured is left out of the chain. */
 function hasKey(id: string): boolean {
-  if (id.startsWith("aicredits:")) return !!process.env.AICREDITS_API_KEY;
   if (id.startsWith("groq:")) return !!process.env.GROQ_API_KEY;
+  if (id.includes(":")) return false;
   return !!process.env.GOOGLE_GENERATIVE_AI_API_KEY;
 }
 
+/**
+ * The order models are tried in. The first model comes again at the end, where cooldowns do not apply:
+ * most Gemini overloads last seconds, so by then it often answers, and the alternative is an error.
+ */
+export function modelOrder(configured: string[]): string[] {
+  const ids = configured.filter(hasKey);
+  return ids.length > 1 ? [...ids, ids[0]] : ids;
+}
+
 export function genieModel(): LanguageModelV4 {
-  const ids = [PRIMARY_MODEL, ...FALLBACK_MODELS].filter(hasKey);
+  const ids = modelOrder([PRIMARY_MODEL, ...FALLBACK_MODELS]);
   const models = (ids.length ? ids : [PRIMARY_MODEL]).map(modelFor);
   const last = lastResort(models.pop()!);
   return models.reduceRight((next, model) => withFallback(model, next), last);
