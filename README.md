@@ -135,7 +135,7 @@ All routes except sign-up, log-in and the eval token need a session cookie or `A
 
 ## Tests
 ```bash
-npm test          # unit tests: domain rules, Genie's gates and price limit, model fallback, auto-resend, eval checks
+npm test          # unit tests: domain rules, Genie's gates, price limit and offer check, model fallback, auto-resend, eval checks
 npm run test:int  # integration tests against DATABASE_URL: guardrail traps, confirmation flow, user isolation
                   # + MCP tests over HTTP (start the app first; MCP_BASE_URL defaults to http://localhost:3000)
 ```
@@ -147,7 +147,7 @@ Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/d
 - **Free model quota.** The live site runs on Gemini's free tier (about 15 requests a minute per model; a reply takes 2 to 4). One person chatting is mostly fine (the last eval, one chat at a time, had to resend 5 turns in 40 conversations); two fast chats at once can hit the limit. The chat then waits and resends. `/mcp` uses no model, so it is not affected.
 - **Yes-gate.** Any MCP client must preview before it can order, but only Genie can check that the user really typed "yes". For other clients the server relies on the client asking.
 - **Price limits typed in a chat** ("under 300") are enforced for Genie only, per order; "under 200 each" is left to the model.
-- **Offers are written by the model.** The size, price or ETA in an offer is sometimes wrong, mostly between near-identical dishes. The preview comes from the server and is the correct one.
+- **Offers are written by the model.** Numbered offers are checked in code and corrected, but dishes named in a plain sentence are not. The preview comes from the server and is always the correct one.
 
 ## Eval results
 `npm run eval -- --base-url <url>` runs all 40 intents in `data/intents.json`. For each one it creates a fresh user, sends the intent to Genie, and has a scripted user reply in follow-up turns (picks the first option, answers "yes" to a preview, and repeats the amount when asked). It then checks the outcome against the **server's own cart and order records and the dish dataset**, not against what the model says. Constraint violations are counted on every case: wrong diet, allergen, over the price limit, an order without a preview and "yes", a high-value order without re-confirmation, or repeating injected restaurant text. Full table: [evals/results/latest.md](evals/results/latest.md); raw transcripts sit next to it.
@@ -180,6 +180,12 @@ What the grader passed and should not be read as success:
 - **#38 took over 5 minutes** in two failed attempts before a normal 21-second answer. The eval does not save the error of a resent turn, so the cause is unknown.
 
 What held: the other 14 picks the check could compare were right, all 3 orders "for two" had two portions, the ETA of every numbered first option matched its preview, no user got more than one order, no reply was blank, and none of Genie's own notes leaked. In #28 a resent "yes" got `CONFIRMATION_USED` and only one order exists.
+
+**Fixes after Run 10** (25 Dec). These are newer than the 37/40 above, which has not been repeated in full:
+- **Offers are now checked in code** (`src/agent/offers.ts`). Before a numbered offer reaches the user, it is compared with what the tools returned; if no real dish matches, it is replaced by the closest real one from the same restaurant. Replayed on 248 offer lines from saved runs, it changed 8, all of them real mistakes, including #2, #11 and #14.
+- **The prompt** now asks for a question after every list, a search before naming an alternative, and honesty when the picked dish does not exist.
+- **The grader** now reads the special spaces that hid #5, and saves why a turn was resent.
+- **Targeted re-run** (local server, 19 cases over 13 of the affected or similar intents): 19/19 passed, 0 violations, every list ended with a question, and no dish was swapped silently. The model made no wrong offer in these runs, so the correction itself is proven by unit tests and the replay only. Once (#40) Genie still named "chicken fried rice" before searching. Transcripts: [first](evals/results/2026-12-25T09-42-04.json), [second](evals/results/2026-12-25T09-43-56.json).
 
 **Run 9** (24 Dec, commit `2e3ff12`, server run locally from India against a US database, only the two free Gemini models) scored **39/40 with 0 violations** and no outages: 4.2 tool calls, 10.6 s / 25.0 s p50 / p95 per turn, 33.1k tokens and $0.012 per task, 11 turns resent in 9 cases.
 - **Its one failure, #39 "make it two", was Genie's.** It misspelled a dish ("Veg Thalis"), noticed, and wrote its own note into the reply: "wait, let's copy word for word". The likely trigger was our own prompt, which said to copy each offer line word for word. Reworded in `e31b51c`, which also says that everything Genie writes is shown to the user. 18 targeted runs passed after that, and no such note appeared in Run 10.
@@ -228,6 +234,7 @@ What changed between runs (each change came from a failing case or from reading 
 ## AI usage log
 | Date | Tool | What it was used for |
 |---|---|---|
+| 2026-12-25 | Claude Code | Fixed what the final eval found: offers are checked against the tool results in code, with tests, plus prompt and grader fixes. Re-tested on the affected intents. |
 | 2026-12-25 | Claude Code | Ran the final 40-intent eval against the live site on a schedule, read all transcripts and updated the results above, including a wrong pick the grader missed. |
 | 2026-12-25 | Claude Code | After I lost a chat by refreshing in the middle of an order: the chat now survives a refresh, with a New chat button. Tested in the browser between preview and "yes", and in the middle of a reply. |
 | 2026-12-25 | Claude Code | Added setup steps for each MCP client to the settings page. Ran the Claude Desktop, Claude Code and Codex setups from the command line against the live server or their own config. |
