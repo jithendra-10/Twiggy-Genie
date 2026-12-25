@@ -37,7 +37,9 @@ export function SidePanel({ profile, refreshKey, orders }: { profile: Profile; r
 
       <section className="rounded-xl border border-zinc-200 bg-white p-4 text-sm">
         <h2 className="mb-2 font-semibold">Cart {cart?.restaurant && <span className="font-normal text-zinc-500">· {cart.restaurant.name}</span>}</h2>
-        {!cart || cart.items.length === 0 ? (
+        {!cart ? (
+          <p className="text-zinc-500">Loading…</p>
+        ) : cart.items.length === 0 ? (
           <p className="text-zinc-500">Empty. Ask Genie for something.</p>
         ) : (
           <>

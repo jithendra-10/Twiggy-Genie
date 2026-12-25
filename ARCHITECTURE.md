@@ -62,7 +62,7 @@ orders           id uuid pk, user_id, restaurant_id, preview_id unique→order_p
 voice_clips      id, user_id→users, created_at   (counts clips for the daily limits; no audio or text)
 ```
 
-There is no status table: an order's status is worked out from `placed_at` (see *Order simulator*). There is no chat table either: the browser sends the conversation with each message, and it is gone on reload.
+There is no status table: an order's status is worked out from `placed_at` (see *Order simulator*). There is no chat table either: the browser sends the conversation with each message, and keeps a copy in its own storage (`src/lib/chat-store.ts`), per account, for a day after the last message.
 
 Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(user_id), order_previews(user_id), orders(user_id, placed_at), voice_clips(created_at), plus the unique token_hash.
 
@@ -87,6 +87,8 @@ Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(user_id),
 **A price limit in the chat is a code gate.** "Under 300" is read from the user's own words (`src/agent/price-limit.ts`), never from the model's. Search is capped at it, and preview and order are refused above it until the user types a higher amount; a plain "yes" does not raise it. It started as a prompt rule, and evals showed the model breaking it.
 
 **The model sees less than the UI.** `src/agent/compact.ts` cuts tool results down before they reach the model: no restaurant descriptions (so injected text never gets there), no unsafe dishes, and one ready-made line per dish, "Chole Bhature (Special) from Masala Kitchen 17, ₹286, 34 min". With separate fields the model paired one dish's name with another's price. Fewer tokens is a bonus.
+
+**A restored chat cannot place a stale order.** After a refresh the preview is back on screen, but the browser's copy proves nothing: the server still checks that the confirmation id belongs to this user, is unused, is under 10 minutes old and matches the cart. If the refresh cut off a reply, the chat offers to fetch it again, which is safe for the same reason.
 
 **Models fail, so there is a chain.** Gemini 3.5 Flash-Lite → 3.1 Flash-Lite → Groq → the first one again (`src/agent/model.ts`). The next model takes over on a rate limit, outage, too large a request, 15 s of silence or an empty answer, but only before the current step has started writing; a break after that shows as an error. A failed model is skipped for a minute (10 after a daily quota error). If all fail, the web chat resends after 10, 20 and 40 s (`src/lib/resend.ts`), unless the broken-off reply already placed or cancelled an order. A resent "yes" cannot order twice, because a confirmation id works once.
 
@@ -114,5 +116,5 @@ Indexes: dishes(restaurant_id), restaurants(city, cuisine), api_tokens(user_id),
 | Guardrails reject rather than silently filter at add time | explicit, testable, model learns why | model must recover from errors (prompted + tested) |
 | No fees/taxes | budget semantics exact | less realistic |
 | Free model tier with a fallback chain | costs nothing to run | about 15 requests a minute per model; busy moments show as a wait in the chat |
-| Chat history only in the browser | no chat data to store or leak | a reload starts a new conversation |
+| Chat history only in the browser | no chat data on our server; a refresh in the middle of an order loses nothing | the chat does not follow you to another device; log out deletes it |
 | `is_open` authoritative, hours optional | deterministic for graders | late-night restaurants orderable by day unless flag set |

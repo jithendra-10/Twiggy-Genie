@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { forgetChats } from "@/lib/chat-store";
 import { api } from "@/lib/client";
 
 export function Nav({ email }: { email?: string }) {
@@ -18,6 +19,7 @@ export function Nav({ email }: { email?: string }) {
           className="rounded-md border border-zinc-300 px-2 py-1 hover:bg-zinc-50"
           onClick={async () => {
             await api("/api/auth/logout", { method: "POST" }).catch(() => {});
+            forgetChats(window.localStorage);
             router.push("/");
           }}
         >

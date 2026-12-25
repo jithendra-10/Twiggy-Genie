@@ -10,7 +10,8 @@ import { MicButton } from "@/components/genie/MicButton";
 import { Markdown } from "@/components/genie/Markdown";
 import { VoiceBar } from "@/components/genie/VoiceBar";
 import { OrderNotice } from "@/components/genie/OrderNotice";
-import { api } from "@/lib/client";
+import { loadChat, saveChat } from "@/lib/chat-store";
+import { api, type Profile } from "@/lib/client";
 import { changedAnOrder } from "@/lib/resend";
 import { useAutoResend } from "@/lib/useAutoResend";
 import { useOrderUpdates } from "@/lib/useOrderUpdates";
@@ -34,11 +35,18 @@ const finishedCalls = (parts: ToolPartData[], tools: string[]) => parts.filter((
 
 export default function GeniePage() {
   const { profile } = useProfile();
+  if (!profile) return <main className="p-8 text-zinc-500">Loading…</main>;
+  return <Chat key={profile.email} profile={profile} />;
+}
+
+function Chat({ profile }: { profile: Profile }) {
+  const [restored] = useState(() => loadChat<UIMessage<GenieMetadata>>(window.localStorage, profile.email));
   const [input, setInput] = useState("");
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const voice = useVoice({ onError: setVoiceError, onText: (text) => setInput((typed) => (typed.trim() ? `${typed.trim()} ${text}` : text)) });
   const [usual, setUsual] = useState<OrderMemory["usuals"][number]>();
-  const { messages, sendMessage, regenerate, status, error, stop } = useChat<UIMessage<GenieMetadata>>({
+  const { messages, setMessages, sendMessage, regenerate, status, error, clearError, stop } = useChat<UIMessage<GenieMetadata>>({
+    messages: restored,
     transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
   const busy = status === "submitted" || status === "streaming";
@@ -58,6 +66,11 @@ export default function GeniePage() {
   }, [messages, notices, error]);
 
   useEffect(() => {
+    // Not while a reply is streaming: a half-written tool call could not be sent back to the model.
+    if (status !== "streaming") saveChat(window.localStorage, profile.email, messages);
+  }, [messages, status, profile.email]);
+
+  useEffect(() => {
     // Only a shortcut on the empty chat: if it fails, the chat works without it.
     api<OrderMemory>("/api/me/usual").then((m) => setUsual(m.usuals.find((u) => u.items.length)), () => {});
   }, []);
@@ -69,7 +82,12 @@ export default function GeniePage() {
     setInput("");
   };
 
-  if (!profile) return <main className="p-8 text-zinc-500">Loading…</main>;
+  const newChat = () => {
+    autoResend.reset();
+    clearError();
+    setMessages([]);
+  };
+
   const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
 
   return (
@@ -77,6 +95,11 @@ export default function GeniePage() {
       <Nav email={profile.email} />
       <main className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 py-6 lg:grid-cols-[1fr_320px]">
         <section className="flex h-[calc(100vh-6.5rem)] min-h-[480px] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/50">
+          {messages.length > 0 && (
+            <div className="flex justify-end border-b border-zinc-200 bg-white px-3 py-2">
+              <button onClick={newChat} disabled={busy} title="Your cart and orders stay as they are" className="rounded-md border border-zinc-300 px-2 py-1 text-sm hover:bg-zinc-50 disabled:opacity-50">New chat</button>
+            </div>
+          )}
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
             {messages.length === 0 && (
               <div className="flex flex-col items-center gap-4 py-16 text-center">
@@ -152,6 +175,12 @@ export default function GeniePage() {
               </Fragment>
             ))}
             {status === "submitted" && <div className="text-sm text-zinc-500">Genie is thinking…</div>}
+            {status === "ready" && last?.role === "user" && (
+              <div className="flex items-center justify-between gap-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+                <span>Genie&apos;s reply was interrupted.</span>
+                <button onClick={() => void regenerate()} className="shrink-0 underline">Get the reply</button>
+              </div>
+            )}
             {error && autoResend.secondsLeft !== null && (
               <div className="flex items-center justify-between gap-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
                 <span role="status">Genie is busy. Sending your message again in <span aria-hidden>{autoResend.secondsLeft} s</span><span className="sr-only">a moment</span>…</span>
