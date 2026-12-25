@@ -103,7 +103,9 @@ export default function Home() {
 
       <footer className="border-t border-zinc-200">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-5 py-6 text-sm text-zinc-600 sm:flex-row sm:px-8">
-          <p>A demo built for India AI Open. Restaurants are made up and no real food is delivered.</p>
+          <p>
+            Built by <a href="https://github.com/jithendra-10" className="font-semibold text-brinjal hover:underline">Jithendra</a> for India AI Open. Restaurants are made up and no real food is delivered.
+          </p>
           <p className="flex gap-4">
             <a href={REPO} className="hover:underline">Code on GitHub</a>
             <a href={`${REPO}/blob/main/ARCHITECTURE.md`} className="hover:underline">How it is built</a>
