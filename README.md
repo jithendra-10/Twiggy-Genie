@@ -234,6 +234,7 @@ What changed between runs (each change came from a failing case or from reading 
 ## AI usage log
 | Date | Tool | What it was used for |
 |---|---|---|
+| 2026-12-25 | Claude Code | I found that the demo buttons stopped working after a log out. The cause was page state kept between users, which could also carry one user's settings form over to the next. Fixed with a full page load on log in and log out. |
 | 2026-12-25 | Claude Code | Designed the logo, app icons and new home page, including the menu that strikes out dishes as you switch rules on. Checked at desktop and phone sizes. |
 | 2026-12-25 | Claude Code | Fixed what the final eval found: offers are checked against the tool results in code, with tests, plus prompt and grader fixes. Re-tested on the affected intents. |
 | 2026-12-25 | Claude Code | Ran the final 40-intent eval against the live site on a schedule, read all transcripts and updated the results above, including a wrong pick the grader missed. |

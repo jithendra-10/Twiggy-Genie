@@ -1,7 +1,6 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api } from "@/lib/client";
+import { api, openAsNewUser } from "@/lib/client";
 
 const PRESETS = [
   { id: "veg", label: "Veg, peanut allergy", sub: "Bengaluru, ₹500" },
@@ -10,7 +9,6 @@ const PRESETS = [
 ];
 
 export function DemoButtons() {
-  const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   return (
@@ -24,7 +22,7 @@ export function DemoButtons() {
             setFailed(false);
             try {
               await api("/api/auth/demo", { method: "POST", json: { preset: p.id } });
-              router.push("/genie");
+              openAsNewUser("/genie");
             } catch {
               setBusy(null);
               setFailed(true);

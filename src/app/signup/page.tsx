@@ -1,13 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ProfileFields, type ProfileForm } from "@/components/ProfileFields";
 import { Logo } from "@/components/Logo";
-import { api, type ApiError } from "@/lib/client";
+import { api, openAsNewUser, type ApiError } from "@/lib/client";
 
 export default function SignupPage() {
-  const router = useRouter();
   const [account, setAccount] = useState({ name: "", email: "", password: "" });
   const [profile, setProfile] = useState<ProfileForm>({ diet: "veg", allergens: [], city: "Bengaluru", budget: 500, address: "" });
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +25,7 @@ export default function SignupPage() {
               method: "POST",
               json: { ...account, name: account.name || undefined, ...profile, address: profile.address || undefined },
             });
-            router.push("/genie");
+            openAsNewUser("/genie");
           } catch (err) {
             setError((err as ApiError).message);
             setBusy(false);

@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { DemoButtons } from "@/components/DemoButtons";
 import { Logo } from "@/components/Logo";
-import { api, type ApiError } from "@/lib/client";
+import { api, openAsNewUser, type ApiError } from "@/lib/client";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +22,7 @@ export default function LoginPage() {
           setError(null);
           try {
             await api("/api/auth/login", { method: "POST", json: { email, password } });
-            router.push("/genie");
+            openAsNewUser("/genie");
           } catch (err) {
             setError((err as ApiError).message);
             setBusy(false);
@@ -38,9 +37,12 @@ export default function LoginPage() {
         </button>
       </form>
       <p className="text-sm text-zinc-600">
-        New here? <Link href="/signup" className="text-orange-700 underline">Create an account</Link> or{" "}
-        <Link href="/" className="text-orange-700 underline">try a demo profile</Link>.
+        New here? <Link href="/signup" className="text-orange-700 underline">Create an account</Link>
       </p>
+      <section className="flex flex-col gap-3 border-t border-zinc-200 pt-6">
+        <h2 className="font-semibold">Or try a demo profile, no sign-up needed</h2>
+        <DemoButtons />
+      </section>
     </main>
   );
 }

@@ -1,12 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { forgetChats } from "@/lib/chat-store";
-import { api } from "@/lib/client";
+import { api, openAsNewUser } from "@/lib/client";
 
 export function Nav({ email }: { email?: string }) {
-  const router = useRouter();
   return (
     <header className="flex items-center justify-between gap-3 whitespace-nowrap border-b border-zinc-200 bg-white px-3 py-3 sm:px-5">
       <Link href="/" aria-label="Twiggy Genie home"><Logo shortOnPhones /></Link>
@@ -19,7 +17,7 @@ export function Nav({ email }: { email?: string }) {
           onClick={async () => {
             await api("/api/auth/logout", { method: "POST" }).catch(() => {});
             forgetChats(window.localStorage);
-            router.push("/");
+            openAsNewUser("/");
           }}
         >
           Log out

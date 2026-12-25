@@ -12,6 +12,13 @@ export async function api<T>(path: string, init?: RequestInit & { json?: unknown
   return data as T;
 }
 
+/**
+ * Go to a page after the signed-in user changed (log in, sign up, demo, log out), with a full page load.
+ * router.push would keep earlier pages alive in memory (cacheComponents), with the last user's state:
+ * disabled buttons on the home page, and their diet and allergens in the settings form.
+ */
+export const openAsNewUser = (path: string) => window.location.assign(path);
+
 export type Profile = {
   email: string;
   name: string | null;
