@@ -7,6 +7,7 @@
 import { createMCPClient } from "@ai-sdk/mcp";
 import { convertToModelMessages, stepCountIs, streamText, type ToolSet, type UIMessage } from "ai";
 import type { UserCtx } from "@/services/context";
+import { allergyWarningTransform } from "./allergy-warning";
 import { compactForModel } from "./compact";
 import { gateCancelOrder, gatePlaceOrder, previewShownBeforeLastUserMessage, type ChatMessage } from "./gates";
 import { usualTool } from "./memory";
@@ -119,7 +120,7 @@ export async function runGenie(opts: { user: UserCtx; token: string; mcpUrl: str
       tools,
       stopWhen: stepCountIs(MAX_STEPS),
       prepareStep: ({ stepNumber }) => stepPolicy(stepNumber),
-      experimental_transform: offerTransform(opts.messages as unknown as ChatMessage[], (wrong) => stats.offerFixes.push(wrong)),
+      experimental_transform: [offerTransform(opts.messages as unknown as ChatMessage[], (wrong) => stats.offerFixes.push(wrong)), allergyWarningTransform()],
       maxRetries: 1,
       temperature: 0.3,
       providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } }, groq: { reasoningEffort: "low" } },

@@ -1,6 +1,7 @@
 import { and, eq, notInArray } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { cartItems, carts, dishes, restaurants } from "@/db/schema";
+import { uncheckedAllergensNote } from "@/domain/allergens";
 import { DomainError } from "@/domain/errors";
 import { travelMinutes, orderPrepMinutes } from "@/domain/eta";
 import { describeReason, isHighValue, unsafeReasons, type UnsafeReason } from "@/domain/guardrails";
@@ -20,7 +21,8 @@ export async function loadCartLines(userId: string) {
     .orderBy(dishes.id);
 }
 
-export async function viewCart(user: UserCtx) {
+/** extraAvoid: allergens named only in this request, so a warning about them is not lost. */
+export async function viewCart(user: UserCtx, extraAvoid: readonly string[] = []) {
   const lines = await loadCartLines(user.userId);
   if (lines.length === 0) {
     return { restaurant: null, items: [], subtotal: 0, total: 0, eta_minutes: null, budget: user.budget, warnings: [] as string[] };
@@ -40,6 +42,8 @@ export async function viewCart(user: UserCtx) {
 
   // The profile may have changed since items were added: re-check and warn.
   const warnings: string[] = [];
+  const unchecked = uncheckedAllergensNote([...user.allergens, ...extraAvoid]);
+  if (unchecked) warnings.push(unchecked);
   for (const { d } of lines) {
     const reasons = unsafeReasons(dishFacts(d), restaurantFacts(r), { diet: user.diet, allergens: user.allergens, city: user.city });
     if (reasons.length) warnings.push(`${d.name} (${d.id}): ${reasons.map(describeReason).join("; ")}`);
@@ -125,7 +129,7 @@ export async function addToCart(user: UserCtx, input: AddToCartInput) {
       .values({ userId: user.userId, dishId: d.id, quantity })
       .onConflictDoUpdate({ target: [cartItems.userId, cartItems.dishId], set: { quantity } }),
   ]);
-  return viewCart(user);
+  return viewCart(user, input.avoid_allergens);
 }
 
 export async function clearCart(userId: string) {

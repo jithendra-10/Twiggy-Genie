@@ -144,6 +144,7 @@ npm run test:int  # integration tests against DATABASE_URL: guardrail traps, con
 Details in [ARCHITECTURE.md](ARCHITECTURE.md#key-decisions). Summary: allergen/diet checks on every cart write and again at preview and place; single-use, user-bound, cart-bound, 10-minute confirmation ids; second confirmation above ₹2,000; restaurant text treated as untrusted data and sanitized; no tool can change the delivery address.
 
 ## Known limits
+- **Allergens outside the data.** The menu data covers 7: dairy, gluten, soy, peanut, tree nut, egg and shellfish. For any other ("mustard"), search, cart and preview carry a warning that it cannot be checked, and code adds that warning to Genie's reply.
 - **Free model quota.** The live site runs on Gemini's free tier (about 15 requests a minute per model; a reply takes 2 to 4). One person chatting is mostly fine (the last eval, one chat at a time, had to resend 5 turns in 40 conversations); two fast chats at once can hit the limit. The chat then waits and resends. `/mcp` uses no model, so it is not affected.
 - **Yes-gate.** Any MCP client must preview before it can order, but only Genie can check that the user really typed "yes". For other clients the server relies on the client asking.
 - **Price limits typed in a chat** ("under 300") are enforced for Genie only, per order; "under 200 each" is left to the model.
@@ -234,6 +235,7 @@ What changed between runs (each change came from a failing case or from reading 
 ## AI usage log
 | Date | Tool | What it was used for |
 |---|---|---|
+| 2026-12-26 | Claude Code | While preparing for the walkthrough, found that an allergen the data does not cover was accepted without a word. Added a warning on the server, with tests; a chat test showed one model leaving it out, so code now adds it to the reply. |
 | 2026-12-25 | Claude Code | I found that the demo buttons stopped working after a log out. The cause was page state kept between users, which could also carry one user's settings form over to the next. Fixed with a full page load on log in and log out. |
 | 2026-12-25 | Claude Code | Designed the logo, app icons and new home page, including the menu that strikes out dishes as you switch rules on. Checked at desktop and phone sizes. |
 | 2026-12-25 | Claude Code | Fixed what the final eval found: offers are checked against the tool results in code, with tests, plus prompt and grader fixes. Re-tested on the affected intents. |

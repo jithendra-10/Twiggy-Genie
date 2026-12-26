@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dietAllows, parseDiet, stricterDiet } from "@/domain/diet";
-import { allergenConflicts, normalizeAllergens } from "@/domain/allergens";
+import { allergenConflicts, normalizeAllergens, uncheckedAllergensNote } from "@/domain/allergens";
 import { loadDishes } from "../helpers/dataset";
 
 const veg = { vegType: "veg" as const, jainFriendly: false };
@@ -39,6 +39,17 @@ describe("parseDiet / stricterDiet", () => {
     expect(stricterDiet("veg", "nonveg")).toBe("veg");
     expect(stricterDiet("nonveg", "jain")).toBe("jain");
     expect(stricterDiet("eggetarian", "veg")).toBe("veg");
+  });
+});
+
+describe("uncheckedAllergensNote", () => {
+  it("warns about allergens the data does not cover, once each", () => {
+    const note = uncheckedAllergensNote(["peanuts", "Mustard", "mustard", "sesame"]);
+    expect(note).toContain("no information about mustard, sesame,");
+    expect(note).not.toContain("peanut");
+  });
+  it("is silent when every allergen can be checked, or there is none", () => {
+    for (const list of [[], ["nuts", "Milk", "prawns"], ["none"], ["N/A"]]) expect(uncheckedAllergensNote(list)).toBeNull();
   });
 });
 

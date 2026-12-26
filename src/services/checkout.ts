@@ -15,6 +15,7 @@
 import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { orderPreviews, type DeliveryAddress, type OrderLine } from "@/db/schema";
+import { uncheckedAllergensNote } from "@/domain/allergens";
 import { DomainError } from "@/domain/errors";
 import {
   CONFIRMATION_TTL_SECONDS,
@@ -101,6 +102,8 @@ export async function previewOrder(user: UserCtx) {
   const lineText = items.map((i) => `${i.quantity} x ${i.name} (₹${i.lineTotal})`).join(", ");
   let message = `Order from ${r.name}: ${lineText}. Total ₹${total}, arriving in about ${eta} min at ${address.text}.`;
   if (overBudget) message += ` This is over your ₹${user.budget} budget.`;
+  const unchecked = uncheckedAllergensNote(user.allergens);
+  if (unchecked) message += ` ${unchecked}`;
   message += highValue
     ? ` The total is above ₹${HIGH_VALUE_THRESHOLD}, so please confirm the amount ₹${total} explicitly.`
     : ` Reply yes to place it.`;

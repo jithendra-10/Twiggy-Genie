@@ -122,6 +122,16 @@ describe("add_to_cart guardrails", () => {
     await expectCode(addToCart(ctx, add("D0156", { avoid_allergens: ["peanuts"] })), "ALLERGEN_CONFLICT");
   });
 
+  it("says when an allergen can't be checked, in search, cart and preview", async () => {
+    const { ctx } = await makeUser({ diet: "veg", allergens: ["mustard"], city: "Bengaluru" });
+    const warning = expect.stringContaining("no information about mustard");
+    expect((await searchRestaurants(ctx, search({ query: "dosa" }))).notes).toContainEqual(warning);
+    expect((await addToCart(ctx, add("D0001"))).warnings).toContainEqual(warning);
+    expect((await previewOrder(ctx)).message_for_user).toEqual(warning);
+    const session = await addToCart(ctx, add("D0001", { avoid_allergens: ["sesame"] }));
+    expect(session.warnings).toContainEqual(expect.stringContaining("mustard, sesame"));
+  });
+
   it("rejects a diet violation (chicken for a veg user)", async () => {
     const { ctx } = await makeUser({ diet: "veg", city: "Bengaluru" });
     await expectCode(addToCart(ctx, add("D0002")), "DIET_CONFLICT");

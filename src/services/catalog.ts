@@ -1,7 +1,7 @@
 import { and, eq, gte, lte, type SQL } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { dishes, restaurants } from "@/db/schema";
-import { allergenConflicts, normalizeAllergens } from "@/domain/allergens";
+import { allergenConflicts, normalizeAllergens, uncheckedAllergensNote } from "@/domain/allergens";
 import { dietAllows, stricterDiet } from "@/domain/diet";
 import { DomainError } from "@/domain/errors";
 import { describeReason, unsafeReasons } from "@/domain/guardrails";
@@ -113,13 +113,15 @@ export async function searchRestaurants(user: UserCtx, input: SearchInput) {
     });
 
   const notes: string[] = [];
+  const unchecked = uncheckedAllergensNote([...user.allergens, ...(input.avoid_allergens ?? [])]);
+  if (unchecked) notes.push(unchecked);
   if (tokens.length && matched.length === 0) {
     notes.push(`No dish or restaurant in ${city} matches "${input.query}". Try a cuisine or other filters.`);
   }
   if (hiddenForAllergen) notes.push(`${hiddenForAllergen} matching dishes hidden: they contain allergens this user avoids (${avoid.join(", ")}).`);
   if (hiddenForDiet) notes.push(`${hiddenForDiet} matching dishes hidden: not suitable for a ${diet} diet.`);
   if (city !== user.city) notes.push(`Searching ${city}, but the user's delivery city is ${user.city}; orders there are not possible.`);
-  if (results.length === 0 && !notes.length) notes.push("No restaurants match all the filters.");
+  if (results.length === 0 && notes.length === (unchecked ? 1 : 0)) notes.push("No restaurants match all the filters.");
 
   return {
     results,
